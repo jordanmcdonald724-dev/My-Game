@@ -11,6 +11,7 @@ const seg = [['hips', P('hips'), P('spine'), .1], ['spine', P('spine'), P('chest
   ['armR', P('armR'), P('foreR'), .045], ['foreR', P('foreR'), P('handR'), .04], ['handR', P('handR'), new THREE.Vector3(-.138, .44, .012), .03], ['armL', P('armL'), P('foreL'), .045], ['foreL', P('foreL'), P('handL'), .04], ['handL', P('handL'), new THREE.Vector3(.262, .44, .012), .03],
   ['legR', P('legR'), P('shinR'), .06], ['shinR', P('shinR'), P('footR'), .05], ['footR', P('footR'), new THREE.Vector3(-.075, .02, .03), .035], ['legL', P('legL'), P('shinL'), .06], ['shinL', P('shinL'), P('footL'), .05], ['footL', P('footL'), new THREE.Vector3(.23, .02, .03), .035]];
 const arm = new Set(['armR', 'foreR', 'handR', 'armL', 'foreL', 'handL']);
+const S = 1.86;
 export const V = {};
 export async function loadViking() {
   const g = (await new GLTFLoader().loadAsync('./models/viking.glb')).scene; g.updateMatrixWorld(true); let m; g.traverse(o => { if (o.isMesh) m = o; });
@@ -27,9 +28,9 @@ export async function loadViking() {
   V.body = geo; V.body.setIndex(body); const hg = new THREE.BufferGeometry(); for (const a of ['position', 'normal', 'uv']) hg.setAttribute(a, geo.attributes[a]); hg.setIndex(hm); V.hammer = hg.toNonIndexed();
   // lay the hammer along the hand: grip at the origin, head towards -Y
   V.hammer.translate(-.137, -.43, 0).translate(.137 * 2, 0, 0); V.hammer.translate(0, 0, -.012); V.hammer.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(hb.clone().sub(ha).normalize(), new THREE.Vector3(0, -1, 0)));
+  // first-person arms: the forearm and hand triangles, moved so the fist is at the origin and the arm runs back along +Z
+  for (const side of ['R', 'L']) { const A = names.indexOf('fore' + side), B = names.indexOf('hand' + side), tri = [], dom = i => si[i * 4]; for (let i = 0; i < body.length; i += 3) { const t = [body[i], body[i + 1], body[i + 2]]; if (t.filter(q => dom(q) === A || dom(q) === B).length >= 2 && t.every(q => { const x = pos.getX(q), y = pos.getY(q); return y > .43 && y < .66 && (side === 'R' ? x < -.06 : x > .2) && pos.getZ(q) > -.11; })) tri.push(...t); } const g = new THREE.BufferGeometry(); for (const a of ['position', 'normal', 'uv']) g.setAttribute(a, geo.attributes[a]); g.setIndex(tri); const f = g.toNonIndexed(), h = P('hand' + side), e = P('fore' + side); f.translate(-h.x, -h.y + .025, -h.z); f.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(e.sub(h).normalize(), new THREE.Vector3(0, 0, 1))); f.scale(S, S, S); V['arm' + side] = f; }
   const src = m.material; V.mat = new THREE.MeshStandardMaterial({ map: src.map, normalMap: src.normalMap, roughness: .82, metalness: 0, color: 0xffffff }); V.map = src.map;
-  V.dead = new THREE.MeshStandardMaterial({ map: src.map, normalMap: src.normalMap, roughness: .7, color: 0x7fa6b0, emissive: 0x0d3a44, emissiveIntensity: .5 });
-  V.king = new THREE.MeshStandardMaterial({ map: src.map, normalMap: src.normalMap, roughness: .45, color: 0x5f8f9c, emissive: 0x0f6a72, emissiveIntensity: .8 });
 }
 const steel = new THREE.MeshStandardMaterial({ color: 0xb8c0c6, metalness: .75, roughness: .38 }), iron2 = new THREE.MeshStandardMaterial({ color: 0x7d8388, metalness: .5, roughness: .55 }), wood = new THREE.MeshStandardMaterial({ color: 0x6b4a2e, roughness: .85 }), stoneM = new THREE.MeshStandardMaterial({ color: 0x8a8782, roughness: .9 }), leather = new THREE.MeshStandardMaterial({ color: 0x3f2a1b, roughness: .8 }), gold = new THREE.MeshStandardMaterial({ color: 0xc79a3c, metalness: .7, roughness: .4 });
 export function toolMesh(kind) { // held at the origin, pointing down -Y out of the fist, like the hammer; metres
@@ -46,7 +47,7 @@ export function toolMesh(kind) { // held at the origin, pointing down -Y out of 
   return g;
 }
 export function shieldTex(a, b) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? a : b; g.beginPath(); g.moveTo(64, 64); g.arc(64, 64, 100, i * Math.PI / 4, (i + 1) * Math.PI / 4); g.fill(); } g.strokeStyle = 'rgba(30,18,10,.5)'; g.lineWidth = 1.5; for (let x = 8; x < 128; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
-const S = 1.86;
+
 export class Viking {
   constructor(mat = V.mat, scale = 1) {
     this.root = new THREE.Group(); this.inner = new THREE.Group(); this.inner.scale.setScalar(S * scale); this.inner.position.x = -.077 * S * scale; this.root.add(this.inner);
