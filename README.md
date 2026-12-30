@@ -34,7 +34,7 @@ With the dev server running on port 5173, `node tests/play.cjs land`, `sea` and 
 | Look | Mouse | Right stick |
 | Use the held tool, place a piece | Left click | Right trigger |
 | Interact / second action, turn a piece | E / R | Left face button / left trigger |
-| Jump / sprint | Space / Shift | Bottom button / left shoulder |
+| Jump / sprint / crouch | Space / Shift / C | Bottom button / left shoulder / right stick click |
 | Pack and crafting / build / map | Tab / B / M | Top button / D-pad up / Select |
 | Eat / change view | F / V | D-pad down / left |
 | Journal | J | D-pad right |
@@ -43,14 +43,15 @@ With the dev server running on port 5173, `node tests/play.cjs land`, `sea` and 
 
 ## Saves
 
-The game saves in the browser's local storage: every 45 seconds, when you sleep, land or board, and from the pause menu. Keys: `viking-survival.save`, `.save.backup`, `.save.damaged` and `viking-survival.settings`. To reset everything, clear the site's data. **New game** moves the current save to the backup slot.
+There are three worlds, kept in the browser's local storage. Each has a main save (written when you sleep, land, launch, die or leave, and from the pause menu), the one before it, and five rotating autosaves, one every five minutes. Keys: `viking-survival.w1` to `.w3`, each with `.backup`, `.auto0` to `.auto4` and `.damaged`, and `viking-survival.settings`. Remove a world from **Worlds** on the title screen, or clear the site's data to reset everything.
 
 ## Where things are
 
 | Path | What it is |
 |---|---|
 | `src/data.js` | Every item, recipe, piece, boat, animal, landmark and tuning number |
-| `src/game.js` | Player, interaction, building, survival, saving |
+| `src/game.js` | Player, interaction, survival, camera |
+| `src/build.js`, `src/places.js`, `src/persist.js` | Building and shelter; sites and collisions; worlds and settings |
 | `src/actors.js` | Boats and animals |
 | `src/inventory.js`, `src/saves.js` | Item transactions and save files, free of drawing code |
 | `src/world.js`, `terrain.js`, `water.js`, `sky.js`, `flora.js` | The region |

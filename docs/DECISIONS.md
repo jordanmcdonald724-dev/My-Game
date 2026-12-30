@@ -2,7 +2,7 @@
 
 | Decision | Why | Can it change? |
 |---|---|---|
-| **Browser game (three.js 0.186.1, Vite 8) instead of an Unreal Windows build.** The brief fixes Unreal. The owner also asked for the game to be built and published with Patch, which only takes browser games. | Both can't be true at once, and publishing on Patch was the direct instruction. **Needs the owner's confirmation.** | The map data, tuning, rules and tests carry over to another engine. The rendering would be rebuilt. |
+| **Browser game (three.js 0.186.1, Vite 8) instead of an Unreal Windows build.** The brief fixes Unreal. The owner also asked for the game to be built and published with Patch, which only takes browser games. | Both can't be true at once, and publishing on Patch was the direct instruction. **Confirmed by the owner on 30 December 2026: stay in the browser.** | The map data, tuning, rules and tests carry over to another engine. The rendering would be rebuilt. |
 | Terrain traced from the brief's Appendix A image, at 4 m a pixel: 5.0 km (3.1 miles) a side | It lines up exactly with the labelled map and has no clouds or labels | Rerun `tools/` |
 | Vertical scale 1.4, highest peak about 320 m | Peaks read from the bay without making the lowlands steep | `SY` in `tools/terrain.py` |
 | Two streams beside the Highlands widened to about 32 m | A longship has to fit. **Differs from the reference; owner to review** | `tools/terrain.py` |
@@ -18,7 +18,11 @@
 | Denser forests go beyond the brief's content budget | The owner asked for a fuller, more realistic map. No new resources were added; young trees give less wood | `src/flora.js`, `src/decor.js`, `SCENES` in `src/data.js` |
 | The game sends moments of play (goal reached, death, landmark, boat launched, frame rate) to Patch's private numbers | To see where testers stop. No names or text are sent | `tell()` in `src/game.js` |
 | **Version 2 of the brief is the production baseline from 0.3.0** | The owner supplied it as the final target | [BRIEF-V2.md](BRIEF-V2.md) |
-| **Still a browser game, though version 2 again says Unreal and a Windows build** | The owner said the new brief shouldn't mean changing what exists. **Still needs a clear yes or no** | Rules, data, map and tests carry over; drawing would be rebuilt |
+| **Still a browser game, though version 2 again says Unreal and a Windows build** | The owner said the new brief shouldn't mean changing what exists. Confirmed afterwards: stay in the browser. A Windows download can wrap the same game later | Rules, data, map and tests carry over; drawing would be rebuilt |
 | First person at sea by default | Version 2 fixes the camera. V still switches to the outside view, which the brief calls unnecessary | `seaChase` in settings |
 | The existing village became Farmstead Hall, and the old lowland ruin a minor site | Keeps built places without moving anything on the map | `LANDMARKS` |
 | Rope and boat costs are stepping stones until carpentry and sailmaking exist | Version 2's costs need planks, nails and sailcloth | `VESSELS`, `RECIPES` |
+| Mature trees, boulders and ore don't grow back; young trees do | Version 2, section 8 | `TUNE.regrowDays` |
+| Shelter means a roof piece overhead and something solid in at least six of eight directions within 5 m | Simple enough to explain, and one open doorway still counts | `shelterAt()` in `src/build.js` |
+| Named sites can't be built on, except the camps, the landing and the farm | Version 2, section 11 | `keepClear()` |
+| A single save from before 0.4 becomes the first world | Nobody loses a game | `adopt()` in `src/saves.js` |

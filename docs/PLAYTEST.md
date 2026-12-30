@@ -10,9 +10,10 @@ They need a computer with a keyboard and mouse. Ask for 30 minutes, and **don't 
 2. When were you bored, lost or annoyed?
 3. Did you build a house? What fought you?
 4. Did you find and repair the boat? Did you reach Quarry Island? How did sailing feel?
-5. Was hunger too much, too little, or fine? And the wolf?
-6. Did it run smoothly? What computer do you have?
-7. Would you play again tomorrow? Why?
+5. Did you sleep through a night? Did you understand what shelter needs?
+6. Was hunger too much, too little, or fine? And the wolf?
+7. Did it run smoothly? What computer do you have?
+8. Would you play again tomorrow? Why?
 
 ## When something breaks
 

@@ -4,6 +4,7 @@ Everything is in `src/data.js`. Ids are written into saves, so change names and 
 
 - `TUNE`: movement speed, stamina, hunger, starvation, healing, carry and chest slots, fire fuel, refund, regrowth, autosave, day length notes.
 - `ITEMS`: name, category, stack limit, what food restores, tool strength (`chop`, `mine`), weapon damage and reach.
+- `COOKING`: campfire recipes. `DIFFICULTY`: how fast hunger falls and how hard animals hit.
 - `RECIPES`: cost, output, and `station: 'workbench'` if one is needed.
 - `PIECES`: cost, solid boxes `[x, z, half width, half depth, bottom, top]`, and `free` for furniture.
 - `VESSELS`: cost and cargo. Hull size, draught, speed and turning are in `SHIPS` in `src/models.js`.

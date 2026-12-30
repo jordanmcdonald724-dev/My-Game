@@ -34,9 +34,9 @@ export class Animal {
   update(dt, p) {
     const dx = p.x - this.x, dz = p.z - this.z, d = Math.hypot(dx, dz), home = Math.hypot(this.hx - this.x, this.hz - this.z), g = this.g, up = Math.abs(p.y - this.y) < 2.2; this.t -= dt; let want = 0; const alive = !p.dead && !g.boat;
     if (this.state === 'dead') { this.fall = Math.min(1, (this.fall || 0) + dt * 2.6); this.sp = 0; }
-    else if (this.kind === 'deer') { if (this.state !== 'flee' && d < (p.sprinting ? 24 : 13) && !p.dead) { this.state = 'flee'; this.t = 5; } if (this.state === 'flee') { this.go(this.x - dx + (this.hx - this.x) * .15, this.z - dz + (this.hz - this.z) * .15, 7.6, dt); if (this.t < 0 && d > 30) { this.state = 'idle'; this.t = 2; } } else this.graze(dt); }
+    else if (this.kind === 'deer') { if (this.state !== 'flee' && d < (p.sprinting ? 24 : p.crouch ? 6.5 : 13) && !p.dead) { this.state = 'flee'; this.t = 5; } if (this.state === 'flee') { this.go(this.x - dx + (this.hx - this.x) * .15, this.z - dz + (this.hz - this.z) * .15, 7.6, dt); if (this.t < 0 && d > 30) { this.state = 'idle'; this.t = 2; } } else this.graze(dt); }
     else switch (this.state) {
-      case 'idle': case 'walk': this.graze(dt); if (alive && d < WOLF.aware && !this.cool && up) { this.state = 'warn'; this.t = .9; g.growl(this, d); } break;
+      case 'idle': case 'walk': this.graze(dt); if (alive && d < WOLF.aware * (p.crouch ? .55 : 1) && !this.cool && up) { this.state = 'warn'; this.t = .9; g.growl(this, d); } break;
       case 'warn': this.go(p.x, p.z, 0, dt); if (this.t < 0) this.state = d < WOLF.aware * 1.3 ? 'chase' : 'idle'; break;
       case 'chase': if (!alive || home > WOLF.leash || d > 42 || this.stuck > 3) { this.leave(); break; } if (d < WOLF.range && up && !g.blocked(this.x, this.y + .6, this.z, p.x, p.y + .8, p.z)) { this.state = 'windup'; this.t = WOLF.windup; g.growl(this, d); } else { this.go(p.x, p.z, d < WOLF.range ? 0 : WOLF.speed, dt); if (d < WOLF.range) this.stuck += dt; } break;
       case 'windup': this.go(p.x, p.z, .4, dt); if (this.t < 0) { this.state = 'recover'; this.t = WOLF.recover; this.lunge = 1; if (d < WOLF.range + .5 && up && !g.blocked(this.x, this.y + .6, this.z, p.x, p.y + .8, p.z)) g.hurtPlayer(WOLF.dmg, 'A wolf', this); } break;

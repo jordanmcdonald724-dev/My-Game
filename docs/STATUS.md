@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.3.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.4.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -71,8 +71,8 @@ All 24 major sites and six regional records are placed. Tests visit every site a
 - Nobody has listened to the sound mix or tried a controller. Both are implemented only.
 - Animals walk straight at a target and steer round obstacles; they can get stuck and give up.
 - The view behind a ship can pass through trees on a narrow shore.
+- Saves live in one browser on one device: clearing the browser's data removes them.
 - Stairs fill a whole floor square, so a two-storey house wants at least two foundations.
-- Saves live in one browser on one device.
 
 ## Next work, most valuable first
 
