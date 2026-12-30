@@ -31,3 +31,8 @@
 | **Realistic, not low-poly.** People are public-domain realistic humans re-dressed in code; wolves and deer were rounded off and given fur | Owner's direction | `src/person.js`, `src/fur.js` |
 | Hunger halved, sprint three times as long, about three times as many loose stones, and decorative pebbles made too small to mistake for them | First playtest | `TUNE`, `src/flora.js`, `src/decor.js` |
 | Loose stones, sticks and fibre return after one day, not the brief's three | First playtest: too scarce | `TUNE.regrowDays` |
+| **Playing together: worlds of up to 64, teams of up to 12** | The owner's target. 64 is the most Patch runs with a game server. New players fill teams to 8 first, so a full world is eight teams of 8 | `server/proto.js` |
+| The server on Patch decides everything shared, not one player's computer | Nothing can be copied by accident, and the world survives anyone leaving | `server/room.js` |
+| Together, the clock and weather can't be skipped; sleeping rests you but the night goes on | Others are awake | `src/online.js` |
+| Wolves, deer, trading, favours and the old chests at sites are each player's own for now | Next stage | `src/online.js` |
+| A shared world closes a day after the last player leaves | The longest Patch keeps an empty room | `KEEP` in `server/proto.js` |
