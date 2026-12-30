@@ -51,12 +51,15 @@ There are three worlds, kept in the browser's local storage. Each has a main sav
 |---|---|
 | `src/data.js` | Every item, recipe, piece, boat, animal, landmark and tuning number |
 | `src/game.js` | Player, interaction, survival, camera |
+| `src/folk.js`, `src/people.js`, `src/cast.js`, `src/person.js` | What people say and trade; talking and tasks; how they look |
+| `src/fishing.js` | Rods, shoals and nets |
+| `src/fur.js` | Fur and beards |
 | `src/build.js`, `src/places.js`, `src/persist.js` | Building and shelter; sites and collisions; worlds and settings |
 | `src/actors.js` | Boats and animals |
 | `src/inventory.js`, `src/saves.js` | Item transactions and save files, free of drawing code |
 | `src/world.js`, `terrain.js`, `water.js`, `sky.js`, `flora.js` | The region |
 | `src/ui.js`, `src/input.js`, `src/audio.js` | Screens, controls, sound |
 | `tools/mask.py`, `tools/terrain.py` | Turn the map into terrain |
-| `docs/` | [Status and tests](docs/STATUS.md), [checked against the version 2 brief](docs/BRIEF-V2.md), [decisions](docs/DECISIONS.md), [tuning](docs/TUNING.md), [playtest guide](docs/PLAYTEST.md) |
+| `docs/` | [Status and tests](docs/STATUS.md), [checked against the version 2 brief](docs/BRIEF-V2.md), [decisions](docs/DECISIONS.md), [tuning](docs/TUNING.md), [playtest guide](docs/PLAYTEST.md), [roadmap](docs/ROADMAP.md) |
 
 Credits: [public/CREDITS.md](public/CREDITS.md).

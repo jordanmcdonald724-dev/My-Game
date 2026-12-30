@@ -44,7 +44,9 @@ const lookOf = o => { const v = o.c * 7.13 % 1; return o.t === 0 ? o.y0 ? 2 : v 
 export function rockGeo(seed, detail, flat = .72) {
   const g = new THREE.IcosahedronGeometry(1, detail), p = g.attributes.position, r = rng(seed), pl = Array.from({ length: 9 }, () => new THREE.Vector3(r() - .5, r() - .5, r() - .5).normalize()), v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); let s = 1; for (const q of pl) { const d = v.dot(q); if (d > .62) s = Math.min(s, .62 / d + .04); } s *= 1 + .05 * Math.sin(v.x * 9 + seed) * Math.sin(v.y * 8) * Math.sin(v.z * 7); p.setXYZ(i, v.x * s, v.y * s * flat, v.z * s); }
-  g.computeVertexNormals(); boxUV(g, .5); return g;
+  g.computeVertexNormals(); boxUV(g, .5);
+  const no = g.attributes.normal, sum = new Map(), at = i => Math.round(p.getX(i) * 500) + ',' + Math.round(p.getY(i) * 500) + ',' + Math.round(p.getZ(i) * 500); for (let i = 0; i < p.count; i++) { const k = at(i), a = sum.get(k) || sum.set(k, [0, 0, 0]).get(k); a[0] += no.getX(i); a[1] += no.getY(i); a[2] += no.getZ(i); } for (let i = 0; i < p.count; i++) { const a = sum.get(at(i)), l = Math.hypot(...a) || 1; no.setXYZ(i, a[0] / l, a[1] / l, a[2] / l); } // worn smooth, not faceted
+  return g;
 }
 export function boxUV(g, k) { const p = g.attributes.position, n = g.attributes.normal, u = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i += 1) { const t = i - i % 3, ax = Math.abs(n.getX(t)), ay = Math.abs(n.getY(t)), az = Math.abs(n.getZ(t)); const a = ax > ay && ax > az ? [p.getZ(i), p.getY(i)] : ay > az ? [p.getX(i), p.getZ(i)] : [p.getX(i), p.getY(i)]; u[i * 2] = a[0] * k; u[i * 2 + 1] = a[1] * k; } g.setAttribute('uv', new THREE.BufferAttribute(u, 2)); }
 export async function createFlora(scene, renderer, shared, low) {
@@ -65,8 +67,8 @@ export async function createFlora(scene, renderer, shared, low) {
   const Q = sites.quarry;
   scatter(TYPES.boulder, 17, (x, z, h) => { const s = slopeAt(x, z); return s > 1.1 ? 0 : cover(C1, 1, x, z) * .42 + .05 + (h > 40 ? .08 : 0); }, r => .55 + r * r * 1.9);
   scatter(TYPES.ore, 21, (x, z, h) => Math.hypot(x - Q[0], (z - Q[1]) * 1.6) < 340 && h < 32 && h > 4 && slopeAt(x, z) < .6 ? .3 : (Math.hypot(x + 333, z + 1292) < 75 || Math.hypot(x - 262, z + 1926) < 85) && slopeAt(x, z) < .9 && h > 3 ? .62 : h > 90 && slopeAt(x, z) < .8 ? .09 : 0, r => .7 + r * .5);
-  scatter(TYPES.branch, 10, (x, z, h) => h > 1 && slopeAt(x, z) < .7 && h < 110 ? .05 + cover(C1, 0, x, z) * .2 + (h < 4 ? .22 : 0) : 0, r => .8 + r * .5);
-  scatter(TYPES.stone, 10, (x, z) => slopeAt(x, z) < .8 ? .07 + cover(C1, 1, x, z) * .22 + cover(C1, 2, x, z) * .22 : 0, r => .8 + r * .5);
+  scatter(TYPES.branch, 10, (x, z, h) => h > 1 && slopeAt(x, z) < .7 && h < 110 ? .1 + cover(C1, 0, x, z) * .28 + (h < 4 ? .24 : 0) : 0, r => .8 + r * .5);
+  scatter(TYPES.stone, 10, (x, z) => slopeAt(x, z) < .8 ? .24 + cover(C1, 1, x, z) * .3 + cover(C1, 2, x, z) * .36 : 0, r => 1.1 + r * .6);
   scatter(TYPES.berry, 19, (x, z, h) => h > 2.5 && h < 110 && slopeAt(x, z) < .6 && cover(C1, 2, x, z) < .3 ? .2 : 0, r => .8 + r * .5);
   scatter(TYPES.fibre, 15, (x, z, h) => h > 2 && h < 120 && slopeAt(x, z) < .6 && cover(C1, 2, x, z) < .4 && cover(C1, 1, x, z) < .4 && cover(C1, 0, x, z) < .7 ? .3 : 0, r => .85 + r * .4);
   scatter(TYPES.mushroom, 17, (x, z, h) => h > 2 && h < 110 && slopeAt(x, z) < .6 && cover(C1, 0, x, z) > .35 ? .34 : 0, r => .85 + r * .5);

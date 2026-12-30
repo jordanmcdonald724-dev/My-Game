@@ -34,3 +34,5 @@ export function takeSlot(inv, i, n) { const s = inv.slots[i]; if (!s) return nul
 // Loading: keep known items, set unknown ones aside instead of deleting them
 export function restore(raw, cap, defs, unknown = []) { const inv = makeInv(cap); (raw || []).forEach((s, i) => { if (!s) return; const [id, n] = s; if (!defs[id] || !Number.isInteger(n) || n <= 0) { unknown.push(s); return; } if (i < cap && n <= defs[id].stack) inv.slots[i] = { id, n }; else { const left = fill(inv, id, n, defs); if (left) unknown.push([id, left]); } }); return inv; }
 export const pack = inv => inv.slots.map(s => s && [s.id, s.n]);
+// Swap several things for several others in one step: a sale, a purchase or a finished task
+export function exchange(inv, out, into, defs) { if (!canAfford(inv, out)) return false; const c = clone(inv); for (const i in out) drain(c, i, out[i]); for (const i in into) if (fill(c, i, into[i], defs)) return false; commit(inv, c); return true; }

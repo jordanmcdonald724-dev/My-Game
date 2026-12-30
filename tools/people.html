@@ -1,0 +1,6 @@
+<base href="/"><body style="margin:0;background:#9ab"><script type="module">
+import * as THREE from 'three'; import { loadPeople, Person } from '/src/person.js'; import { CAST } from '/src/cast.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .85; r.shadowMap.enabled = true; document.body.append(r.domElement); const s = new THREE.Scene(); s.background = new THREE.Color(0x9fb4c4); s.add(new THREE.HemisphereLight(0xcfe0f0, 0x6a5a45, 1.7)); const l = new THREE.DirectionalLight(0xfff0dd, 3); l.position.set(3, 5, 5); l.castShadow = true; s.add(l); const c = new THREE.PerspectiveCamera(24, innerWidth / innerHeight, .05, 50);
+await loadPeople([...new Set(Object.values(CAST).map(x => x.model))]); const L = Object.values(CAST).map((o, i) => { const p = new Person(o); p.root.position.x = (i - (Object.keys(CAST).length - 1) / 2) * 1.05; s.add(p.root); for (let k = 0; k < 40; k++) p.update(.05, { talk: i === 2 }); return p; });
+window.shot = (x, y, z, d, f = 24) => { c.fov = f; c.updateProjectionMatrix(); c.position.set(x + z, y + .05, d); c.lookAt(x, y, 0); r.render(s, c); }; window.px = i => L[i].root.position.x; window.eye = i => L[i].eyeY * (L[i].o.scale || 1); shot(0, .92, 0, 9); window.done = 1;
+</script>

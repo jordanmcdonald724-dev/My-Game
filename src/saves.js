@@ -1,6 +1,6 @@
 // Worlds in local storage. Each of the three has a main save, the one before it, and five rotating autosaves.
 // Every write is checked before it replaces anything, and damaged saves are kept.
-export const VERSION = 4, WORLD = 'southern-bay-1', SLOTS = 3, AUTOS = 5, OLD = 'viking-survival.save';
+export const VERSION = 5, WORLD = 'southern-bay-1', SLOTS = 3, AUTOS = 5, OLD = 'viking-survival.save';
 export const key = n => 'viking-survival.w' + n;
 const names = n => [[key(n), 'Saved'], [key(n) + '.backup', 'Save before that'], ...Array.from({ length: AUTOS }, (_, i) => [key(n) + '.auto' + i, 'Autosave'])];
 export function checksum(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
@@ -8,7 +8,8 @@ export const encode = d => { const body = JSON.stringify(d); return JSON.stringi
 // Older versions are upgraded one step at a time
 const UPGRADE = { 1: d => ({ ...d, bags: d.bags || [], unknown: d.unknown || [] }),
   2: d => { const M = { hut: 'SB02', quarry: 'OI01', tower: 'OI02', keep: 'OI03', ruin: 'M01', farm: 'WL01', hof: 'WL04', barrow: 'EF03', tarn: 'EF01', summit: 'NH03' }; return { ...d, found: (d.found || []).map(i => M[i] || i), caches: Object.fromEntries(Object.entries(d.caches || {}).map(([k, v]) => [M[k] || k, v])), read: [], pins: [], flags: d.built?.faering ? { boat: 1 } : {}, goal: 0, gone: (d.gone || []).map(([i, v]) => [i, i[0] < '5' ? 1e9 : v]) }; }, // the ten landmarks became sites; goals are worked out afresh
-  3: d => ({ name: 'My first world', difficulty: 'standard', at: 0, where: 'Southern Bay', ...d }) }; // worlds have names and difficulty
+  3: d => ({ name: 'My first world', difficulty: 'standard', at: 0, where: 'Southern Bay', ...d }),
+  4: d => ({ ...d, goal: 0, folk: {}, best: {}, sold: { day: 0, n: {} } }) }; // worlds have names and difficulty
 export function decode(text) {
   let o; try { o = JSON.parse(text); } catch { throw new Error('The save file is not readable.'); }
   if (!o || typeof o.body !== 'string') throw new Error('The save file is incomplete.');

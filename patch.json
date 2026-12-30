@@ -1,6 +1,6 @@
 {
   "project": "nightcircutstudios/viking-survival",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "channel": "public",
   "files": "dist",
   "recipe": {
@@ -104,6 +104,11 @@
         "files": "sfx/thud.ogg",
         "license": "CC0-1.0",
         "author": "Kenney"
+      },
+      {
+        "files": "models/folk/**",
+        "license": "CC0-1.0",
+        "author": "MakeHuman team and contributors (MPFB), prepared by Patch"
       }
     ]
   }

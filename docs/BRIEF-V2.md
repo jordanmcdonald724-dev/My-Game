@@ -1,6 +1,6 @@
 # Version 2 brief, checked against the game
 
-Checked at version 0.4.0. **Done** means built and passing automated play tests; no person has accepted anything yet. **Part** means it works but falls short of the brief. **Not started** means nothing exists.
+Checked at version 0.5.0. **Done** means built and passing automated play tests; no person has accepted anything yet. **Part** means it works but falls short of the brief. **Not started** means nothing exists.
 
 ## The short version
 
@@ -20,9 +20,9 @@ Checked at version 0.4.0. **Done** means built and passing automated play tests;
 | 5 Start, teaching, journal | Part | Start, guaranteed supplies, knife, damaged boat, goals checked against the world, journal, help, map with your own markers | Discovered recipes in the journal |
 | 6 Movement and safety | Part | Walk, sprint, crouch, jump, ladders, swimming that tires and then drowns you, eight quick slots, death sack, stuck recovery, reboarding | Aim, block, dodge |
 | 7 Survival, time, weather | Part | Health, hunger, stamina, 48-minute day, shelter check, sleep that needs shelter and quiet, rest bonus, rain that puts out open fires | Cold, wetness, warmth from fires, named weather states |
-| 8 Resources | Part | Wood, stone, fibre, rope, berries, mushrooms, meat, iron ore; 24 slots; regrowth rules; animals return after three days | Hardwood, planks, resin, hide, leather, fish, charcoal, ingots, nails, cloth, sailcloth, bandages |
+| 8 Resources | Part | Wood, stone, fibre, rope, berries, mushrooms, meat, six fish, silver, iron ore; 24 slots; regrowth rules; animals return after three days | Hardwood, planks, resin, hide, leather, charcoal, ingots, nails, cloth, sailcloth, bandages |
 | 9 Workstations | Part | Campfire with fuel and a cooking panel, workbench | Carpenter bench, tanning rack, kiln, forge, sailmaker; queues and unlocks |
-| 10 Equipment and food | Part | Stone knife, axe and pickaxe, spear, iron axe, roast meat, stew | Club, shield, bow, arrows, iron pickaxe, spear and sword, clothing, cloak, rod; item condition and repair |
+| 10 Equipment and food | Part | Two fishing rods, six fish, set nets, stone knife, axe and pickaxe, spear, iron axe, roast meat, stew | Club, shield, bow, arrows, iron pickaxe, spear and sword, clothing, cloak; item condition and repair |
 | 11 Construction | Part | All 18 structural and home pieces, plus a gable; support rule; 75% refund; keep-clear zones round sites | Four shore pieces, the new stations, structure damage and repair |
 | 12 Combat | Part | One-hit-per-swing melee; wolf with patrol, warning, chase, leash; deer that flee | Boar, both raiders, block, dodge, bow, armour, camps |
 | 13 Vessels, wind, water | Part | Both boats: rowing, sail, steering, 12 and 48 slot cargo, grounding | Wind, mooring, cargo slowing the boat, hull condition |
@@ -44,3 +44,7 @@ The brief's own order, with what each stage still needs:
 4. **P4 Full world and longship:** cold and wetness, weather states, shipyard, hull damage, longship berth and galley. *The sites and records from this stage are already in.*
 5. **P5 Completion:** harbour, manifest, summary, difficulty, sound sliders.
 6. **P6 Release checks:** frame rate, the full walkthrough, packaging.
+
+## Beyond the brief
+
+The owner has asked for these on top of version 2: people with dialogue and tasks (seven in 0.5.0), markets and silver (0.5.0), nets (0.5.0), and realistic rather than low-poly art. What the brief lacks for a game with a large audience is in [ROADMAP.md](ROADMAP.md).

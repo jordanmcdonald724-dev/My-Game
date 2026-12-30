@@ -26,3 +26,8 @@
 | Shelter means a roof piece overhead and something solid in at least six of eight directions within 5 m | Simple enough to explain, and one open doorway still counts | `shelterAt()` in `src/build.js` |
 | Named sites can't be built on, except the camps, the landing and the farm | Version 2, section 11 | `keepClear()` |
 | A single save from before 0.4 becomes the first world | Nobody loses a game | `adopt()` in `src/saves.js` |
+| **People, dialogue, markets and silver**, which version 2 rules out | The owner asked for them after playing 0.4.0. What the owner says now wins | `src/folk.js` |
+| Fishing by hand-crafted rod from the first minutes, not at a workbench | The owner wants it to be one of the first things you learn | `RECIPES` |
+| **Realistic, not low-poly.** People are public-domain realistic humans re-dressed in code; wolves and deer were rounded off and given fur | Owner's direction | `src/person.js`, `src/fur.js` |
+| Hunger halved, sprint three times as long, about three times as many loose stones, and decorative pebbles made too small to mistake for them | First playtest | `TUNE`, `src/flora.js`, `src/decor.js` |
+| Loose stones, sticks and fibre return after one day, not the brief's three | First playtest: too scarce | `TUNE.regrowDays` |
