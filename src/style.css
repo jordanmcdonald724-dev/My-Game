@@ -35,3 +35,6 @@ button, select { font: 500 1.05rem 'Alegreya Sans', sans-serif; color: var(--bon
 textarea { width: 100%; font: 500 1rem/1.45 'Alegreya Sans', sans-serif; color: var(--bone); background: #101a1f; border: 1px solid var(--line); border-radius: 5px; padding: .6rem .8rem; resize: none; user-select: text; }
 .body { overflow-y: auto; }
 #panel[data-p=pause] .body { width: min(34rem, 94vw); } #panel[data-p=pause] .menu { grid-template-columns: 1fr 1fr; } #panel[data-p=pause] .menu button:first-child, #panel[data-p=pause] .menu button:last-child { grid-column: 1 / -1; }
+.tabs { display: flex; gap: .4rem; flex-wrap: wrap; } .tabs [aria-current] { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 700; } .jr p { margin: 0 0 .7rem; line-height: 1.45; max-width: 46rem; } .jr b { display: block; font-size: 1.12rem; } .jr h3 { margin-top: .9rem; } .jr i { font-style: normal; color: var(--dim); } .dim { color: var(--dim); } #panel[data-p=journal] .body { width: min(46rem, 94vw); height: min(40rem, 90vh); }
+#hot .slot { width: 3rem; height: 3rem; }
+@media (max-width: 1150px) { #bars { width: 11rem; } .bar { grid-template-columns: 4.2rem 1fr; } #hot { left: 54%; } }

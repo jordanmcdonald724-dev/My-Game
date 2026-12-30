@@ -17,3 +17,8 @@
 | The Viking model is AI-generated (Scenario, CC BY 4.0), as credited | The only free one that fitted | Replace `viking.glb` |
 | Denser forests go beyond the brief's content budget | The owner asked for a fuller, more realistic map. No new resources were added; young trees give less wood | `src/flora.js`, `src/decor.js`, `SCENES` in `src/data.js` |
 | The game sends moments of play (goal reached, death, landmark, boat launched, frame rate) to Patch's private numbers | To see where testers stop. No names or text are sent | `tell()` in `src/game.js` |
+| **Version 2 of the brief is the production baseline from 0.3.0** | The owner supplied it as the final target | [BRIEF-V2.md](BRIEF-V2.md) |
+| **Still a browser game, though version 2 again says Unreal and a Windows build** | The owner said the new brief shouldn't mean changing what exists. **Still needs a clear yes or no** | Rules, data, map and tests carry over; drawing would be rebuilt |
+| First person at sea by default | Version 2 fixes the camera. V still switches to the outside view, which the brief calls unnecessary | `seaChase` in settings |
+| The existing village became Farmstead Hall, and the old lowland ruin a minor site | Keeps built places without moving anything on the map | `LANDMARKS` |
+| Rope and boat costs are stepping stones until carpentry and sailmaking exist | Version 2's costs need planks, nails and sailcloth | `VESSELS`, `RECIPES` |

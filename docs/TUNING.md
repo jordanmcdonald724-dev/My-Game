@@ -8,9 +8,9 @@ Everything is in `src/data.js`. Ids are written into saves, so change names and 
 - `PIECES`: cost, solid boxes `[x, z, half width, half depth, bottom, top]`, and `free` for furniture.
 - `VESSELS`: cost and cargo. Hull size, draught, speed and turning are in `SHIPS` in `src/models.js`.
 - `WOLF`, `PACKS`, `HERDS`: animal strength and hand-placed encounters `[x, z, how many]`. Keep wolves 250 m from the fishing hut.
-- `LANDMARKS`: place, one-off chest and memorial text. `GOALS`: the optional hints.
+- `LANDMARKS`: the 24 sites and one minor ruin: place, one-off chest, text, `record`, `dock`, and a `kind` that picks its layout in `LAYOUT`. `REPAIR` is the damaged boat's cost. `GOALS`: the optional hints.
 
-Coordinates are metres from the middle of the map; +x is east and +z is south. A day lasts 20 minutes (`dt / 50` in `src/sky.js`).
+Coordinates are metres from the middle of the map; +x is east and +z is south. A day lasts 48 minutes, 34 of them light (`src/sky.js`).
 
 To add an item: add it to `ITEMS`, draw an icon in `P` in `src/ui.js`, then use it in a recipe. Run `npm test`, which rejects costs that name a missing item.
 

@@ -9,7 +9,7 @@ They need a computer with a keyboard and mouse. Ask for 30 minutes, and **don't 
 1. What were you trying to do in the first five minutes? Did you know how?
 2. When were you bored, lost or annoyed?
 3. Did you build a house? What fought you?
-4. Did you reach the quarry isle? How did sailing feel?
+4. Did you find and repair the boat? Did you reach Quarry Island? How did sailing feel?
 5. Was hunger too much, too little, or fine? And the wolf?
 6. Did it run smoothly? What computer do you have?
 7. Would you play again tomorrow? Why?
@@ -20,7 +20,7 @@ They need a computer with a keyboard and mouse. Ask for 30 minutes, and **don't 
 
 ## What you can see yourself
 
-Patch shows private numbers for the game: plays, and the events `goal_done`, `landmark_found`, `boat_launched`, `died`, `stuck` and `two_minutes` (with frame rate). Compare how many testers finish each goal: the biggest drop is what to fix first.
+Patch shows private numbers for the game: plays, and the events `goal_done`, `landmark_found`, `record_read`, `boat_launched`, `died`, `stuck` and `two_minutes` (with frame rate). Compare how many testers finish each goal: the biggest drop is what to fix first.
 
 ## Targets from the brief
 

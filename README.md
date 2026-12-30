@@ -37,7 +37,8 @@ With the dev server running on port 5173, `node tests/play.cjs land`, `sea` and 
 | Jump / sprint | Space / Shift | Bottom button / left shoulder |
 | Pack and crafting / build / map | Tab / B / M | Top button / D-pad up / Select |
 | Eat / change view | F / V | D-pad down / left |
-| Quick slots | 1 to 6 or the wheel | Right shoulder |
+| Journal | J | D-pad right |
+| Quick slots | 1 to 8 or the wheel | Right shoulder |
 | Cancel building / pause | Right click / Esc or P | Right face button / Start |
 
 ## Saves
@@ -55,6 +56,6 @@ The game saves in the browser's local storage: every 45 seconds, when you sleep,
 | `src/world.js`, `terrain.js`, `water.js`, `sky.js`, `flora.js` | The region |
 | `src/ui.js`, `src/input.js`, `src/audio.js` | Screens, controls, sound |
 | `tools/mask.py`, `tools/terrain.py` | Turn the map into terrain |
-| `docs/` | [Status and tests](docs/STATUS.md), [decisions](docs/DECISIONS.md), [tuning](docs/TUNING.md), [playtest guide](docs/PLAYTEST.md) |
+| `docs/` | [Status and tests](docs/STATUS.md), [checked against the version 2 brief](docs/BRIEF-V2.md), [decisions](docs/DECISIONS.md), [tuning](docs/TUNING.md), [playtest guide](docs/PLAYTEST.md) |
 
 Credits: [public/CREDITS.md](public/CREDITS.md).

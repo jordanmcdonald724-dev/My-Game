@@ -1,6 +1,8 @@
 # Status and test evidence
 
-Build: version 0.2.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+**The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
+
+Build: version 0.3.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -58,6 +60,10 @@ Route: Southern Bay, Eastern Forest, Empty village, Highlands, turning at each. 
 ## World detail (0.2.0)
 
 About 114,000 trees in eight looks, up from about 49,000 in three. Ferns, bushes, heather, flowers, reeds, logs, stumps, mushrooms, driftwood and stones grow by ground type and are drawn near the player. There are 39 small places to come across: wrecks, camps, farmyards, fishing racks, logging spots and standing stones. Gulls fly over the coast and crows over the woods. The low graphics setting plants fewer trees.
+
+## Sites (0.3.0)
+
+All 24 major sites and six regional records are placed. Tests visit every site and read its stone, and sail a longship to the water off all seven docks.
 
 ## Known issues
 
