@@ -15,3 +15,5 @@
 | Trees, rock and ore grow back after 3 to 8 days, never beside your buildings | Nobody can run out of a basic | `TUNE.regrowDays` |
 | Rain and storms are looks and waves only | The brief defers weather penalties | `src/sky.js` |
 | The Viking model is AI-generated (Scenario, CC BY 4.0), as credited | The only free one that fitted | Replace `viking.glb` |
+| Denser forests go beyond the brief's content budget | The owner asked for a fuller, more realistic map. No new resources were added; young trees give less wood | `src/flora.js`, `src/decor.js`, `SCENES` in `src/data.js` |
+| The game sends moments of play (goal reached, death, landmark, boat launched, frame rate) to Patch's private numbers | To see where testers stop. No names or text are sent | `tell()` in `src/game.js` |

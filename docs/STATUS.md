@@ -1,6 +1,6 @@
 # Status and test evidence
 
-Build: version 0.1.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.2.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -37,6 +37,7 @@ Build: version 0.1.0. The exact revision is the git commit this file is in. Stat
 - Coastline overlay (red is the game's coast): [evidence/coastline-overlay.jpg](evidence/coastline-overlay.jpg)
 - Untextured overhead: [evidence/terrain-overhead.png](evidence/terrain-overhead.png)
 - Southern Bay from low altitude: [evidence/southern-bay.jpg](evidence/southern-bay.jpg)
+- Eastern Forest: [evidence/eastern-forest.jpg](evidence/eastern-forest.jpg)
 - Fjord passage: [evidence/fjord-passage.jpg](evidence/fjord-passage.jpg)
 
 The coast has 10 land masses and 64 smaller skerries, and land covers 51% of the area. Differences from the reference are in [DECISIONS.md](DECISIONS.md).
@@ -45,14 +46,18 @@ The coast has 10 land masses and 64 smaller skerries, and land covers 51% of the
 
 | Measure | Result |
 |---|---|
-| Load, local files | 3.5 s |
+| Load, local files | about 5 s on the build machine |
 | Download | 17 MB, of which music is 3.8 MB and streams |
 | Game logic per frame | 0.1 to 0.5 ms average, 1 ms worst |
-| Drawing | 790,000 to 950,000 triangles, 75 to 240 draw calls |
-| JavaScript memory | 180 MB |
+| Drawing | 1.0 to 1.3 million triangles, 100 to 215 draw calls |
+| Filling in undergrowth while walking | 2 to 7 ms every 7 m; a one-off 60 ms on loading in |
 | **Frame rate at 1080p** | **Not measured.** The build machine has no graphics card. Turn on Settings, Development tools to see it. |
 
 Route: Southern Bay, Eastern Forest, Empty village, Highlands, turning at each. If the game drops below 40 frames a second for a few seconds it lowers its resolution by itself.
+
+## World detail (0.2.0)
+
+About 114,000 trees in eight looks, up from about 49,000 in three. Ferns, bushes, heather, flowers, reeds, logs, stumps, mushrooms, driftwood and stones grow by ground type and are drawn near the player. There are 39 small places to come across: wrecks, camps, farmyards, fishing racks, logging spots and standing stones. Gulls fly over the coast and crows over the woods. The low graphics setting plants fewer trees.
 
 ## Known issues
 
@@ -60,12 +65,12 @@ Route: Southern Bay, Eastern Forest, Empty village, Highlands, turning at each. 
 - Nobody has listened to the sound mix or tried a controller. Both are implemented only.
 - Animals walk straight at a target and steer round obstacles; they can get stuck and give up.
 - The view behind a ship can pass through trees on a narrow shore.
-- Placed pieces are fixed at one floor size; there are no stairs, so upper storeys can't be reached.
+- Stairs fill a whole floor square, so a two-storey house wants at least two foundations.
 - Saves live in one browser on one device.
 
 ## Next work, most valuable first
 
 1. Owner plays the first 30 minutes and says what drags or confuses.
-2. Measure frame rate on two or three real computers, then tune.
+2. Collect testers' reports and frame rates (see [PLAYTEST.md](PLAYTEST.md)), then tune.
 3. Owner decides: browser or Unreal, and the two widened channels.
-4. Stairs, then one more reason to visit each outer island.
+4. One more reason to visit each outer island.

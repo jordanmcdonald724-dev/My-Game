@@ -16,6 +16,8 @@ export const RECIPES = [
 export const COOK = { raw_meat: 'roast_meat' };
 export const PIECES = { // building pieces: cost, solid boxes [x, z, half width, half depth, y0, y1]
   foundation: { name: 'Foundation', cost: { wood: 5, stone: 4 }, d: 'Everything else stands on this.', solid: [[0, 0, 1.5, 1.5, -2.6, 0]], floor: 0 },
+  floor: { name: 'Upper floor', cost: { wood: 5 }, d: 'Rests on the top of a wall, or against another upper floor.', solid: [], floor: 0, flat: .2 },
+  stairs: { name: 'Stairs', cost: { wood: 6 }, d: 'Fills one square and climbs to the next level.', solid: [] },
   wall: { name: 'Wall', cost: { wood: 5 }, d: 'Snaps to a foundation edge or another wall.', solid: [[0, 0, 1.5, .1, 0, 2.6]] },
   window: { name: 'Window wall', cost: { wood: 5 }, d: 'A wall with a shutter opening.', solid: [[0, 0, 1.5, .1, 0, 2.6]] },
   doorway: { name: 'Doorway', cost: { wood: 5 }, d: 'Leaves room for a door.', solid: [[-1.05, 0, .45, .1, 0, 2.6], [1.05, 0, .45, .1, 0, 2.6]] },
@@ -51,3 +53,7 @@ export const GOALS = [ // optional hints, never required
   { t: 'A foothold', d: 'Build a shelter: foundation, walls, doorway, door and roof', c: g => [Math.min(1, g.built.foundation || 0) + Math.min(2, (g.built.wall || 0) + (g.built.window || 0)) + Math.min(1, g.built.doorway || 0) + Math.min(1, g.built.door || 0) + Math.min(1, g.built.roof || 0), 6] }, { t: 'Home', d: 'Place a bed and a storage chest inside', c: g => [Math.min(1, g.built.bed || 0) + Math.min(1, g.built.chest || 0), 2] },
   { t: 'Boatbuilding', d: 'Build a workbench, then a small boat at the shore', c: g => [Math.min(1, g.built.workbench || 0) + Math.min(1, g.built.faering || 0), 2] }, { t: 'First voyage', d: 'Craft a stone maul, then sail south-west to the quarry and mine 6 iron ore', at: 'quarry', c: g => [Math.min(6, g.stat.iron_ore), 6] }, { t: 'Worth the trip', d: 'Bring the ore home and craft an iron axe at your workbench', c: g => [g.ever('iron_axe'), 1] },
   { t: 'The longship', d: 'Gather 80 wood and 12 iron ore, then build a longship', c: g => [Math.min(1, g.built.longship || 0), 1] }, { t: 'Beyond the bay', d: 'Find every landmark in the region', c: g => [g.found.length, 10] }];
+// Small places to come across: [what, x, z, half-size in m]. Each picks a spot by its id, so they never move.
+export const SCENES = [['wreck', -140, 690], ['wreck', 1420, 1690], ['wreck', -2080, 120], ['wreck', 1960, 1010], ['wreck', -1210, 1330], ['wreck', 420, 260], ['upturned', -500, 610], ['upturned', -1390, 1090], ['upturned', -880, 1560], ['upturned', 260, -60], ['upturned', -470, -700], ['upturned', 1700, 330],
+  ['camp', 905, -120], ['camp', -760, 260], ['camp', 1260, -760], ['camp', -1500, -420], ['camp', 480, -1250], ['camp', -640, -1420], ['camp', 1750, -700], ['camp', -1760, 1080], ['camp', 1290, 1620], ['camp', 1120, 340], ['camp', -160, 230], ['camp', 700, -500],
+  ['fisher', -300, 520], ['fisher', -620, 520], ['fisher', -1250, 1200], ['fisher', 380, 330], ['farmyard', -960, -20], ['farmyard', -1120, -640], ['farmyard', -1330, -330], ['stones', -820, -900], ['stones', 1500, -220], ['stones', -1650, -640], ['stones', 640, -900], ['stones', -120, 420], ['logging', 820, -340], ['logging', -640, 180], ['logging', -1010, 330], ['logging', 1480, -480]];

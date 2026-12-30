@@ -55,6 +55,6 @@ The game saves in the browser's local storage: every 45 seconds, when you sleep,
 | `src/world.js`, `terrain.js`, `water.js`, `sky.js`, `flora.js` | The region |
 | `src/ui.js`, `src/input.js`, `src/audio.js` | Screens, controls, sound |
 | `tools/mask.py`, `tools/terrain.py` | Turn the map into terrain |
-| `docs/` | [Status and tests](docs/STATUS.md), [decisions](docs/DECISIONS.md), [tuning](docs/TUNING.md) |
+| `docs/` | [Status and tests](docs/STATUS.md), [decisions](docs/DECISIONS.md), [tuning](docs/TUNING.md), [playtest guide](docs/PLAYTEST.md) |
 
 Credits: [public/CREDITS.md](public/CREDITS.md).

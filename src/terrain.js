@@ -61,7 +61,7 @@ for(int i=0;i<5;i++){ if(L[i]<.01) continue; float fi=float(i);
     if(dist<90.){ vec3 m1=textureGrad(uNrm,vec3(p1*s,fi),dx*s,dy*s).xyz*2.-1.; dn+=vec3(m1.x,0.,-m1.y)*L[i]*.9*(1.-smoothstep(50.,90.,dist)); }
     #endif
   } }
-float ao=mix(.55,1.08,nd.a); ao*=1.-.38*c1.r*(1.-L[2]);
+float ao=mix(.55,1.08,nd.a); ao*=1.-.16*c1.r*(1.-L[2]);
 col*=ao; float wetS=max(smoothstep(1.1,.15,vW.y)*(1.-under),uWetness*.55*(1.-L[4])); col*=1.-.38*wetS;
 if(vW.y<.2){ float k=exp(vW.y*.16); col*=mix(vec3(.16,.5,.52),vec3(1.),k); float ca=caustic(vW.xz*.55,uTime*1.1)*exp(vW.y*.22)*smoothstep(.1,-.8,vW.y); col*=1.+ca*.55*clamp(uSunDir.y*2.,0.,1.); }
 diffuseColor.rgb=col; gN=normalize(n+dn*.55); gRough=mix(.96,.45,wetS*.7); if(L[4]>.4) gRough=.8;`)
