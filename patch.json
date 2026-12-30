@@ -1,0 +1,110 @@
+{
+  "project": "nightcircutstudios/viking-survival",
+  "version": "0.1.0",
+  "channel": "public",
+  "files": "dist",
+  "recipe": {
+    "credits": [
+      {
+        "files": "models/viking.glb",
+        "license": "CC-BY-4.0",
+        "author": "Scenario (AI-generated with Tripo), Bearded barbarian with hammer"
+      },
+      {
+        "files": "models/wolf.glb",
+        "license": "CC-BY-4.0",
+        "author": "Polyfork"
+      },
+      {
+        "files": "models/deer.glb",
+        "license": "CC-BY-4.0",
+        "author": "Polyfork"
+      },
+      {
+        "files": "sfx/music.ogg",
+        "license": "CC-BY-4.0",
+        "author": "Kevin MacLeod (incompetech.com), Folk Round"
+      },
+      {
+        "files": "tex/**",
+        "license": "CC0-1.0",
+        "author": "Poly Haven: Charlotte Baglioni, Rob Tuytel, Rico Cilliers, James Ray Cock, Jenelle van Heerden, Dario Barresi, Dimitrios Savva"
+      },
+      {
+        "files": "sfx/bell.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/build.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/chop.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/cloth.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/creak.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/hit.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/metal.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/mine.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/page.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/step_grass.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/step_rock.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/step_snow.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/step_wood.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/swing.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      },
+      {
+        "files": "sfx/thud.ogg",
+        "license": "CC0-1.0",
+        "author": "Kenney"
+      }
+    ]
+  }
+}
