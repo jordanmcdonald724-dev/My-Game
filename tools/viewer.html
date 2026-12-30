@@ -1,9 +1,10 @@
-<body style="margin:0;background:#789"><script type="module">
-import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-const r=new T.WebGLRenderer({antialias:true});r.setSize(1500,700);document.body.append(r.domElement);r.autoClear=false;
-const s=new T.Scene();s.background=new T.Color(0x99aabb);s.add(new T.HemisphereLight(0xffffff,0x666666,3));
-const g=(await new GLTFLoader().loadAsync('/models/viking.glb')).scene;s.add(g);
-const views=[[0,0,3],[3,0,0],[0,0,-3]];r.setScissorTest(true);
-views.forEach((v,i)=>{const c=new T.OrthographicCamera(-.4,.4,.56,-.56,.1,10);c.position.set(...v);c.position.y+=0;const b=new T.Box3().setFromObject(g).getCenter(new T.Vector3());c.position.add(b);c.lookAt(b);r.setViewport(i*500,0,500,700);r.setScissor(i*500,0,500,700);r.clear();r.render(s,c)});
-document.title=JSON.stringify(new T.Box3().setFromObject(g));window.done=1;
+<base href="/"><body style="margin:0"><script type="module">
+import * as T from 'three'; import {initMats} from '/src/util.js'; import {loadViking,Viking,V} from '/src/viking.js'; import {buildShip,buildModel} from '/src/models.js';
+const r=new T.WebGLRenderer({antialias:true});r.setSize(1500,1000);document.body.append(r.domElement);r.toneMapping=T.ACESFilmicToneMapping;const s=new T.Scene();s.background=new T.Color(0x8fa6b8);s.add(new T.HemisphereLight(0xffffff,0x776655,1.6));const d=new T.DirectionalLight(0xfff0dd,3);d.position.set(5,8,6);s.add(d);
+initMats();await loadViking();
+const poses=[['idle',{},null],['walk',{speed:1.6},'hammer'],['run',{speed:6},'axe'],['chop1',{},'ironaxe','chop',.38],['chop2',{},'hammer','chop',.55],['slash',{},'sword','slash',.45],['aim',{aim:1},null],['row',{row:1},null],['steer',{steer:0},null],['swim',{swim:1,speed:2},null],['block',{block:1},'sword'],['torch',{speed:0},'torch']];
+poses.forEach(([n,st,t,a,x],i)=>{const v=new Viking(i==11?V.dead:V.mat);v.hold(t);if(n=='aim')v.hold('bow',1);if(n=='block')v.hold('shield',1);for(let k=0;k<40;k++){if(a){v.act=a;v.dur=1;v.actT=x-.001;}v.update(a?.0001+.03:.031,st)}v.root.position.set(-5.5+i%6*2.2,i<6?2.6:-.2,0);v.root.rotation.y=.6;s.add(v.root)});
+const c=new T.PerspectiveCamera(30,1.5,.1,200);const show=location.hash.slice(1);
+if(show){s.clear();s.add(new T.HemisphereLight(0xffffff,0x776655,1.6),d);const L=show.split(',');L.forEach((n,i)=>{let g;if(['raft','karve','longship'].includes(n)){const b=buildShip(n);b.setSail(1,1,0);g=b.group}else g=buildModel(n);const b=new T.Box3().setFromObject(g),z=b.getSize(new T.Vector3());const k=9/Math.max(z.x,z.y,z.z);g.scale.setScalar(k);g.rotation.y=.8;g.position.set((i%3-1)*11,(1-Math.floor(i/3))*9-4,0);s.add(g)});c.position.set(0,6,58)}else c.position.set(0,2.4,16);
+c.lookAt(0,show?0:2.3,0);await new Promise(r=>setTimeout(r,1500));r.render(s,c);window.done=1;
 </script>

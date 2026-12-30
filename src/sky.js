@@ -10,7 +10,7 @@ const K = [ // sun elevation, zenith, horizon, sun light, sun strength, ambient
 export function createSky(scene, shared, low) {
   const u = Object.assign(shared, { zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, sunCol: { value: new THREE.Color() }, night: { value: 0 }, cloud: { value: .3 } });
   const uni = { uZenith: u.zenith, uHorizon: u.horizon, uSunCol: u.sunCol, uSunDir: u.sunDir, uNight: u.night, uCloud: u.cloud, uTime: u.time };
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(4500, 40, 24), new THREE.ShaderMaterial({
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(5500, 40, 24), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, uniforms: uni, vertexShader: 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position=p.xyww; }',
     fragmentShader: `varying vec3 vD; ${skyGLSL}
 float h21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
@@ -40,7 +40,7 @@ void main(){ vec3 d=normalize(vD); vec3 c=skyBase(d);
   const st = { time: 8.2, day: 1, storm: 0, stormT: 0, fogT: 0, fog: 0, next: 140, windA: .7, windT: .7, windS: 7, windST: 7, rain: 0, snow: 0 }, tmp = new THREE.Vector3(), a = C(0), grey = C(0);
   function update(dt, focus, cam, alt) {
     st.time += dt / 50; if (st.time >= 24) { st.time -= 24; st.day++; } // a day lasts 20 minutes
-    st.next -= dt; if (st.next < 0) { const r = Math.random(); st.stormT = r < .22 ? .75 + Math.random() * .25 : r < .45 ? .3 + Math.random() * .2 : 0; st.fogT = r > .85 ? 1 : 0; st.next = 110 + Math.random() * 170; st.windT = st.windT + (Math.random() - .5) * 2.4; st.windST = 5 + Math.random() * 5 + st.stormT * 8; }
+    st.next -= dt; if (st.next < 0) { const r = Math.random(); st.stormT = r < .12 ? .6 + Math.random() * .2 : r < .4 ? .2 + Math.random() * .2 : 0; st.fogT = r > .92 ? .7 : 0; st.next = 110 + Math.random() * 170; st.windT = st.windT + (Math.random() - .5) * 2.4; st.windST = 5 + Math.random() * 5 + st.stormT * 8; }
     st.storm = damp(st.storm, st.stormT, .06, dt); st.fog = damp(st.fog, st.fogT, .05, dt); st.windA = damp(st.windA, st.windT, .05, dt); st.windS = damp(st.windS, st.windST, .05, dt);
     u.wind.value.set(Math.sin(st.windA) * st.windS, Math.cos(st.windA) * st.windS);
     const ang = (st.time - 6) / 24 * Math.PI * 2, el = Math.sin(ang); // sun climbs from the east, low in the south
@@ -55,10 +55,10 @@ void main(){ vec3 d=normalize(vD); vec3 c=skyBase(d);
     u.sunDir.value.copy(tmp);
     sun.color.copy(u.sunCol.value); sun.intensity = lerp(A[4], B[4], k) * (1 - st2 * .7) * (Math.abs(nightness - .5) < .5 ? Math.abs(nightness - .5) * 2 : 1);
     hemi.color.copy(u.zenith.value).lerp(u.horizon.value, .55).lerp(a.set(0xffffff), .25); hemi.groundColor.set(0x5a5040).multiplyScalar(.6 + .4 * (1 - nightness)); hemi.intensity = lerp(A[5], B[5], k) * (1 - st2 * .2);
-    scene.fog.color.copy(u.horizon.value); scene.fog.density = .00042 + st2 * .0011 + st.fog * .006 + nightness * .0002;
+    scene.fog.color.copy(u.horizon.value); scene.fog.density = .00026 + st2 * .0006 + st.fog * .004 + nightness * .0001;
     const g = R * 2 / S; sun.target.position.set(Math.round(focus.x / g) * g, focus.y, Math.round(focus.z / g) * g); sun.position.copy(sun.target.position).addScaledVector(tmp, 200);
     dome.position.copy(cam.position);
-    st.rain = clamp((st2 - .45) * 2.4); st.snow = smooth(70, 100, alt); u.wet.value = damp(u.wet.value, st.rain, .15, dt); rain.visible = st.rain > .02; rainU.uAmt.value = st.rain * .45; rainU.uSnow.value = st.snow; rainU.uCam.value.copy(cam.position);
+    st.rain = clamp((st2 - .45) * 2.4); st.snow = smooth(110, 150, alt); u.wet.value = damp(u.wet.value, st.rain, .15, dt); rain.visible = st.rain > .02; rainU.uAmt.value = st.rain * .45; rainU.uSnow.value = st.snow; rainU.uCam.value.copy(cam.position);
   }
   return { st, sun, hemi, uni, update, isNight: () => u.night.value > .5 };
 }

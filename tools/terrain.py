@@ -1,4 +1,4 @@
-"""Step 2: sculpt heights from the masks. 1 map pixel = 2 m. Writes public/data/world.dat (gzip) and src/world-data.json."""
+"""Step 2: sculpt heights from the masks. 1 map pixel = 4 m, so the region is 5.0 km (3.1 miles) a side. Writes public/data/world.dat (gzip) and src/world-data.json."""
 import numpy as np, cv2, json, gzip, subprocess
 T='/tmp/claude-0/s/465175083059/scratchpad/'
 m=np.load(T+'masks.npz'); land=m['land'];N=1254
@@ -140,9 +140,10 @@ u8=lambda a:(np.clip(a,0,1)*255).astype(np.uint8)
 t1=np.stack([u8(forest),u8(rockc),u8(sandc),u8(snow)],-1); t2=np.stack([u8(np.clip(blur(m['autumn'],5)*2.4,0,1)),u8(trail),u8(wet),u8(np.clip(m['grass']*1.2,0,1))],-1)
 raw=(np.clip(hh*100,-32000,32000)).astype('<i2').tobytes()+t1.tobytes()+t2.tobytes()
 open('public/data/world.dat','wb').write(gzip.compress(raw,9))
-w=lambda a:round(float(a)*2-1254,1)
-json.dump({'n':N,'cell':2,'sites':{k:[w(x),w(y),lv] for k,(x,y,lv) in info.items()},'lakes':[[w(x),w(y),rx*2,ry*2,lv] for x,y,rx,ry,lv in lakes],
- 'rivers':[{'w':ww*2,'p':[[w(a),w(b),round(float(z),2)] for a,b,z in c]} for c,ww in RV]},open('src/world-data.json','w'))
+SY=1.4  # vertical scale applied with the 4 m pixel
+w=lambda a:round(float(a)*4-2508,1)
+json.dump({'n':N,'cell':4,'sy':SY,'sites':{k:[w(x),w(y),round(lv*SY,2)] for k,(x,y,lv) in info.items()},'lakes':[[w(x),w(y),rx*4,ry*4,round(lv*SY,2)] for x,y,rx,ry,lv in lakes],
+ 'rivers':[{'w':ww*4,'p':[[w(a),w(b),round(float(z)*SY,2)] for a,b,z in c]} for c,ww in RV]},open('src/world-data.json','w'))
 np.save(T+'hh.npy',hh)
 # preview: hillshade
 from PIL import Image
@@ -152,5 +153,5 @@ def mix(c,a):
     global col; col=col*(1-a[...,None])+np.array(c)*a[...,None]
 mix((40,75,35),forest);mix((125,120,112),rockc);mix((225,205,150),sandc);mix((245,248,255),snow);mix((150,120,80),np.clip(trail,0,1))
 col=col*(.35+L[...,None]*1.1); s=hh<0; dd=np.clip(-hh/22,0,1)[...,None]; col=np.where(s[...,None],np.array([60,175,175])*(1-dd)+np.array([12,45,80])*dd,col); mix((70,140,190),wet*(hh>0))
-Image.fromarray(col.clip(0,255).astype(np.uint8)).save(T+'prev.png')
+Image.fromarray(col.clip(0,255).astype(np.uint8)).save('docs/evidence/terrain-overhead.png')
 print({k:v for k,v in info.items()})

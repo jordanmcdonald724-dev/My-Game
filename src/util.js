@@ -2,13 +2,12 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { boxUV } from './flora.js';
 export { damp, clamp, lerp, smooth, angDiff, rng } from './world.js';
-export const boxGeoMat = null;
 const L = new THREE.TextureLoader();
 const tex = (n, srgb, r = 1) => { const t = L.load(`./tex/${n}.jpg`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.setScalar(r); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 export const M = {};
 export function initMats() {
   const std = (n, o = {}, r = 1) => new THREE.MeshStandardMaterial({ map: tex(n + '_c', true, r), normalMap: tex(n + '_n', false, r), roughness: .9, side: THREE.DoubleSide, ...o });
-  M.planks = std('planks', { color: 0xb89a78 }); M.dark = std('planks', { color: 0x6e5239 }); M.log = std('bark', { color: 0xb8a088 }); M.thatch = std('thatch', { color: 0xe0c890 }); M.stone = std('stone', { color: 0xc8c4bc }); M.rock = std('rock', { color: 0xc8c4bc });
+  M.planks = std('planks', { color: 0xb89a78 }); M.dark = std('planks', { color: 0x6e5239 }); M.log = std('bark', { color: 0xb8a088 }); M.thatch = std('thatch', { color: 0xb8ab92 }); M.stone = std('stone', { color: 0xc8c4bc }); M.rock = std('rock', { color: 0xc8c4bc });
   M.iron = new THREE.MeshStandardMaterial({ color: 0x55585c, metalness: .5, roughness: .6 }); M.gold = new THREE.MeshStandardMaterial({ color: 0xc9a04a, metalness: .6, roughness: .45 }); M.hide = new THREE.MeshStandardMaterial({ color: 0x8c6a4a, roughness: 1, side: THREE.DoubleSide }); M.rope = new THREE.MeshStandardMaterial({ color: 0x9a8560, roughness: 1 }); M.ember = new THREE.MeshBasicMaterial({ color: 0xff7a22 }); M.cloth = new THREE.MeshStandardMaterial({ color: 0x8e2b22, roughness: 1, side: THREE.DoubleSide });
 }
 // Collects parts by material, then merges them so each building is a few draw calls

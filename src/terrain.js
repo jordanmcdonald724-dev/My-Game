@@ -17,7 +17,7 @@ export async function createTerrain(scene, shared, low) {
   const skirt = (list) => { const base = pos.length / 3; list.forEach(k => pos.push(pos[k * 3], 1, pos[k * 3 + 2])); for (let i = 0; i < list.length - 1; i++) { const a = list[i], b = list[i + 1], c = base + i, d = c + 1; idx.push(a, c, b, b, c, d, a, b, c, b, d, c); } };
   const r = [...Array(Q + 1).keys()]; skirt(r); skirt(r.map(i => Q * (Q + 1) + i)); skirt(r.map(i => i * (Q + 1))); skirt(r.map(i => i * (Q + 1) + Q));
   const geo = new THREE.InstancedBufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); geo.setIndex(idx);
-  const MAX = 900, inst = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3); inst.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aPatch', inst);
+  const MAX = 1400, inst = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3); inst.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aPatch', inst);
   const mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
   if (low) mat.defines = { ...mat.defines, LOWQ: 1 };
   mat.onBeforeCompile = s => {
@@ -70,10 +70,10 @@ diffuseColor.rgb=col; gN=normalize(n+dn*.55); gRough=mix(.96,.45,wetS*.7); if(L[
   };
   const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.receiveShadow = true; scene.add(mesh);
   // max height per 64 m leaf for culling
-  const LV = 40, maxH = new Float32Array(LV * LV).fill(-70), S0 = -1280;
+  const LV = 80, maxH = new Float32Array(LV * LV).fill(-70), S0 = -2560;
   for (let j = 0; j < N; j += 2) for (let i = 0; i < N; i += 2) { const a = ((i * CELL - HALF - S0) / 64) | 0, b = ((j * CELL - HALF - S0) / 64) | 0, k = b * LV + a; if (H[j * N + i] > maxH[k]) maxH[k] = H[j * N + i]; }
   const top = (x, z, s) => { let m = -70; const a = ((x - S0) / 64) | 0, b = ((z - S0) / 64) | 0, n = s / 64; for (let j = b; j < b + n; j++) for (let i = a; i < a + n; i++) m = Math.max(m, maxH[j * LV + i]); return m; };
-  const nodes = new Map(); for (let s = 64; s <= 512; s *= 2) for (let z = S0; z < 1280; z += s) for (let x = S0; x < 1280; x += s) nodes.set(x + ',' + z + ',' + s, top(x, z, s));
+  const nodes = new Map(); for (let s = 64; s <= 512; s *= 2) for (let z = S0; z < 2560; z += s) for (let x = S0; x < 2560; x += s) nodes.set(x + ',' + z + ',' + s, top(x, z, s));
   const fr = new THREE.Frustum(), pm = new THREE.Matrix4(), box = new THREE.Box3(); let detail = low ? 1.15 : 1.7;
   let count = 0;
   const visit = (x, z, s, c) => {
@@ -82,5 +82,5 @@ diffuseColor.rgb=col; gN=normalize(n+dn*.55); gRough=mix(.96,.45,wetS*.7); if(L[
     if (s > 64 && d < s * detail) { const h = s / 2; visit(x, z, h, c); visit(x + h, z, h, c); visit(x, z + h, h, c); visit(x + h, z + h, h, c); }
     else if (count < MAX) { inst.array[count * 3] = x; inst.array[count * 3 + 1] = z; inst.array[count * 3 + 2] = s; count++; }
   };
-  return { mesh, setDetail: v => detail = v, update(cam) { count = 0; fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); for (let z = S0; z < 1280; z += 512) for (let x = S0; x < 1280; x += 512) visit(x, z, 512, cam.position); geo.instanceCount = count; inst.needsUpdate = true; } };
+  return { mesh, setDetail: v => detail = v, update(cam) { count = 0; fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); for (let z = S0; z < 2560; z += 512) for (let x = S0; x < 2560; x += 512) visit(x, z, 512, cam.position); geo.instanceCount = count; inst.needsUpdate = true; } };
 }

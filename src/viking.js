@@ -1,7 +1,7 @@
 // The Viking: a still model given a skeleton here, posed by code. Also used for villagers, crew and draugr.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { damp, clamp, boxGeoMat } from './util.js';
+import { damp, clamp } from './world.js';
 const J = { // joint: parent, position in the still model (1 unit tall)
   hips: [null, .077, .58, -.05], spine: ['hips', .077, .66, -.05], chest: ['spine', .077, .75, -.05], neck: ['chest', .077, .845, -.04], head: ['neck', .077, .885, -.03],
   armR: ['chest', -.045, .815, -.045], foreR: ['armR', -.104, .636, -.045], handR: ['foreR', -.131, .47, .0], armL: ['chest', .2, .815, -.045], foreL: ['armL', .248, .628, -.03], handL: ['foreL', .261, .476, .005],
@@ -18,12 +18,12 @@ export async function loadViking() {
   const ha = new THREE.Vector3(-.135, .455, .005), hb = new THREE.Vector3(-.205, .12, .11);
   for (let i = 0; i < n; i++) {
     p.fromBufferAttribute(pos, i); l.set(ha, hb); l.closestPointToPoint(p, true, c); const hd = c.distanceTo(p);
-    if ((p.y < .22 && p.x < -.122) || (p.y < .43 && hd < .03)) { ham[i] = 1; si[i * 4] = names.indexOf('handR'); sw[i * 4] = 1; continue; }
+    if ((p.y < .22 && p.x < -.122) || (p.y < .43 && hd < .03)) { ham[i] = 1; }
     const w = seg.map(([b, a, e, r]) => { l.set(a, e); l.closestPointToPoint(p, true, c); let d = Math.max(0, c.distanceTo(p) - r * .5) / r; if (arm.has(b)) { const right = b.endsWith('R'); if (right ? p.x > -.03 : p.x < .19) d += 1.2; if (p.z < -.13) d += 1.6; if (p.y > .84) d += 1; } else if (p.x < -.088 && p.y > .4 || p.x > .245 && p.y > .4 && p.z > -.12) d += 1.5; if ((b === 'legR' || b === 'legL') && p.y > .5) d += (p.y - .5) * 12; if (b === 'hips' && p.y < .5) d += (.5 - p.y) * 3; if (b.endsWith('R') && !arm.has(b) && p.x > .077 || b.endsWith('L') && !arm.has(b) && p.x < .077) d += Math.abs(p.x - .077) * 16; if (b === 'head' && p.y < .82) d += 1; if (b !== 'head' && p.y > .88 && p.z > -.09) d += 3; return [b, 1 / (d ** 3 + .0025)]; }).sort((a, b) => b[1] - a[1]).slice(0, 4);
     const t = w.reduce((a, b) => a + b[1], 0); w.forEach(([b, x], k) => { si[i * 4 + k] = names.indexOf(b); sw[i * 4 + k] = x / t; });
   }
   geo.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
-  const ix = geo.index.array, body = [], hm = []; for (let i = 0; i < ix.length; i += 3) (ham[ix[i]] + ham[ix[i + 1]] + ham[ix[i + 2]] >= 2 ? hm : body).push(ix[i], ix[i + 1], ix[i + 2]);
+  const ix = geo.index.array, body = [], hm = []; for (let i = 0; i < ix.length; i += 3) (ham[ix[i]] + ham[ix[i + 1]] + ham[ix[i + 2]] >= (pos.getY(ix[i]) < .43 && pos.getY(ix[i]) > .2 ? 1 : 2) ? hm : body).push(ix[i], ix[i + 1], ix[i + 2]);
   V.body = geo; V.body.setIndex(body); const hg = new THREE.BufferGeometry(); for (const a of ['position', 'normal', 'uv']) hg.setAttribute(a, geo.attributes[a]); hg.setIndex(hm); V.hammer = hg.toNonIndexed();
   // lay the hammer along the hand: grip at the origin, head towards -Y
   V.hammer.translate(-.137, -.43, 0).translate(.137 * 2, 0, 0); V.hammer.translate(0, 0, -.012); V.hammer.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(hb.clone().sub(ha).normalize(), new THREE.Vector3(0, -1, 0)));

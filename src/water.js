@@ -1,6 +1,6 @@
 // The sea (one wave function on GPU and CPU, so ships ride what you see), lakes, rivers and waterfalls.
 import * as THREE from 'three';
-import { tex, height, groundGLSL, lakes, rivers, clamp } from './world.js';
+import { tex, height, groundGLSL, lakes, rivers, clamp, N, CELL, HALF } from './world.js';
 import { skyGLSL } from './sky.js';
 export const WAVES = [[.9, .44, 46, .42], [.62, .78, 31, .3], [1, -.1, 21, .2], [.2, 1, 13.5, .13], [.75, -.66, 8.6, .08], [-.3, .95, 5.7, .05]].map(([x, z, L, a]) => { const l = Math.hypot(x, z), k = 2 * Math.PI / L; return { x: x / l, z: z / l, k, w: Math.sqrt(9.81 * k), a }; });
 export const sea = { level: 1 };
@@ -33,7 +33,7 @@ void main(){ vec2 p=position.xz+vec2(cameraPosition.x,cameraPosition.z); float d
  ${W}
  vW=o; vN=normalize(n); vCrest=cr*A; gl_Position=projectionMatrix*viewMatrix*vec4(o,1.); }`,
     fragmentShader: `${skyGLSL} uniform sampler2D uNorm,uRip; uniform float uFogD,uSunI,uSea; uniform vec4 uWake[24]; uniform vec2 uWind; varying vec3 vW; varying vec3 vN; varying float vCrest;
-float dep(vec2 w){ vec2 u=((w+1254.)/2.+.5)/1254.; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return 25.; float q=texture2D(uNorm,u).b; return q*q*25.; }
+float dep(vec2 w){ vec2 u=((w+${HALF}.)/${CELL}.+.5)/${N}.; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return 25.; float q=texture2D(uNorm,u).b; return q*q*25.; }
 void main(){ vec3 V=cameraPosition-vW; float dist=length(V); V/=dist; float d=dep(vW.xz)+vW.y; if(d<-.4) discard;
  vec2 w=vW.xz; vec2 r1=texture2D(uRip,w*.035+vec2(uTime*.018,uTime*.011)).rg-.5, r2=texture2D(uRip,w.yx*.093-vec2(uTime*.03,uTime*.017)).rg-.5, r3=texture2D(uRip,w*.0065+uTime*.003).rg-.5;
  float rs=mix(1.,.35,smoothstep(30.,700.,dist))*(.55+.45*uSea); vec3 N=normalize(vN+vec3((r1+r2*.8).x,0.,(r1+r2*.8).y)*.42*rs+vec3(r3.x,0.,r3.y)*.22);
@@ -71,7 +71,7 @@ void main(){ vec3 V=cameraPosition-vW; float dist=length(V); V/=dist; float st=m
  #include <colorspace_fragment>
 }` })); fresh.frustumCulled = false; fresh.renderOrder = 3; scene.add(fresh);
   // spray where the falls land
-  const falls = []; for (const r of rivers) for (let i = 1; i < r.p.length; i++) { const a = r.p[i - 1], b = r.p[i]; if (a[2] - b[2] > 5) { const L = falls[falls.length - 1]; if (L && Math.hypot(L.x - b[0], L.z - b[1]) < 30) { L.x = b[0]; L.y = b[2]; L.z = b[1]; L.h += a[2] - b[2]; } else falls.push({ x: b[0], y: b[2], z: b[1], h: a[2] - b[2] }); } }
+  const falls = []; for (const r of rivers) for (let i = 1; i < r.p.length; i++) { const a = r.p[i - 1], b = r.p[i]; if (a[2] - b[2] > 6) { const L = falls[falls.length - 1]; if (L && Math.hypot(L.x - b[0], L.z - b[1]) < 30) { L.x = b[0]; L.y = b[2]; L.z = b[1]; L.h += a[2] - b[2]; } else falls.push({ x: b[0], y: b[2], z: b[1], h: a[2] - b[2] }); } }
   const n = 90, mp = [], ms = []; for (const f of falls) for (let i = 0; i < n; i++) { mp.push(f.x, f.y, f.z); ms.push(Math.random(), Math.random(), Math.random(), Math.min(f.h, 45)); }
   const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.Float32BufferAttribute(mp, 3)); mg.setAttribute('aR', new THREE.Float32BufferAttribute(ms, 4));
   const mist = new THREE.Points(mg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: uni, vertexShader: 'attribute vec4 aR; uniform float uTime; varying float vA; void main(){ float t=fract(uTime*.16+aR.x); float an=aR.y*6.28; vec3 p=position+vec3(cos(an),0.,sin(an))*(1.5+t*11.*aR.z)+vec3(0.,t*aR.w*.32*(.4+aR.z),0.); vA=(1.-t)*smoothstep(0.,.12,t); vec4 m=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*m; gl_PointSize=min(220.,(1400.+t*2600.)/-m.z); }', fragmentShader: 'uniform vec3 uHorizon; varying float vA; void main(){ float d=length(gl_PointCoord-.5); gl_FragColor=vec4(uHorizon*1.05,smoothstep(.5,.05,d)*vA*.2);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' })); mist.frustumCulled = false; mist.renderOrder = 5; scene.add(mist);
