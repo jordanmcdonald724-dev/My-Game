@@ -1,0 +1,9 @@
+<body style="margin:0;background:#789"><script type="module">
+import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const r=new T.WebGLRenderer({antialias:true});r.setSize(1500,700);document.body.append(r.domElement);r.autoClear=false;
+const s=new T.Scene();s.background=new T.Color(0x99aabb);s.add(new T.HemisphereLight(0xffffff,0x666666,3));
+const g=(await new GLTFLoader().loadAsync('/models/viking.glb')).scene;s.add(g);
+const views=[[0,0,3],[3,0,0],[0,0,-3]];r.setScissorTest(true);
+views.forEach((v,i)=>{const c=new T.OrthographicCamera(-.4,.4,.56,-.56,.1,10);c.position.set(...v);c.position.y+=0;const b=new T.Box3().setFromObject(g).getCenter(new T.Vector3());c.position.add(b);c.lookAt(b);r.setViewport(i*500,0,500,700);r.setScissor(i*500,0,500,700);r.clear();r.render(s,c)});
+document.title=JSON.stringify(new T.Box3().setFromObject(g));window.done=1;
+</script>

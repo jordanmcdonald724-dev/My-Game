@@ -1,0 +1,10 @@
+import * as THREE from 'three';
+import { loadWorld, height } from './world.js';
+import { createTerrain } from './terrain.js'; import { createSky } from './sky.js'; import { createWater } from './water.js'; import { createFlora } from './flora.js';
+const P=new URLSearchParams(location.search);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight); document.body.append(renderer.domElement); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.8; renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.15,6000);
+const shared={time:{value:10},sunDir:{value:new THREE.Vector3(0,1,0)},wet:{value:0},wind:{value:new THREE.Vector2(5,5)},sea:{value:1}};
+await loadWorld(); const terrain=await createTerrain(scene,shared,false),sky=createSky(scene,shared,false),water=createWater(scene,shared,sky,false),flora=await createFlora(scene,renderer,shared,false);
+window.go=(x,z,y,yaw,pitch,time=10)=>{ sky.st.time=time; const gy=Math.max(0,height(x,z)); cam.position.set(x,gy+y,z); cam.rotation.set(pitch,yaw,0,'YXZ'); cam.updateMatrixWorld(); const f=cam.position; sky.update(.016,new THREE.Vector3(x,gy,z).add(new THREE.Vector3(0,0,-25).applyEuler(new THREE.Euler(0,yaw,0))),cam,gy); terrain.update(cam); flora.update(new THREE.Vector3(x,gy,z),cam); water.update(.016,cam); renderer.render(scene,cam); return JSON.stringify(renderer.info.render)+' trees '+flora.items.length+' gy '+gy; };
+window.done=1;
