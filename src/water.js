@@ -36,7 +36,7 @@ void main(){ vec2 p=position.xz+vec2(cameraPosition.x,cameraPosition.z); float d
 float dep(vec2 w){ vec2 u=((w+${HALF}.)/${CELL}.+.5)/${N}.; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return 25.; float q=texture2D(uNorm,u).b; return q*q*25.; }
 void main(){ vec3 V=cameraPosition-vW; float dist=length(V); V/=dist; float d=dep(vW.xz)+vW.y; if(d<-.4) discard;
  vec2 w=vW.xz; vec2 r1=texture2D(uRip,w*.035+vec2(uTime*.018,uTime*.011)).rg-.5, r2=texture2D(uRip,w.yx*.093-vec2(uTime*.03,uTime*.017)).rg-.5, r3=texture2D(uRip,w*.0065+uTime*.003).rg-.5;
- float rs=mix(1.,.35,smoothstep(30.,700.,dist))*(.55+.45*uSea); vec3 N=normalize(vN+vec3((r1+r2*.8).x,0.,(r1+r2*.8).y)*.42*rs+vec3(r3.x,0.,r3.y)*.22);
+ float rs=mix(1.,.35,smoothstep(30.,700.,dist))*(.55+.45*uSea); vec3 N=normalize(vN+vec3((r1+r2*.8).x,0.,(r1+r2*.8).y)*.3*rs+vec3(r3.x,0.,r3.y)*.14);
  float foamN=texture2D(uRip,w*.11+r1*.12+uTime*.01).b, foamF=texture2D(uRip,w*.41-uTime*.02).b;
  float wake=0.; for(int i=0;i<24;i++){ vec4 k=uWake[i]; if(k.w<=0.) continue; float l=length(w-k.xy); float rr=k.z; wake=max(wake,k.w*(smoothstep(rr,rr*.72,l)*(.35+.65*smoothstep(rr*.3,rr*.85,l)))); }
  float F=.02+.98*pow(1.-max(dot(N,V),0.),5.); F=min(F,.85);

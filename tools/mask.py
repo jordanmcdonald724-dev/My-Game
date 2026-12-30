@@ -34,7 +34,7 @@ snow=(land>0)&(V>.68)&(S<.2)&(yy<150)&(xx>430)&(xx<770)
 rock=(land>0)&(S<.3)&(V>.28)&(sand==0)&(~snow)
 autumn=(land>0)&(h2[...,0]>25)&(h2[...,0]<52)&(h2[...,1]>.55)&(h2[...,2]>.3)
 grass=(land>0)&(h2[...,0]>38)&(h2[...,0]<75)&(h2[...,1]>.35)&(h2[...,2]>.36)
-np.savez('/tmp/claude-0/s/465175083059/scratchpad/masks.npz',land=land,sand=blur(sand,2),forest=blur(forest,4),snow=blur(snow,5),rock=blur(rock,4),autumn=blur(autumn,5),grass=blur(grass,4),V=V,img=im)
+np.savez('tools/work/masks.npz',land=land,sand=blur(sand,2),forest=blur(forest,4),snow=blur(snow,5),rock=blur(rock,4),autumn=blur(autumn,5),grass=blur(grass,4),V=V,img=im)
 # coastline overlay on the reference, and an independent trace of the labelled map to compare with
 ov=im.copy(); e=cv2.morphologyEx(land,cv2.MORPH_GRADIENT,np.ones((3,3))); ov[e>0]=(255,40,30); Image.fromarray(ov).save('docs/evidence/coastline-overlay.jpg',quality=88)
 l2=~((h2[...,0]>150)&(h2[...,0]<235)&(h2[...,1]>.28)&(g2[...,2]>g2[...,0]*1.25)); core=box(150,130,1100,1050)

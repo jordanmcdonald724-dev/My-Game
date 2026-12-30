@@ -9,7 +9,7 @@ function sailTex(a, b, mark) { const c = document.createElement('canvas'); c.wid
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 export const SHIPS = {
   faering: { L: 7.2, B: 2.05, D: .9, draft: .45, deck: .3, max: 7.2, oar: 3.1, turn: .85, helm: [.12, -2.2], cam: 9, eye: 1.35 },
-  longship: { L: 23, B: 4.4, D: 1.6, draft: .85, deck: .55, max: 11.5, oar: 4.2, turn: .4, helm: [.6, -8.2], cam: 23, eye: 1.7 } };
+  longship: { L: 23, B: 4.4, D: 1.6, draft: .85, deck: .55, max: 11.5, oar: 4.2, turn: .4, helm: [.6, -8.2], aft: .62, cam: 23, eye: 1.62 } };
 // Hull cross-sections: z runs stern (-) to bow (+)
 function hullAt(S, t) { const a = Math.abs(t), w = Math.pow(Math.max(0, 1 - Math.pow(a, 2.5)), .72), sheer = Math.pow(a, 3.2); return { w: S.B / 2 * w, top: S.D * .62 + sheer * S.L * .115, keel: -S.D * .52 + Math.pow(a, 5) * S.L * .075 }; }
 export function buildShip(kind, dark) {
@@ -56,7 +56,7 @@ export const builders = {
   window(k) { planks(k, -1.5, -.5, 0, 2.6); planks(k, .5, 1.5, 0, 2.6); planks(k, -.5, .5, 0, 1); planks(k, -.5, .5, 1.85, 2.6); for (const x of [-1.42, 1.42]) k.box('dark', .15, 2.6, .19, x, 1.3, 0); k.box('dark', 3, .14, .19, 0, 2.53, 0); k.box('dark', 1.16, .1, .24, 0, 1, 0); k.box('dark', 1.16, .1, .24, 0, 1.87, 0); k.box('dark', .06, .85, .08, 0, 1.43, 0); },
   doorway(k) { planks(k, -1.5, -.6, 0, 2.6); planks(k, .6, 1.5, 0, 2.6); planks(k, -.6, .6, 2.12, 2.6); for (const x of [-1.42, -.66, .66, 1.42]) k.box('dark', .13, 2.6, .19, x, 1.3, 0); k.box('dark', 3, .14, .19, 0, 2.53, 0); k.box('dark', 1.3, .1, .2, 0, 2.15, 0); },
   door(k) { planks(k, 0, 1.18, .03, 2.08, 0, 'dark'); for (const y of [.4, 1.7]) k.box('iron', 1, .07, .15, .5, y, 0); k.add('iron', new THREE.TorusGeometry(.07, .014, 6, 12), 1.02, 1.05, .09); k.add('iron', new THREE.TorusGeometry(.07, .014, 6, 12), 1.02, 1.05, -.09); },
-  roof(k) { const a = Math.atan2(1.5, 1.5), L = Math.hypot(1.5, 1.5) + .62; k.box('thatch', 3.04, .24, L, 0, .62, .62, a); for (const x of [-1.35, 0, 1.35]) k.beam('dark', .055, [x, -.33, -.33], [x, 1.42, 1.5]); k.beam('dark', .07, [-1.5, 1.42, 1.46], [1.5, 1.42, 1.46]); },
+  roof(k) { const a = Math.atan2(1.5, 1.5), L = Math.hypot(1.5, 1.5) + .62; k.box('thatch', 3.04, .24, L, 0, .62, .62, -a); for (const x of [-1.35, 0, 1.35]) k.beam('dark', .055, [x, -.33, -.33], [x, 1.42, 1.5]); k.beam('dark', .07, [-1.5, 1.42, 1.46], [1.5, 1.42, 1.46]); },
   gable(k) { for (let i = 0; i < 10; i++) { const x = -1.35 + i * .3, h = 1.5 - Math.abs(x); k.box('planks', .288, h, .12, x, h / 2, 0); } for (const s of [-1, 1]) k.beam('dark', .07, [s * 1.5, 0, 0], [0, 1.5, 0]); },
   bed(k) { for (const x of [-.5, .5]) for (const z of [-1, 1]) k.beam('log', .055, [x, 0, z], [x, z < 0 ? .95 : .5, z]); k.box('planks', 1, .08, 2, 0, .28, 0); k.box('planks', 1, .4, .06, 0, .62, -1); k.box('hide', .94, .13, 1.45, 0, .38, .22); k.box('cloth', .97, .05, .7, 0, .45, .55); k.box('hide', .7, .13, .34, 0, .41, -.76); },
   bag(k) { k.add('hide', new THREE.SphereGeometry(.3, 10, 8).scale(1, .85, 1), 0, .22, 0); k.add('hide', new THREE.ConeGeometry(.14, .22, 8), 0, .52, 0); k.cyl('rope', .1, .1, .05, 0, .46, 0); },

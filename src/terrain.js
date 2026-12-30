@@ -49,7 +49,7 @@ for(int i=0;i<5;i++){ if(L[i]<.01) continue; float fi=float(i);
   if(i==2){ vec3 an=pow(abs(n),vec3(4.)); an/=an.x+an.y+an.z; vec2 a=vW.zy/9., b=vW.xy/9., c=vW.xz/9.; vec2 f=vec2(1./9.);
     vec3 r=textureGrad(uAlb,vec3(a,2.),dx*.6,dy*.6).rgb*an.x+textureGrad(uAlb,vec3(b,2.),dx*.6,dy*.6).rgb*an.z+textureGrad(uAlb,vec3(c,2.),dx*.6,dy*.6).rgb*an.y;
     vec3 r2=textureGrad(uAlb,vec3((an.x>an.z?a:b)*.17,2.),dx*.1,dy*.1).rgb; r=mix(r,r2,.35+.4*far)*mix(vec3(.82,.84,.88),vec3(1.12,1.06,.96),mac);
-    float moss=smoothstep(.62,.9,n.y)*smoothstep(.45,.7,mac+mic*.2)*(1.-c1.a); r=mix(r,vec3(.17,.2,.07),moss*.75*(1.-under)); col+=r*L[i];
+    float moss=smoothstep(.62,.9,n.y)*smoothstep(.45,.7,mac+mic*.2)*(1.-c1.a)*(1.-smoothstep(.45,.8,c1.g)); r=mix(r,vec3(.17,.2,.07),moss*.75*(1.-under)); col+=r*L[i];
     #ifndef LOWQ
     vec3 m1=textureGrad(uNrm,vec3(an.x>an.z?a:b,2.),dx*.6,dy*.6).xyz*2.-1.; dn+=vec3(m1.x,m1.y,0.)*L[i]*1.3;
     #endif

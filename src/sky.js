@@ -54,7 +54,7 @@ void main(){ vec3 d=normalize(vD); vec3 c=skyBase(d);
     if (nightness > .5) tmp.set(-tmp.x, Math.max(.25, -tmp.y), .5).normalize(); // moonlight
     u.sunDir.value.copy(tmp);
     sun.color.copy(u.sunCol.value); sun.intensity = lerp(A[4], B[4], k) * (1 - st2 * .7) * (Math.abs(nightness - .5) < .5 ? Math.abs(nightness - .5) * 2 : 1);
-    hemi.color.copy(u.zenith.value).lerp(u.horizon.value, .55).lerp(a.set(0xffffff), .25); hemi.groundColor.set(0x5a5040).multiplyScalar(.6 + .4 * (1 - nightness)); hemi.intensity = lerp(A[5], B[5], k) * (1 - st2 * .2);
+    hemi.color.copy(u.zenith.value).lerp(u.horizon.value, .55).lerp(a.set(0xffffff), .25); hemi.groundColor.set(0x5a5040).multiplyScalar(.6 + .4 * (1 - nightness)); hemi.intensity = 1.35 * lerp(A[5], B[5], k) * (1 - st2 * .2);
     scene.fog.color.copy(u.horizon.value); scene.fog.density = .00026 + st2 * .0006 + st.fog * .004 + nightness * .0001;
     const g = R * 2 / S; sun.target.position.set(Math.round(focus.x / g) * g, focus.y, Math.round(focus.z / g) * g); sun.position.copy(sun.target.position).addScaledVector(tmp, 200);
     dome.position.copy(cam.position);

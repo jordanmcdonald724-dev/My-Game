@@ -1,0 +1,71 @@
+# Status and test evidence
+
+Build: version 0.1.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+
+## Milestones
+
+| Milestone | Status | Evidence |
+|---|---|---|
+| M0 Foundation: movement, interaction, inventory, saves, settings | Tested | `npm test`, `play.cjs land`, `play.cjs saves`, `input.cjs` |
+| M1 Terrain: coastline, fjord, islands, landmarks | Tested; owner review needed | Images below, `play.cjs sea` |
+| M2 Home: gather, craft, build, cook, sleep, store | Tested | `play.cjs land`, `play.cjs saves` |
+| M3 Expedition: small boat, island ore, return, wolf | Tested | `play.cjs sea`, `play.cjs land` |
+| M4 Longship | Tested | `play.cjs sea` |
+
+"Tested" means automated play in a headless browser. **No person has played it yet**, so feel, pacing, difficulty and sound balance are unproven.
+
+## The brief's twelve functional checks
+
+| Check | What was run | Result |
+|---|---|---|
+| New game | Starts on the beach, healthy and fed | Pass |
+| Gathering | Named prompts; a node can't be taken twice; wrong tool explains itself | Pass |
+| Inventory | 6,000 random moves lose or copy nothing; full pack spills into a sack | Pass |
+| Crafting | Pays once, delivers once; no room or no bench costs nothing | Pass |
+| Building | House with a working door; steep, wet, overlapping and floating pieces refused; bed and chest fit inside | Pass |
+| Survival | Hunger warns, hurts slowly, stops when paused; fire burns out and refuels; food restores | Pass |
+| Death | One sack with everything; home kept; all recovered | Pass |
+| Combat | Wolf bites, can be killed, drops meat, can't bite through a wall | Pass |
+| Sailing | Bay to quarry isle 168 s, back 170 s; longship from bay to upper fjord 412 s, and turns round there | Pass |
+| Boat recovery | Grounding stops the hull; pushing off never copies boat or cargo | Pass |
+| Persistence | Everything identical after reloading the page; aboard, dead, inside a wall, corrupt and missing saves | Pass |
+| Terrain | Longship fits the bay, fjord and both highland channels | Pass |
+
+## Terrain evidence
+
+- Original reference: [reference/terrain-reference.jpg](reference/terrain-reference.jpg)
+- Coastline overlay (red is the game's coast): [evidence/coastline-overlay.jpg](evidence/coastline-overlay.jpg)
+- Untextured overhead: [evidence/terrain-overhead.png](evidence/terrain-overhead.png)
+- Southern Bay from low altitude: [evidence/southern-bay.jpg](evidence/southern-bay.jpg)
+- Fjord passage: [evidence/fjord-passage.jpg](evidence/fjord-passage.jpg)
+
+The coast has 10 land masses and 64 smaller skerries, and land covers 51% of the area. Differences from the reference are in [DECISIONS.md](DECISIONS.md).
+
+## Performance
+
+| Measure | Result |
+|---|---|
+| Load, local files | 3.5 s |
+| Download | 17 MB, of which music is 3.8 MB and streams |
+| Game logic per frame | 0.1 to 0.5 ms average, 1 ms worst |
+| Drawing | 790,000 to 950,000 triangles, 75 to 240 draw calls |
+| JavaScript memory | 180 MB |
+| **Frame rate at 1080p** | **Not measured.** The build machine has no graphics card. Turn on Settings, Development tools to see it. |
+
+Route: Southern Bay, Eastern Forest, Empty village, Highlands, turning at each. If the game drops below 40 frames a second for a few seconds it lowers its resolution by itself.
+
+## Known issues
+
+- Frame rate on real hardware is unknown.
+- Nobody has listened to the sound mix or tried a controller. Both are implemented only.
+- Animals walk straight at a target and steer round obstacles; they can get stuck and give up.
+- The view behind a ship can pass through trees on a narrow shore.
+- Placed pieces are fixed at one floor size; there are no stairs, so upper storeys can't be reached.
+- Saves live in one browser on one device.
+
+## Next work, most valuable first
+
+1. Owner plays the first 30 minutes and says what drags or confuses.
+2. Measure frame rate on two or three real computers, then tune.
+3. Owner decides: browser or Unreal, and the two widened channels.
+4. Stairs, then one more reason to visit each outer island.

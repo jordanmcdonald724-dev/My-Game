@@ -1,6 +1,6 @@
 """Step 2: sculpt heights from the masks. 1 map pixel = 4 m, so the region is 5.0 km (3.1 miles) a side. Writes public/data/world.dat (gzip) and src/world-data.json."""
 import numpy as np, cv2, json, gzip, subprocess
-T='/tmp/claude-0/s/465175083059/scratchpad/'
+T='tools/work/'
 m=np.load(T+'masks.npz'); land=m['land'];N=1254
 yy,xx=np.mgrid[0:N,0:N].astype(np.float32)
 rng=np.random.default_rng(7)
@@ -131,11 +131,11 @@ trail=np.zeros((N,N),np.uint8)
 paths=[[(492,742),(470,690),(430,650),(378,612),(350,560),(335,482),(345,410),(330,360),(322,320)],[(335,482),(250,470),(215,440)],[(378,612),(300,640),(262,650)],[(492,742),(560,700),(660,720)],[(335,482),(420,455),(530,490)]]
 for p in paths: cv2.polylines(trail,[(cat([(a,b,0) for a,b in p])[:,:2]).astype(np.int32)],False,1,1)
 trail=np.maximum(blur(trail,1.0)*1.8,1-ss(1,2.6,cb))
-forest=ss(.2,.5,blur(m['forest'],3))*ss(.95,.6,slope)*(1-beach)*(1-wet)*(hh>1.5)
+forest=ss(.2,.5,blur(m['forest'],3))*ss(.95,.6,slope)*(1-np.clip(ss(.2,.7,beach)*ss(7,4,hh),0,1))*(1-wet)*(hh>1.5)
 for k,(x,y,lv) in info.items(): forest*=ss(.55,1,np.hypot(xx-x,yy-y)/(sites[k][2] if k in sites else 60))
 labels=np.zeros((N,N)); 
 rockc=np.clip(ss(.6,1.05,slope)+rock*.55*ss(.35,.7,slope)+qb*.8,0,1)
-sandc=np.clip(ss(.2,.7,beach)*ss(8,4,hh)+ss(1.3,.3,hh)*(1-rock*.7)*(hh>-50),0,1)
+sandc=np.clip(ss(.2,.7,beach)*ss(4.6,2.2,hh+fbm(12)*1.6)+ss(1.3,.3,hh)*(1-rock*.7)*(hh>-50),0,1)
 u8=lambda a:(np.clip(a,0,1)*255).astype(np.uint8)
 t1=np.stack([u8(forest),u8(rockc),u8(sandc),u8(snow)],-1); t2=np.stack([u8(np.clip(blur(m['autumn'],5)*2.4,0,1)),u8(trail),u8(wet),u8(np.clip(m['grass']*1.2,0,1))],-1)
 raw=(np.clip(hh*100,-32000,32000)).astype('<i2').tobytes()+t1.tobytes()+t2.tobytes()
