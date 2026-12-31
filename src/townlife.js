@@ -1,7 +1,7 @@
 // What makes a town feel lived in: firelight after dark, lit windows, people who speak as you pass, a notice board with work, a bell.
 import * as THREE from 'three'; import { ITEMS, LANDMARKS } from './data.js'; import * as Inv from './inventory.js'; import { height } from './world.js'; import { hash } from '../server/proto.js';
 // Panes: half width of the wall, then where along the wall, for each kind of closed or lived-in house; height above its floor
-const PANES = { house: [2.4, 1.82], townhouse: [2.4, 1.98], cottage: [2.1, 1.12] };
+const PANES = { house: [2.4, 1.82], townhouse: [2.5, 2.08], longcot: [2.6, 2.29], cottage: [2.1, 1.12] };
 // Work on the boards: item, fewest, most, silver for each. A little better than the market pays
 export const WANTED = {
   KS01: { who: 'Signy', L: [['planks', 10, 20, 3], ['stone', 20, 40, 1], ['nails', 20, 40, .6], ['cloth', 3, 6, 8], ['iron_ingot', 2, 4, 11], ['charcoal', 8, 16, 1.6], ['arrows', 10, 20, 1.4], ['leather', 2, 5, 7], ['stew', 1, 3, 18], ['resin', 3, 6, 4]] },
