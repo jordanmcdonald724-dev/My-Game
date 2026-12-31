@@ -20,8 +20,8 @@ Checked at version 0.5.0. **Done** means built and passing automated play tests;
 | 5 Start, teaching, journal | Part | Start, guaranteed supplies, knife, damaged boat, goals checked against the world, journal, help, map with your own markers | Discovered recipes in the journal |
 | 6 Movement and safety | Part | Walk, sprint, crouch, jump, ladders, swimming that tires and then drowns you, eight quick slots, death sack, stuck recovery, reboarding | Aim, block, dodge |
 | 7 Survival, time, weather | Part | Health, hunger, stamina, 48-minute day, shelter check, sleep that needs shelter and quiet, rest bonus, rain that puts out open fires | Cold, wetness, warmth from fires, named weather states |
-| 8 Resources | Part | Wood, stone, fibre, rope, berries, mushrooms, meat, six fish, silver, iron ore; 24 slots; regrowth rules; animals return after three days | Hardwood, planks, resin, hide, leather, charcoal, ingots, nails, cloth, sailcloth, bandages |
-| 9 Workstations | Part | Campfire with fuel and a cooking panel, workbench | Carpenter bench, tanning rack, kiln, forge, sailmaker; queues and unlocks |
+| 8 Resources | Part | Wood, stone, fibre, rope, berries, mushrooms, meat, six fish, silver, iron ore; 24 slots; regrowth rules; animals return after three days | Hardwood, planks, resin, cloth, sailcloth, bandages |
+| 9 Workstations | Part | Campfire, workbench, kiln, forge and tanning frame with timed loads and unlocks | Carpenter bench, sailmaker |
 | 10 Equipment and food | Part | Two fishing rods, six fish, set nets, stone knife, axe and pickaxe, spear, iron axe, roast meat, stew | Club, shield, bow, arrows, iron pickaxe, spear and sword, clothing, cloak; item condition and repair |
 | 11 Construction | Part | All 18 structural and home pieces, plus a gable; support rule; 75% refund; keep-clear zones round sites | Four shore pieces, the new stations, structure damage and repair |
 | 12 Combat | Part | One-hit-per-swing melee; wolf with patrol, warning, chase, leash; deer that flee | Boar, both raiders, block, dodge, bow, armour, camps |

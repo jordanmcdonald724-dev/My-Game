@@ -41,3 +41,7 @@
 | Newcomers have 20 minutes' protection; the landing, market and people's homes are common ground | A place to start and to trade | `SAFE` |
 | Private worlds can switch fighting off | Families and friends | `peace` |
 | Longship: plain carved posts, rust-red sail, no dragon head or shields | The owner's vessel board | `src/models.js` |
+| Workshops at Old Harbour are open to all; using them teaches you to build your own | The brief unlocks kilns and forges by inspecting ore; this way the first ingot needs no guide | `src/works.js` |
+| Amounts are the brief's: 2 hide a leather, 4 wood for 2 charcoal, 2 ore and 1 charcoal an ingot, 1 ingot for 10 nails | Until hardwood and cloth exist, the iron spear uses plain wood and leather clothing uses rope | `WORKS` in `server/proto.js`, `RECIPES` |
+| A longship needs 60 nails in place of 12 ore | It is the same 12 ore, but now through the forge | `VESSELS` |
+| Old workshops hold one load for each team; the server keeps the time | Nobody can block or empty another team's load | `work`, `gather` in `server/room.js` |

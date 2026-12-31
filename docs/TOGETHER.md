@@ -1,6 +1,6 @@
 # Playing together
 
-Early test, 0.7.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
+Early test, 0.8.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
 
 ## What is shared
 
@@ -9,7 +9,7 @@ Early test, 0.7.0. **Title screen, Play together**: join a world, start a privat
 | Players, team, name, look | Pack, health, hunger, goals, journal |
 | Buildings, doors, fires, nets | Wolves and deer |
 | Trees, stones, plants, ore | Talking, trading and favours |
-| Chests, sacks, boats and cargo | Old chests at sites, the damaged boat |
+| Chests, sacks, boats and cargo, workshops | Old chests at sites, the damaged boat |
 | Time of day, weather, waves | |
 
 What a team builds is theirs: others can't open, take apart or bar it, except in a raid.

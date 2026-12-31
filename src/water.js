@@ -66,7 +66,7 @@ void main(){ vec3 V=cameraPosition-vW; float dist=length(V); V/=dist; float st=m
  vec3 t1=texture2D(uRip,a).rgb,t2=texture2D(uRip,b).rgb; vec2 r=(t1.rg+t2.rg-1.); vec3 N=normalize(vec3(r.x*.4,1.,r.y*.4)); float F=.03+.8*pow(1.-max(dot(N,V),0.),5.); vec3 R=reflect(-V,N); R.y=abs(R.y); float day=clamp(uSunI*.3,.08,1.); vec3 L=uHorizon*.55+uSunCol*.6*day;
  vec3 c=mix(vec3(.03,.17,.19)*L,skyBase(R),F)+uSunCol*pow(max(dot(N,normalize(V+uSunDir)),0.),200.)*uSunI;
  float f=smoothstep(.5,.72,t1.b*.6+t2.b*.45+st*.55-.02)*smoothstep(.0,.25,st+.04*step(0.,vS)); f=max(f,st*.55); c=mix(c,L*1.05,clamp(f,0.,1.));
- float al=mix(.72,.96,max(st,F)); if(vS>-.2) al*=smoothstep(1.,.75,abs(vU.x)+(t1.b-.5)*st*.8); c=mix(c,uHorizon,1.-exp(-uFogD*uFogD*dist*dist)); gl_FragColor=vec4(c,al);
+ float al=mix(.72,.96,max(st,F)); if(st>.25){ float k=texture2D(uRip,vec2(vU.x*.9,vU.y*.012-uTime*.21)).b, k2=texture2D(uRip,vec2(vU.x*2.1+.3,vU.y*.02-uTime*.34)).b; c*=mix(1.,.6+.62*smoothstep(.3,.7,k*.6+k2*.4),st*.85); } if(vS>-.2) al*=smoothstep(1.,mix(.75,.5,st),abs(vU.x)+(t1.b-.5)*mix(.0,.34,st)); c=mix(c,uHorizon,1.-exp(-uFogD*uFogD*dist*dist)); gl_FragColor=vec4(c,al);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }` })); fresh.frustumCulled = false; fresh.renderOrder = 3; scene.add(fresh);

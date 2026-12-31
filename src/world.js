@@ -4,6 +4,9 @@ import data from './world-data.json';
 // The traced data is 1254 x 1254 at 4 m. Heights are refined to 2 m on load, with rock and soil detail added.
 export const NB = data.n, CB = data.cell, N = NB * 2, CELL = CB / 2, HALF = NB * CB / 2, SY = data.sy;
 export const sites = data.sites, lakes = data.lakes, rivers = data.rivers;
+// The falls at the Waterfall Landing drop straight into the sea: their old valley is cut down into a narrow inlet
+export const INLET = { pool: [171, -1253, 23], line: [[171, -1253], [172, -1200], [175, -1150], [178, -1115], [171, -1085], [171, -1040], [160, -1010]] };
+{ const p = rivers[1].p, i = p.findIndex(q => q[1] > -1290); p.splice(i); p.push([170, -1287, 53], [170.2, -1281, 49.5], [170.4, -1277, 38], [170.7, -1274, 17], [171, -1272.6, .1]); }
 export let H, C1, C2;           // heights (m), cover 1 (forest, rock, sand, snow), cover 2 (autumn, trail, wet, meadow)
 export const tex = {};
 export async function loadWorld(onProgress) {
@@ -12,7 +15,7 @@ export async function loadWorld(onProgress) {
   const buf = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const nb = NB * NB, h16 = new Int16Array(buf, 0, nb);
   C1 = new Uint8Array(buf, nb * 2, nb * 4); C2 = new Uint8Array(buf, nb * 6, nb * 4);
-  H = refine(h16); const n2 = N * N; await new Promise(r => setTimeout(r));
+  H = refine(h16); reshape(); const n2 = N * N; await new Promise(r => setTimeout(r));
   onProgress?.(0.5);
   const t = (d, f, type, filter, mip, n = N) => { const x = new THREE.DataTexture(d, n, n, f, type); x.magFilter = filter; x.minFilter = mip ? THREE.LinearMipmapLinearFilter : filter; x.generateMipmaps = !!mip; x.anisotropy = mip ? 4 : 1; x.needsUpdate = true; return x; };
   tex.height = t(H, THREE.RedFormat, THREE.FloatType, THREE.NearestFilter);
@@ -43,6 +46,12 @@ function refine(b) {
 export const PN = 4096, PATH = new Uint8Array(PN * PN), PC = NB * CB / PN;
 export function wear(x, z, r, v = 1) { const u = (x + HALF) / PC, w = (z + HALF) / PC, R = Math.ceil(r / PC) + 1; for (let j = Math.max(0, w - R | 0); j <= Math.min(PN - 1, w + R); j++) for (let i = Math.max(0, u - R | 0); i <= Math.min(PN - 1, u + R); i++) { const d = Math.hypot(i + .5 - u, j + .5 - w) * PC / r, a = v * 255 * Math.min(1, Math.max(0, (1.25 - d) / .6)); if (a > PATH[j * PN + i]) PATH[j * PN + i] = a; } }
 export const pathAt = (x, z) => { const i = (x + HALF) / PC | 0, j = (z + HALF) / PC | 0; return i < 0 || j < 0 || i >= PN || j >= PN ? 0 : PATH[j * PN + i] / 255; };
+function reshape() {
+  const each = (x0, x1, z0, z1, f) => { const I = v => Math.round((v + HALF) / CELL); for (let j = I(z0); j <= I(z1); j++) for (let i = I(x0); i <= I(x1); i++) { const o = j * N + i; H[o] = f(i * CELL - HALF, j * CELL - HALF, H[o]); } };
+  const L = INLET.line, [px, pz, pr] = INLET.pool; each(60, 290, -1300, -990, (x, z, h) => { let d = 1e9; for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], ux = b[0] - a[0], uz = b[1] - a[1], t = clamp(((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz)); d = Math.min(d, Math.hypot(x - a[0] - ux * t, z - a[1] - uz * t) - 13); } d = Math.min(d, Math.hypot(x - px, z - pz) - pr); const w = Math.sin(x * .21) * Math.sin(z * .17) * 1.6, e = d + w; if (e < 0) return Math.min(h, -5 + clamp(e / 6 + 1) * 1.5); const west = x < 172 && z > -1236 && z < -1164, k = z < -1262 ? 7 : 2.4, y = west ? (e < 3 ? -3.5 + e * 1.55 : 1.15 + (e - 3) * .34) : -3.5 + e * k; const r = west ? 1 : e < 30 ? 1 : 0; return r ? Math.min(h, y + (west ? smooth(20, 46, Math.abs(z + 1200)) * 9 : 0)) : h; });
+  // a level yard by the mill stream, just above the water
+  const q = MILL; each(q.x - 34, q.x + 34, q.z - 34, q.z + 34, (x, z, h) => { let dr = 1e9; for (const p of riverPts) if (Math.abs(p.x - x) < 16 && Math.abs(p.z - z) < 16) dr = Math.min(dr, Math.hypot(p.x - x, p.z - z) - p.w / 2); if (dr < 1.2) return h; const d = Math.hypot(x - q.x, z - q.z), t = q.y + .55 + clamp((dr - 1.2) / 14) * .8; return lerp(t, h, smooth(17, 33, d)); });
+}
 export function height(x, z) {
   let u = (x + HALF) / CELL, v = (z + HALF) / CELL;
   if (u < 0 || v < 0 || u >= N - 1 || v >= N - 1) return -40;
@@ -55,6 +64,8 @@ export function cover(set, ch, x, z) { const i = Math.round((x + HALF) / CB), j 
 const riverHash = new Map();
 export const riverPts = [];
 for (const r of rivers) r.p.forEach((p, i) => { const q = r.p[i + 1]; if (!q) return; const L = Math.hypot(q[0] - p[0], q[1] - p[1]), k = Math.max(1, Math.ceil(L / 2)); for (let s = 0; s < k; s++) { const t = s / k, o = { x: p[0] + (q[0] - p[0]) * t, z: p[1] + (q[1] - p[1]) * t, y: p[2] + (q[2] - p[2]) * t, w: r.w }; riverPts.push(o); const key = (o.x >> 3) + ',' + (o.z >> 3); if (!riverHash.has(key)) riverHash.set(key, []); riverHash.get(key).push(o); } });
+// The mill stands on the outer bank where the river bends: a point on the water, and the way from the bank to the water
+export const MILL = (() => { const p = riverPts.filter(p => Math.hypot(p.x + 748, p.z + 424) < 60), o = p.reduce((a, b) => Math.hypot(b.x + 749, b.z + 412) < Math.hypot(a.x + 749, a.z + 412) ? b : a), i = p.indexOf(o), a = p[i - 2], b = p[i + 2], l = Math.hypot(b.x - a.x, b.z - a.z), n = [-(b.z - a.z) / l, (b.x - a.x) / l], s = n[0] > 0 ? 1 : -1, f = [n[0] * s, n[1] * s]; return { rx: o.x, rz: o.z, y: o.y, w: o.w, f, x: o.x - f[0] * 14, z: o.z - f[1] * 14 }; })();
 export function freshWater(x, z) {
   for (const [lx, lz, rx, rz, y] of lakes) if (((x - lx) / rx) ** 2 + ((z - lz) / rz) ** 2 < 1.5 && height(x, z) < y) return y;
   let best = 1e9, y = null; const cx = x >> 3, cz = z >> 3;
