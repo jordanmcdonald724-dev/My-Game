@@ -1,13 +1,13 @@
 # Playing together
 
-Early test, 0.8.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
+Early test, 0.9.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
 
 ## What is shared
 
 | Shared through the server | Each player's own, for now |
 |---|---|
 | Players, team, name, look | Pack, health, hunger, goals, journal |
-| Buildings, doors, fires, nets | Wolves and deer |
+| Buildings, doors, fires, nets | Wolves, deer, raiders and villagers |
 | Trees, stones, plants, ore | Talking, trading and favours |
 | Chests, sacks, boats and cargo, workshops | Old chests at sites, the damaged boat |
 | Time of day, weather, waves | |
@@ -44,6 +44,6 @@ Teams can fight anywhere but common ground. To break into a home, a team declare
 
 ## Next
 
-1. Wolves and deer shared by everyone near them.
+1. Wolves, deer and raiders shared by everyone near them.
 2. Trading and favours that work for a team.
 3. Worlds that last longer than a day.

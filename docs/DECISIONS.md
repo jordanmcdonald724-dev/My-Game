@@ -45,3 +45,10 @@
 | Amounts are the brief's: 2 hide a leather, 4 wood for 2 charcoal, 2 ore and 1 charcoal an ingot, 1 ingot for 10 nails | Until hardwood and cloth exist, the iron spear uses plain wood and leather clothing uses rope | `WORKS` in `server/proto.js`, `RECIPES` |
 | A longship needs 60 nails in place of 12 ore | It is the same 12 ore, but now through the forge | `VESSELS` |
 | Old workshops hold one load for each team; the server keeps the time | Nobody can block or empty another team's load | `work`, `gather` in `server/room.js` |
+| A longship takes 80 planks, 24 hardwood, 60 nails, 16 rope and 8 sailcloth; the brief says 100, 40, 80, 30 and 24 | 24 sailcloth is 288 flax plants. Same recipe, less repetition | `VESSELS` |
+| A new small boat needs no iron or hardwood, unlike the brief | Hardwood needs an iron axe, and the first iron is across the water. Repairing the hamlet's boat still costs only wood and rope | `VESSELS` |
+| Oaks need an iron axe | The brief. Trees of that kind could be felled with stone before 0.9.0 | `isOak` in `src/game.js` |
+| Raiders hold the stronghold, hideout and cliff storehouse, not the Farmstead Hall | Torsten and his neighbours live there | `CAMPS` in `src/raiders.js` |
+| At most two raiders strike at once, and arrows are aimed with an error that grows with distance | A fight you can read and win | `src/raiders.js` |
+| Raiders and villagers are each player's own in a shared world, like wolves | Sharing all of them is one job, and still to do | |
+| Cold slows stamina and quickens hunger, never kills | It should make you want a cloak, not a wiki | `mending` in `src/wheel.js` |

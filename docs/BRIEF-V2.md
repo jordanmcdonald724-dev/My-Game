@@ -16,13 +16,13 @@ Checked at version 0.5.0. **Done** means built and passing automated play tests;
 | 1 Product identity | Done | Single-player, first-person on foot and at sea, 3.1 miles a side, handmade map; a browser game by the owner's choice | A Windows download, if wanted for selling |
 | 2 Gameplay loop | Part | Arrival, homestead, coastal travel and longship stages | Skilled craft, iron equipment and regional mastery stages |
 | 3 World geography | Done | Coast, fjord, bay, highlands, lake and islands; a longship fits every channel; docks; edge of the world turns you back | Owner's approval of the two widened channels |
-| 4 Sites | Part | All 24 placed with approach, identity, finite reward and journal entry; six records | Raiders at the guarded sites; sites that teach carpentry and leatherwork don't unlock anything yet |
+| 4 Sites | Part | All 24 placed with approach, identity, finite reward and journal entry; six records | Dressing of occupied and cleared camps |
 | 5 Start, teaching, journal | Part | Start, guaranteed supplies, knife, damaged boat, goals checked against the world, journal, help, map with your own markers | Discovered recipes in the journal |
 | 6 Movement and safety | Part | Walk, sprint, crouch, jump, ladders, swimming that tires and then drowns you, eight quick slots, death sack, stuck recovery, reboarding | Aim, block, dodge |
 | 7 Survival, time, weather | Part | Health, hunger, stamina, 48-minute day, shelter check, sleep that needs shelter and quiet, rest bonus, rain that puts out open fires | Cold, wetness, warmth from fires, named weather states |
-| 8 Resources | Part | Wood, stone, fibre, rope, berries, mushrooms, meat, six fish, silver, iron ore; 24 slots; regrowth rules; animals return after three days | Hardwood, planks, resin, cloth, sailcloth, bandages |
-| 9 Workstations | Part | Campfire, workbench, kiln, forge and tanning frame with timed loads and unlocks | Carpenter bench, sailmaker |
-| 10 Equipment and food | Part | Two fishing rods, six fish, set nets, stone knife, axe and pickaxe, spear, iron axe, roast meat, stew | Club, shield, bow, arrows, iron pickaxe, spear and sword, clothing, cloak; item condition and repair |
+| 8 Resources | Done | Every material in the brief; 24 slots; regrowth rules | Mined-out rock and stumps that stay |
+| 9 Workstations | Done | Campfire, workbench, carpenter's bench, loom, tanning frame, kiln, forge; timed loads; unlocked by using or finding one | |
+| 10 Equipment and food | Part | All tools and weapons, shield, leather set, cloak, bandages, food | Item condition and repair |
 | 11 Construction | Part | All 18 structural and home pieces, plus a gable; support rule; 75% refund; keep-clear zones round sites | Four shore pieces, the new stations, structure damage and repair |
 | 12 Combat | Part | One-hit-per-swing melee; wolf with patrol, warning, chase, leash; deer that flee | Boar, both raiders, block, dodge, bow, armour, camps |
 | 13 Vessels, wind, water | Part | Both boats: rowing, sail, steering, 12 and 48 slot cargo, grounding | Wind, mooring, cargo slowing the boat, hull condition |

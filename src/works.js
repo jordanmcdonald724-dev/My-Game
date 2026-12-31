@@ -1,6 +1,6 @@
 // Workshops: put materials in, come back for what they become. Alone the world's day keeps the time; together, the server does.
 import * as THREE from 'three'; import { clamp } from './world.js'; import { ITEMS, PIECES } from './data.js'; import * as Inv from './inventory.js'; import { STATION, WORKS, BATCH, seconds } from '../server/proto.js'; import { M } from './util.js';
-const TEACH = { kiln: 'metal', forge: 'metal', tanning: 'hides' }, TOP = { kiln: [1.85, 0, 0], forge: [3.35, 0, -.4] };
+const TEACH = { kiln: 'metal', forge: 'metal', tanning: 'hides', carpenter: 'planks', sailmaker: 'sails' }, TOP = { kiln: [1.85, 0, 0], forge: [3.35, 0, -.4] };
 export const Works = Base => class extends Base {
   wkey(s) { return s.fixed && this.net ? `${s.id}.${this.net.team}` : s.id; }
   job(s) { return (this.net ? this.net.wk : this.works).get(this.wkey(s)); }
@@ -12,8 +12,11 @@ export const Works = Base => class extends Base {
   // stop: also take back what hasn't been started. The batch in hand counts as not started
   collect(s, stop) { const j = this.job(s); if (!j) return; const p = this.progress2(j); if (!p.ready && !stop) return; if (this.net) { this.net.send({ k: 'gather', id: s.id, ...(stop ? { stop: 1 } : {}) }); return; } j.c = p.done; if (stop || p.done >= j.n) this.works.delete(s.id); this.hand(j.r, p.ready, stop ? p.left : 0); }
   hand(r, n, back) { const W = WORKS[r]; this.dip = 1; this.audio.play(W.st === 'forge' ? 'metal' : 'cloth', .6); if (n) { this.give(W.out, n * W.n); this.made[W.out] = 1; this.stat.made = (this.stat.made || 0) + n; } if (back) for (const i in W.cost) this.give(i, W.cost[i] * back); this.changed(); if (this.ui.panel === 'work') this.ui.draw(); }
-  learn(f) { if (!f || this.flags[f]) return; this.flags[f] = 1; this.ui.toast(f === 'metal' ? 'You can now build a kiln and a forge' : 'You can now build a tanning frame', 'big'); }
-  learnAt(l) { if (['NH01', 'NH04', 'OI01'].includes(l.id)) this.learn('metal'); if (['EF04', 'WL02'].includes(l.id)) this.learn('hides'); }
+  learn(f) { if (!f || this.flags[f]) return; this.flags[f] = 1; this.ui.toast({ metal: 'You can now build a kiln and a forge', hides: 'You can now build a tanning frame', planks: 'You can now build a carpenter\'s bench', sails: 'You can now build a loom' }[f], 'big'); }
+  learnAt(l) { if (['NH01', 'NH04', 'OI01'].includes(l.id)) this.learn('metal'); if (['EF04', 'WL02'].includes(l.id)) this.learn('hides'); if (l.id === 'WL03') this.learn('planks'); }
+  // resin trees: each gives some once a day
+  tapReady(t) { return !(this.gone.get(t.id) > this.day()); }
+  tap(t) { if (this.busy > 0 || !this.tapReady(t)) return; this.busy = .6; this.dip = 1; this.body.play('gather', .5); this.audio.play('cloth', .5); const got = () => this.give('resin', 3); if (this.net) { this.net.takes.set(t.id, got); this.net.send({ k: 'take', id: t.id, g: 2880 }); } else { this.gone.set(t.id, this.day() + 1); got(); } }
   plan() { const q = super.plan(), B = this.build, D = !B.ship && PIECES[B.kind]; if (q && D?.needs && !this.flags[D.needs]) q.why = D.why; return q; }
   dismantle() { const q = this.aimPiece(); if (q && this.job(q)) { this.ui.toast('Empty it first: something is still inside', 'no'); return false; } return super.dismantle(); }
   workActions(s) { const j = this.job(s), name = STATION[s.k].toLowerCase(), open = () => { this.bench = s; this.ui.open('work'); }; if (s.team !== undefined && this.net && s.team !== this.net.team) return [{ key: 'use', t: `Use ${name}`, ok: false, why: 'it belongs to another team', run() { } }]; if (!j) return [{ key: 'use', t: `Use ${name}`, ok: true, why: '', run: open }]; const p = this.progress2(j), out = ITEMS[p.W.out].name.toLowerCase(); return p.ready ? [{ key: 'use', t: `Take ${p.ready * p.W.n} ${out}`, ok: true, why: p.left ? `${p.left} still to come` : '', run: () => this.collect(s) }, { key: 'alt', t: `Look at the ${name}`, ok: true, why: '', run: open }] : [{ key: 'use', t: `Look at the ${name}`, ok: true, why: `${out} in ${p.next} s`, run: open }]; }

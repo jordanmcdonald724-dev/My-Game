@@ -39,10 +39,12 @@ Weathered grey boards with tarred feet, fieldstone footings, lashed timber, sod 
 | Building kit, shore kit, both vessels | Done to the boards. Longship has berth, fire box, cargo; **sleeping and cooking aboard don't work yet** |
 | Tools and weapons sheet | Done, club and iron pickaxe and spear included. Wear and repair not started |
 | Workbench, cooking hearth, chest, bed, torch | Done |
-| Forge, kiln, tanning frame | **Working**: charcoal, iron, nails, leather, tools |
+| Forge, kiln, tanning frame, carpenter's bench, loom | **Working** |
+| Villagers | Thirteen, beside the seven named people: they work, walk, sit, talk, and go in at night |
+| Build and crafting menus | In sections, each piece with a picture; item wheel on **Q** |
 | Drying rack, garden | Scenery only |
 | Trees, grass, rock, footpaths | Reworked towards the boards |
-| Boar, raiders, clothing sets, damage states of boats | Not started |
+| Boar, damage states of boats | Not started |
 
 ## Cost of the new look
 
@@ -52,13 +54,13 @@ Triangles drawn, before and after the change, before the last trim of the spruce
 
 | Board | Used so far | Still to do |
 |---|---|---|
-| Resources and processed materials | Hide, leather, charcoal, ingots, nails | Hardwood, resin, planks, cloth, sailcloth, bandages; painted item pictures; resin trees and stumps you can use |
+| Resources and processed materials | **All of it**: hardwood from oaks, resin from pines and the grove, planks, cloth, sailcloth, bandages, hide, leather, charcoal, ingots, nails | Painted item pictures; stumps and mined-out rock that stay visible |
 | Structural building kit | Red paint marks, door braces, rail fence, planked gate | Shingled sloped roof next to the sod ridge, open doorway frame |
-| Player clothing | Leather set as an item | Leather and fur cloak seen on the body and arms; cold |
-| Raider family | | Raiders with axe or bow in guarded places, with the four poses |
+| Player clothing | Leather set and fur cloak as items; cold on high ground, at night and in heavy rain | Both seen on the body and arms |
+| Raider family | **Done**: axe and bow raiders with sash, leg wraps, quiver and split shield; guarded approach, block, bow drawn, low alert crouch. At the stronghold, hideout and cliff storehouse | Occupied and cleared dressing of their camps |
 | WL04, SB02, SB03, NH02 close-ups | Quay, broken jetty, chimneys, bent pine | See the table above |
 | Shore construction kit | Mooring posts, braced piles | Docks and moorings players can build; shipyard frame that building a longship needs |
-| Regional foliage | | Pines with open crowns, white birch bark, oaks, reeds with plumes, clover and bellflowers |
+| Regional foliage | Broad oaks | Pines with open crowns, white birch bark, reeds with plumes, clover and bellflowers |
 | Terrain and surfaces | Grey granite, soil paths | Pebble shores, wet dark rock, moss cushions, patchy snow |
 | Reusable ruin language | | Broken bays, fallen roofs, damaged doors, patched cloth |
 | Weather and visibility | Rain, fog and wind exist | Wet surfaces, flags that stream in the wind, stronger surf, chips and dust when working |
