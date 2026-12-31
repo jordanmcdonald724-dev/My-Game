@@ -4,3 +4,6 @@ dist/
 *.log
 shots/
 tools/work/
+
+# Models from bought packs: used by the published game, not for the public repository
+public/models/fish/

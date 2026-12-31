@@ -62,19 +62,41 @@ def carve(h, final):
 # ---- 4. Old Harbour: a round cove with a low shore, and the hill behind it as it was
 q = np.hypot((X + 222) / 92, (Z - 676) / 66); cove = (q - 1) * 74 + noise(18) * 1.5 + noise(60) * 2.5; land = Z < 716
 def harbour(h):
-    d = np.maximum(0, cove); shelf = 1.15 + .02 * np.minimum(d, 17) + .205 * np.maximum(0, d - 17); w = ss(185, 115, d) * land; h = h + (np.minimum(h, shelf) - h) * w
+    d = np.maximum(0, cove); shelf = 1.2 + .035 * np.minimum(d, 20) + .072 * np.maximum(0, d - 20); town = ss(40, 0, np.hypot(np.maximum(0, np.abs(X + 226) - 118), np.maximum(0, 470 - Z))); w = ss(330, 150, d) * land; h = h + (np.minimum(h, shelf) - h) * w; h = h + (shelf - h) * town * land * (d > 0)   # the town climbs the hill no faster than a loaded cart can
     h = np.where((d < 17) & (Z < 640) & (d > 0), np.maximum(h, 1.05 + .02 * d), h); return np.where(cove < 0, np.minimum(h, np.maximum(-3.6, .9 + cove * .55)), h)
 # ---- 5. King's Seat on its headland, Western Town on a wide level green
 def towns(h):
-    for x, z, rx, rz, y, e in [(964, -1156, 110, 100, 22, 76), (933, -1206, 40, 28, 28, 26), (-1128, -688, 112, 104, 9.6, 80), (-237, 500, 15, 17, 22.5, 42)]:
+    for x, z, rx, rz, y, e in [(964, -1156, 116, 106, 11.5, 140), (933, -1206, 42, 30, 13.2, 30), (-1128, -688, 112, 104, 9.6, 80), (-1128, -688, 60, 50, 9.6, 60)]:
         q = np.hypot((X - x) / rx, (Z - z) / rz); o = np.maximum(0, q - 1) * min(rx, rz) + noise(24) * 4 * ss(1, 1.4, q); h = h + (y + noise(30) * .35 - h) * ss(e, 0, o) * np.where((h > .8) | (o <= 0), 1, 0)
     return h
 fair = np.maximum(h0, -4.5); ship = ss(-2, -3, blur(h0, .8)) * (1 - ss(92, 60, np.abs(X + 222)) * ss(80, 50, np.abs(Z - 690)))   # water deep enough for a longship stays that deep
 sound = np.clip(blur((h0 < -1.8).astype(float), 1.2) * 1.7 - .1, 0, 1) * ss(-1020, -1090, Z)              # and the narrow sounds round the highlands stay wide enough for her
+# ---- gentle country where people live: the land behind the landing, and a level place under every farm, camp and hamlet
+k = near(-640, 590, 210, 150); h = np.where(h > 3, 3 + (h - 3) * (1 - .66 * k), h); k = near(150, 800, 120, 120); h = np.where(h > 3, 3 + (h - 3) * (1 - .5 * k), h)
+HOMES = [(-724, 692, 40, 60, 5.0), (180, 820, 44, 60, 5.2), (460, 1072, 26, 50, 0), (-628, -1455, 28, 80, 4.2), (540, -316, 34, 50, 0), (1800, -806, 36, 55, 8.0), (1392, -160, 32, 60, 7), (-988, 1632, 26, 40, 0), (-960, 1652, 26, 40, 0), (-722, -232, 24, 34, 5.6), (-1100, -1820, 30, 44, 0), (2012, -348, 26, 40, 0), (-1048, -48, 44, 50, 0), (-848, -1100, 46, 50, 0)]
+planes = []
+for x, z, r, e, y in HOMES:
+    m = np.hypot(X - x, Z - z) < r * 1.5; A = np.c_[X[m] - x, Z[m] - z, np.ones(m.sum())]; g = np.linalg.lstsq(A, h[m], rcond=None)[0]; f = min(1, .045 / max(1e-6, np.hypot(g[0], g[1]))); planes.append((x, z, r, e, g[0] * f, g[1] * f, y or g[2]))
+def places(h):
+    for x, z, r, e, a, b, y in planes: k = near(x, z, r, e); h = h + (np.where((h > .6) | (np.hypot(X - x, Z - z) < r * .6), np.maximum(1.2, y + a * (X - x) + b * (Z - z)), h) - h) * k
+    return h
+# ---- roads: an even grade along them, level across, and shoulders that run out into the land
+def grade(h, last=False):
+    for P in json.load(open('src/roads.json'))['roads']:
+        q = np.array([p[:2] for p in P], float); L = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; t = np.arange(0, L[-1] + 3, 4.); x, z = np.interp(t, L, q[:, 0]), np.interp(t, L, q[:, 1])
+        for _ in range(12): x[1:-1] = (x[:-2] + 2 * x[1:-1] + x[2:]) / 4; z[1:-1] = (z[:-2] + 2 * z[1:-1] + z[2:]) / 4
+        y = np.maximum(1.3, h[((z + HALF) / CB).astype(int), ((x + HALF) / CB).astype(int)]); fix = {i * (len(t) - 1): p[2] for i, p in ((0, P[0]), (1, P[-1])) if len(p) > 2}
+        for i, v in fix.items(): y[i] = v
+        for _ in range(500):
+            y[1:-1] = (y[:-2] + 2 * y[1:-1] + y[2:]) / 4; g = np.diff(y); o = np.sign(g) * np.maximum(0, np.abs(g) - .085 * 4) * .5; y[:-1] += o; y[1:] -= o
+            for i, v in fix.items(): y[i] = v
+        D, Y = dist(np.c_[x, z, y]); k = ss(34, 6, D) * np.where(h > -.3, 1, 0); h = h + (Y - h) * k
+        if last: C[1, :, :, 1] = np.maximum(C[1, :, :, 1], 150 * ss(5, 1.5, D)); C[0, :, :, 0] *= 1 - ss(15, 8, D)
+    return h
 kept = 1 - near(964, -1156, 122, 26); ship *= kept; sound *= kept
 for step in range(3):
-    h = towns(harbour(carve(h, 0))); h = settle(h, lim, 90); a = blur(h, 1.1); m = (1 - high) * (1 - keep); h = h + (a - h) * m
-h = settle(h + (np.minimum(h, fair) - h) * ship, lim, 60); h = harbour(carve(towns(h), 1)); a = blur(h, .7); h = h + (a - h) * (1 - high) * (1 - keep) * ss(0, .8, np.abs(h)); h = carve(h, 1); h = h + (np.minimum(h, -3.6) - h) * sound * (1 - keep)
+    h = grade(places(towns(harbour(carve(h, 0))))); h = settle(h, lim, 90); a = blur(h, 1.1); m = (1 - high) * (1 - keep); h = h + (a - h) * m
+h = settle(h + (np.minimum(h, fair) - h) * ship, lim, 60); h = grade(places(harbour(carve(towns(h), 1)))); a = blur(h, .7); h = h + (a - h) * (1 - high) * (1 - keep) * ss(0, .8, np.abs(h)); h = grade(h, True); h = carve(h, 1); h = h + (np.minimum(h, -3.6) - h) * sound * (1 - keep)
 # ---- the three caves each go into a crag of their own
 def crag(h, x, z, a, L, H, sea=0):
     s, c = np.sin(a), np.cos(a); d = (X - x) * s + (Z - z) * c; r = np.abs((X - x) * c - (Z - z) * s); y = 0 if sea else float(h[int((z + HALF) / CB), int((x + HALF) / CB)]); side = ss(34, 15, r + noise(20) * 5) * ss(L + 44, L + 16, d)
