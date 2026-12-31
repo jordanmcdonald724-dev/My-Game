@@ -1,6 +1,6 @@
 {
   "name": "my-game", "private": true, "version": "0.13.0", "type": "module",
-  "scripts": { "test": "node --test tests/core.test.js tests/server.test.js", "dev": "vite", "build": "vite build", "terrain": "python3 tools/mask.py && python3 tools/terrain.py" },
+  "scripts": { "test": "node --test tests/core.test.js tests/server.test.js tests/names.test.js", "dev": "vite", "build": "vite build", "terrain": "python3 tools/mask.py && python3 tools/terrain.py" },
   "dependencies": { "three": "0.186.1" },
   "devDependencies": { "vite": "^8.0.0" }
 }

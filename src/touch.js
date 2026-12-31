@@ -1,5 +1,5 @@
 // Playing on a phone or tablet: left thumb walks, right thumb looks, buttons for the rest. Appears at the first touch.
-const B = [['attack', 'Hit', 'big'], ['use', 'Use', ''], ['jump', 'Jump', ''], ['alt', 'Other', ''], ['cancel', 'Back', 'sm'], ['eat', 'Eat', 'sm'], ['crouch', 'Low', 'sm']], TOP = [['pause', 'Menu'], ['bag', 'Pack'], ['build', 'Build'], ['map', 'Map'], ['journal', 'Journal']];
+const B = [['attack', 'Hit', 'big'], ['use', 'Use', ''], ['jump', 'Jump', ''], ['alt', 'Other', ''], ['dodge', 'Dodge', 'sm'], ['cancel', 'Back', 'sm'], ['eat', 'Eat', 'sm'], ['crouch', 'Low', 'sm']], TOP = [['pause', 'Menu'], ['bag', 'Pack'], ['build', 'Build'], ['map', 'Map'], ['journal', 'Journal']];
 export const TOUCHNAME = Object.fromEntries([...B, ...TOP].map(([a, n]) => [a, n]));
 export const coarse = () => { try { return matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches; } catch { return false; } };
 export function touchControls(input, el, begin) {

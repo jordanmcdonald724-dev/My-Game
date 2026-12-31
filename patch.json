@@ -16,6 +16,11 @@
         "author": "Polyfork"
       },
       {
+        "files": "models/boar.gz",
+        "license": "CC-BY-4.0",
+        "author": "Polyfork"
+      },
+      {
         "files": "models/dog.gz",
         "license": "CC-BY-4.0",
         "author": "Polyfork"
