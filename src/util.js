@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { boxUV } from './flora.js';
 export { damp, clamp, lerp, smooth, angDiff, rng } from './world.js';
 const L = new THREE.TextureLoader();
+export const GZ = import.meta.env?.PROD ? '.gz' : ''; // the release holds models and code packed; the browser unpacks them
 const tex = (n, srgb, r = 1) => { const t = L.load(`./tex/${n}.jpg`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.setScalar(r); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 export const M = {}; const WOOD = new Set(['planks', 'dark', 'log', 'floor', 'fresh', 'tar', 'red']); let nth = 0;
 const canvasTex = (n, f) => { const c = document.createElement('canvas'); c.width = c.height = n; f(c.getContext('2d'), n); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; };

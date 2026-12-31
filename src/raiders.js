@@ -32,7 +32,7 @@ export class Raider {
   }
   shoot(p, d) { const g = this.g, s = Math.sin(this.yaw), c = Math.cos(this.yaw), a = [this.x + s * .7, this.y + 1.45, this.z + c * .7], v = 34, t = d / v, off = () => (Math.random() - .5) * (.6 + d * .055), T = [p.x + (p.vx || 0) * t * .6 + off(), p.y + (p.crouch ? .75 : 1.15) + off() * .5, p.z + (p.vz || 0) * t * .6 + off()], q = [T[0] - a[0], T[1] - a[1] + 4.9 * t * t, T[2] - a[2]].map(e => e / t), o = g.arrow(a, q, 0); o.mine = false; o.foe = this.T.dmg; o.from = { x: this.x, z: this.z }; g.shots.push(o); g.shotMob?.(a, q, this.T.dmg); this.p.play('shoot'); g.audio.play('swing', clamp(1 - d / 45) * .8, 1.5); }
   leave() { if (this.state === 'dead') return; this.state = 'leave'; this.t = 40; this.hit = this.aim = 0; this.dodge = 0; this.stuck = 0; }
-  remove() { this.g.scene.remove(this.p.root); }
+  remove() { this.p.dispose(); }
 }
 export const Raiders = Base => class extends Base {
   spawnRaiders() { if (!this.folkIn || !this.p) return; const p = this.p, act = new Set(this.animals.map(a => a.key)); for (const c of CAMPS) { if ((!this.net && this.flags['clear.' + c.id]) || !this.runs('r.' + c.id)) continue; const l = LANDMARKS.find(l => l.id === c.id), d = Math.hypot(l.px - p.x, l.pz - p.z); if (d > 150 || d < 34) continue; const s = Math.sin(l.yaw), k = Math.cos(l.yaw); for (let i = 0; i < c.at.length; i++) { const key = `r.${c.id}.${i}`; if (act.has(key) || this.isDead(key, RAIDER.respawnDays)) continue; const [r, f, bow] = c.at[i], [x, z] = this.near(l.px + r * k + f * s, l.pz - r * s + f * k, 14, .8); this.animals.push(new Raider(this, c, i, x, z, bow)); return; } } } // one body at a time, so arriving never stutters

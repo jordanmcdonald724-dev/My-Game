@@ -1,5 +1,5 @@
 // The Viking: a still model given a skeleton here, posed by code. Also used for villagers, crew and draugr.
-import * as THREE from 'three';
+import { GZ } from './util.js'; import * as THREE from 'three';
 import { M } from './util.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { damp, clamp } from './world.js';
@@ -15,7 +15,7 @@ const arm = new Set(['armR', 'foreR', 'handR', 'armL', 'foreL', 'handL']);
 const S = 1.86;
 export const V = {};
 export async function loadViking() {
-  const g = (await new GLTFLoader().loadAsync('./models/viking.glb')).scene; g.updateMatrixWorld(true); let m; g.traverse(o => { if (o.isMesh) m = o; });
+  const g = (await new GLTFLoader().loadAsync('./models/viking.glb' + GZ)).scene; g.updateMatrixWorld(true); let m; g.traverse(o => { if (o.isMesh) m = o; });
   const geo = m.geometry.clone().applyMatrix4(m.matrixWorld), pos = geo.attributes.position, n = pos.count, si = new Uint16Array(n * 4), sw = new Float32Array(n * 4), p = new THREE.Vector3(), l = new THREE.Line3(), c = new THREE.Vector3(), ham = new Uint8Array(n);
   const ha = new THREE.Vector3(-.135, .455, .005), hb = new THREE.Vector3(-.205, .12, .11);
   for (let i = 0; i < n; i++) {

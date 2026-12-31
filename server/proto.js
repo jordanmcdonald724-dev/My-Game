@@ -11,7 +11,7 @@ export function unpack(d, o) { return { i: d.getUint8(o), f: d.getUint8(o + 1), 
 // Everyone's clock: 34 minutes of light and 14 of dark, from eight in the morning on day 1
 const LIGHT = 34 * 60 / 14, DARK = 14 * 60 / 10, DAY = 48 * 60, OFF = 2.5 * LIGHT;
 export function clock(sec) { const s = sec + OFF, day = Math.floor(s / DAY), r = s - day * DAY; const h = r < 34 * 60 ? 5.5 + r / LIGHT : 19.5 + (r - 34 * 60) / DARK; return h >= 24 ? { day: day + 2, time: h - 24 } : { day: day + 1, time: h }; }
-const hash = (a, b) => { let h = Math.imul(a ^ 0x9e3779b9, 1274126177) ^ Math.imul(b + 77, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+export const hash = (a, b) => { let h = Math.imul(a ^ 0x9e3779b9, 1274126177) ^ Math.imul(b + 77, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 export function weather(sec, seed) { const n = Math.floor(sec / 170), r = n < 2 ? .9 : hash(n, seed); return { storm: r < .12 ? .6 + hash(n, seed + 1) * .2 : r < .4 ? .2 + hash(n, seed + 1) * .2 : 0, fog: r > .92 && n > 2 ? .7 : 0, wind: hash(n, seed + 2) * 6.28, force: 5 + hash(n, seed + 3) * 5 }; }
 // ---- fighting between teams. Damage and reach by what is in hand; how much a piece can take before it breaks
 export const WEAPON = { '': [5, 2.6], knife: [10, 2.7], axe: [14, 3], ironaxe: [22, 3], pick: [14, 3], rod: [4, 3], spear: [24, 3.9], sword: [32, 3.2], ironpick: [18, 3], ironspear: [30, 3.9], club: [18, 3], bow: [30, 95] };

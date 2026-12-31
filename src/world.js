@@ -13,8 +13,10 @@ export async function loadWorld(onProgress) {
   const res = await fetch('./data/world.dat');
   if (!res.ok) throw new Error('world.dat ' + res.status);
   const buf = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  const nb = NB * NB, h16 = new Int16Array(buf, 0, nb);
-  C1 = new Uint8Array(buf, nb * 2, nb * 4); C2 = new Uint8Array(buf, nb * 6, nb * 4);
+  // tools/pack.py stored each value as its difference from what its neighbours predict: add them back up
+  const nb = NB * NB, B = new Uint8Array(buf), h16 = new Int16Array(nb); if (String.fromCharCode(...B.subarray(0, 4)) !== 'VSW2' || B.length !== 8 + nb * 10) throw new Error('world.dat is not this version of the land'); C1 = new Uint8Array(nb * 4); C2 = new Uint8Array(nb * 4);
+  for (let i = 0, k = 8; i < nb; i++, k++) { const z = B[k] | B[k + nb] << 8, r = (z >>> 1) ^ -(z & 1), x = i % NB; h16[i] = r + (x && i >= NB ? h16[i - NB] + h16[i - 1] - h16[i - NB - 1] : x ? h16[i - 1] : i ? h16[i - NB] : 0); }
+  for (let c = 0; c < 8; c++) { const C = c < 4 ? C1 : C2, o = c & 3, w = NB * 4; for (let j = 0, k = 8 + nb * (2 + c), i = o; j < NB; j++) for (let x = 0; x < NB; x++, i += 4, k++) C[i] = B[k] + (x && j ? C[i - w] + C[i - 4] - C[i - w - 4] : x ? C[i - 4] : j ? C[i - w] : 0); }
   H = refine(h16); reshape(); const n2 = N * N; await new Promise(r => setTimeout(r));
   onProgress?.(0.5);
   const t = (d, f, type, filter, mip, n = N) => { const x = new THREE.DataTexture(d, n, n, f, type); x.magFilter = filter; x.minFilter = mip ? THREE.LinearMipmapLinearFilter : filter; x.generateMipmaps = !!mip; x.anisotropy = mip ? 4 : 1; x.needsUpdate = true; return x; };
