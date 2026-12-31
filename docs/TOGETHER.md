@@ -1,6 +1,6 @@
 # Playing together
 
-Early test, 0.9.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
+Early test, 0.10.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
 
 ## What is shared
 
@@ -44,6 +44,5 @@ Teams can fight anywhere but common ground. To break into a home, a team declare
 
 ## Next
 
-1. Wolves, deer and raiders shared by everyone near them.
 2. Trading and favours that work for a team.
 3. Worlds that last longer than a day.

@@ -22,9 +22,9 @@ Checked at version 0.5.0. **Done** means built and passing automated play tests;
 | 7 Survival, time, weather | Part | Health, hunger, stamina, 48-minute day, shelter check, sleep that needs shelter and quiet, rest bonus, rain that puts out open fires | Cold, wetness, warmth from fires, named weather states |
 | 8 Resources | Done | Every material in the brief; 24 slots; regrowth rules | Mined-out rock and stumps that stay |
 | 9 Workstations | Done | Campfire, workbench, carpenter's bench, loom, tanning frame, kiln, forge; timed loads; unlocked by using or finding one | |
-| 10 Equipment and food | Part | All tools and weapons, shield, leather set, cloak, bandages, food | Item condition and repair |
+| 10 Equipment and food | Done | All tools and weapons with wear and mending, shield, leather set, cloak, torch, bandages, food | |
 | 11 Construction | Part | All 18 structural and home pieces, plus a gable; support rule; 75% refund; keep-clear zones round sites | Four shore pieces, the new stations, structure damage and repair |
-| 12 Combat | Part | One-hit-per-swing melee; wolf with patrol, warning, chase, leash; deer that flee | Boar, both raiders, block, dodge, bow, armour, camps |
+| 12 Combat | Part | Wolves and both raiders with patrol, warning, chase and leash; block, bow, armour, camps | Boar, dodge |
 | 13 Vessels, wind, water | Part | Both boats: rowing, sail, steering, 12 and 48 slot cargo, grounding | Wind, mooring, cargo slowing the boat, hull condition |
 | 14 Vessel building and damage | Part | Repairing the hamlet boat for 16 wood and 4 rope; building both boats | Shipyard frame, full material costs, hull damage and recovery, berth and galley on the longship |
 | 15 Progression and completion | Part | Six records tracked | Old Harbour mooring, supply manifest, completion summary |

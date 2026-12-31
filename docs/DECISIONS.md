@@ -50,5 +50,10 @@
 | Oaks need an iron axe | The brief. Trees of that kind could be felled with stone before 0.9.0 | `isOak` in `src/game.js` |
 | Raiders hold the stronghold, hideout and cliff storehouse, not the Farmstead Hall | Torsten and his neighbours live there | `CAMPS` in `src/raiders.js` |
 | At most two raiders strike at once, and arrows are aimed with an error that grows with distance | A fight you can read and win | `src/raiders.js` |
-| Raiders and villagers are each player's own in a shared world, like wolves | Sharing all of them is one job, and still to do | |
 | Cold slows stamina and quickens hunger, never kills | It should make you want a cloak, not a wiki | `mending` in `src/wheel.js` |
+| Villagers follow a timetable worked out from the world's clock; raiders and animals are run by one player's page near them, and the server passes them on | Everyone sees the same people in the same places. Nothing runs where nobody is | `src/villagers.js`, `src/mobs.js` |
+| Favours, records, goals and old chests are each player's own | One player finishing a mission must never lock it for others | |
+| In a shared world the stronghold fills again after a day, and beaten raiders can be searched by everyone there | The same reason. Alone, it stays cleared for good | `GROUPS` in `src/mobs.js` |
+| Worn-out tools still work at a third of their strength | Nobody should be stuck without a tool | `wearOut` in `src/game.js` |
+| A hull at 0% floats low and slow, and never sinks | The board: riding lower but still afloat | `src/seafaring.js` |
+| Wind changes sailing speed from about half to a little over full; it never stops a ship | Enough to plan a route by | `drive` in `src/seafaring.js` |

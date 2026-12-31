@@ -1,6 +1,6 @@
 {
   "project": "nightcircutstudios/viking-survival",
-  "version": "1.0.0",
+  "version": "0.10.0",
   "channel": "public",
   "files": "dist",
   "recipe": {

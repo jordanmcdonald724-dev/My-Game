@@ -54,7 +54,10 @@ There are three worlds, kept in the browser's local storage. Each has a main sav
 | `src/folk.js`, `src/people.js`, `src/cast.js`, `src/person.js` | What people say and trade; talking and tasks; how they look |
 | `server/room.js`, `server/proto.js`, `src/online.js` | Playing together: the server's rules, what both sides share, the players' side |
 | `src/works.js` | Workshops |
-| `src/raiders.js`, `src/villagers.js` | Raiders; villagers and their day |
+| `src/raiders.js`, `src/villagers.js`, `src/mobs.js` | Raiders; villagers and their day; how both are shared |
+| `src/seafaring.js` | Wind, hull, mooring, life aboard |
+| `src/caves.js` | The caves |
+| `src/things.js` | A small model of every item, for its picture |
 | `src/wheel.js`, `src/pictures.js` | Item wheel, bandages and cold; pictures for the build menu |
 | `src/combat.js` | Shield, bow and arrows |
 | `src/architecture.js` | Everything built of wood, stone and sod |
