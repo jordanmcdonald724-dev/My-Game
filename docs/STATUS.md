@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.18.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.19.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -130,3 +130,9 @@ The owner met a step of about three metres in the river behind the landing: the 
 - **Ships.** Rowing boat (3 aboard), small boat (3), longship (6), warship (12, shields and striped sail).
 - **Reach.** A test finds a walkable way from ship water to every place. The furthest is Western Town, about 390 m.
 - **Known gaps.** Masts pass through low bridges. King's Seat is smaller than drawn: the picture shows it about 900 m wide.
+
+## Ground, fish and hands at 0.19.0
+
+- **Ground.** Towns, farms, camps and the country behind the landing stand on gentle ground (`HOMES`, `towns`, `grade` in `tools/shape.py`). Roads in `src/roads.json` are graded into the land. Half of Old Harbour's street lengths rise less than 1 in 20; before, some rose more than 1 in 2.
+- **Fish.** Sixteen northern species from the owner's Blender pack, prepared by `tools/fish.py` (smoothed, 768-pixel WebP, 1.5 MB in all). They school in the shallows, scatter from swimmers and moving boats, leap now and then, and are shown when caught. The files are ignored by git because the repository is public: put them back with `tools/fish.py` before building from a fresh copy. Without them the old plain fish are used. Halibut still uses the plain fish: the pack has no flatfish.
+- **Hands.** First-person arms are taken from a rigged person (`src/hands.js`). Any character with the same bone names can lend its arms.

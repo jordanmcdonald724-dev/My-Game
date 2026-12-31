@@ -72,3 +72,7 @@ Viking Survival by nightcircutstudios. World map, design brief and direction by 
 - three.js, MIT. See THIRD-PARTY-NOTICES.md.
 
 Terrain, sea, sky, trees, ships, buildings, item icons and all other sound are made by the game's own code.
+
+## Fish
+
+The fish models and their pictures come from a pack supplied by the game's owner. They are not part of the public repository.
