@@ -79,7 +79,7 @@ The fish models and their pictures come from a pack supplied by the game's owner
 
 ## Animals
 
-Goats, hens, ducks and dogs: Animated Animals - Free, by Natan. The horse, the mountain cat and the armed woman were supplied by the game's owner. The skeleton and movements of the horse were made for this game. None of these files are in the public repository.
+Goats, hens, ducks and dogs: Animated Animals - Free, by Natan. The horse, the mountain cat, the armed woman, the ranger, the men's harness and the women's plate armour were supplied by the game's owner. The skeleton and movements of the horse were made for this game. None of these files are in the public repository.
 
 ## The knight
 

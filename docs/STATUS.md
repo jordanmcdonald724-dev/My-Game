@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.24.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.25.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -163,3 +163,10 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 - `src/face.js` pushes the space round each head gently, by a number made from the person's look (`face` overrides it): skin, hair, eyebrows and hood move together. Skin tone follows the same number. Other players get theirs from their id.
 - The knight gained civilian pieces, made in `tools/knight.py` from his own shapes: `shirt`, `hands`, `cowl`, and three more heads of hair (`crop`, `pony`, `shag`). Colours: `dye` coat, `shirt`, `cowl`, `legs`, `plate`.
 - Pieces that are not worn are removed and the rest share one skeleton. Faces, beards and villagers' ways are worked out during loading (`waysAhead`), so arriving in a town no longer stutters for them.
+
+## Your character, 0.25.0
+
+- `src/avatar.js`: a person is eleven small numbers (`AVATAR` in `server/proto.js` holds their limits; the server checks them). `castOf` turns them into a look for `Person`; `Hero` is the player's own body in place of the first, simple one; `ownHands` dresses the hands seen in first person. Kept in the settings, sent as `look`. `src/portrait.js` draws the turning figure on the character screen.
+- `tools/fit.py` fits armour that has no skeleton onto one of our people, by matching joints and borrowing the bend of the body beneath. Used for the men's harness (`harness`, in the knight) and the women's plate (`plate`, in the maiden).
+- `tools/ranger.py` prepares the ranger. In the game she is Eydis, at Old Harbour, and an outfit for players.
+- The maiden's pictures were upside down against her layout until this version. `girlf.blend` is the corrected source; her face and eyes now have pictures of their own.

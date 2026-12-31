@@ -41,6 +41,14 @@ cowl = twin(O['SK_hood'], 'cowl'); U = np.array([l.uv for l in cowl.data.uv_laye
 for l, u in zip(cowl.data.uv_layers[0].data, U): l.uv = (.53 + (u[0] - lo[0]) / (hi[0] - lo[0]) * .17, .28 + (u[1] - lo[1]) / (hi[1] - lo[1]) * .13)
 def only_head(o): o.vertex_groups.clear(); g = o.vertex_groups.new(name='head'); g.add(range(len(o.data.vertices)), 1, 'REPLACE'); m = o.modifiers.new('a', 'ARMATURE'); m.object = rig; o.parent = rig; o.matrix_parent_inverse = rig.matrix_world.inverted()
 W = np.load(S + '/warp.npz'); A, B = W['B'], W['A']; n = len(A); D = np.linalg.norm(A[:, None] - A[None], axis=2); K = np.block([[D + np.eye(n) * 1e-4, np.c_[np.ones(n), A]], [np.c_[np.ones(n), A].T, np.zeros((4, 4))]]); C = np.linalg.solve(K, np.r_[B, np.zeros((4, 3))]); warp = lambda q: np.linalg.norm(q[:, None] - A[None], axis=2) @ C[:n] + np.c_[np.ones(len(q)), q] @ C[n:]
+with bpy.data.libraries.load(S + '/fit_man.blend') as (a, b): b.objects = [z_ for z_ in a.objects if z_.startswith(('ArmAmr', 'Ch_Ch', 'ChestArmor', 'Parts'))]
+for o in [o for o in b.objects if o.type == 'MESH']: # the owner's fantasy armour, already fitted by tools/fit.py
+    bpy.context.scene.collection.objects.link(o); o.parent = rig; o.matrix_parent_inverse = rig.matrix_world.inverted(); O[o.name] = o; GROUP.setdefault('harness', []).append(o.name)
+    for md_ in o.modifiers: md_.object = rig
+    for s in o.material_slots:
+        s.material.name = 'harness_' + s.material.name.split('.')[0].lower()
+        for t_ in s.material.node_tree.nodes:
+            if t_.type == 'TEX_IMAGE' and t_.image and t_.image.size[0] > 512 and (t_.image.colorspace_settings.name != 'sRGB' or 'parts' in s.material.name or s.material.name == 'harness_material'): t_.image.scale(512, 512); t_.image.pack()
 hair = []; ref = None
 def marks(L): b = next(o for o in L if o.type == 'MESH' and o.name.split('.')[1].endswith('generic')); V = np.array([b.matrix_world @ v.co for v in b.data.vertices]); h = V[V[:, 2] > V[:, 2].max() - .2]; f = h[np.abs(h[:, 0]) < .012]; n_ = f[f[:, 1].argmin()]; return np.array([0, n_[1], n_[2]]), V[:, 2].max(), h[:, 1].max(), np.abs(h[h[:, 2] > n_[2] + .07][:, 0]).max()
 for body, keys in (('m3', ('short01', 'eyebrow')), ('m1', ('short03',)), ('m2', ('ponytail01',)), ('m4', ('hair_05',))): # hair of the others is first fitted to the same townsman
@@ -60,7 +68,7 @@ def join(L, name):
 for g, L in GROUP.items():
     L = [O[n] for n in L if n in O]
     for o in L:
-        if len(o.data.polygons) > 1500 and o.name not in ('SK_Head',): bpy.context.view_layer.objects.active = o; m = o.modifiers.new('thin', 'DECIMATE'); m.ratio = .7; bpy.ops.object.modifier_move_to_index(modifier='thin', index=0); bpy.ops.object.modifier_apply(modifier='thin')
+        if len(o.data.polygons) > 1500 and g not in ('head', 'harness'): bpy.context.view_layer.objects.active = o; m = o.modifiers.new('thin', 'DECIMATE'); m.ratio = .7; bpy.ops.object.modifier_move_to_index(modifier='thin', index=0); bpy.ops.object.modifier_apply(modifier='thin')
     join(L, g)
 for h in hair: join([h], h['k'])
 for a in list(bpy.data.actions): bpy.data.actions.remove(a)
