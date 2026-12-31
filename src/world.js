@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import data from './world-data.json'; import run from './rivers.json'; import { PADS } from './pads.js';
 // The traced data is 1254 x 1254 at 4 m. Heights are refined to 2 m on load, with rock and soil detail added.
 export const NB = data.n, CB = data.cell, N = NB * 2, CELL = CB / 2, HALF = NB * CB / 2, SY = data.sy;
-export const sites = { ...data.sites, home: [-790, 590], hof: [-848, -1100], farm: [-1048, -48], summit: [1432, -1724], marsh: [1392, -160] }, lakes = run.lakes, rivers = run.rivers;
+export const sites = { ...data.sites, home: [-790, 590], hof: [-848, -1100], farm: [-1048, -48], summit: [1452, -1556], marsh: [1392, -160] }, lakes = run.lakes, rivers = run.rivers;
 // The falls at the Waterfall Landing drop straight into the sea: their old valley is cut down into a narrow inlet
 export const INLET = { pool: [171, -1253, 23], line: [[171, -1253], [172, -1200], [175, -1150], [178, -1115], [171, -1085], [171, -1040], [160, -1010]] };
 { const p = rivers[1].p, i = p.findIndex(q => q[1] > -1290); p.splice(i); p.push([170, -1287, 53], [170.2, -1281, 49.5], [170.4, -1277, 38], [170.7, -1274, 17], [171, -1272.6, .1]); }
@@ -53,7 +53,7 @@ export const pathAt = (x, z) => { const i = (x + HALF) / PC | 0, j = (z + HALF) 
 function footings() { const A = new Map(); for (const [x0, z0, hw, hd, yaw, y] of PADS) { const E = 8, R = Math.hypot(hw, hd) + E, s = Math.sin(yaw), c = Math.cos(yaw), I = v => Math.round((v + HALF) / CELL); for (let j = I(z0 - R); j <= I(z0 + R); j++) for (let i = I(x0 - R); i <= I(x0 + R); i++) { const dx = i * CELL - HALF - x0, dz = j * CELL - HALF - z0, a = Math.abs(dx * c - dz * s) - hw, b = Math.abs(dx * s + dz * c) - hd, q = Math.hypot(Math.max(0, a), Math.max(0, b)); if (q >= E) continue; const t = q / E, v = 1 - t * t * (3 - 2 * t), o = j * N + i, k = v ** 4 / (1.002 - v), m = A.get(o); if (m) { m[0] += k; m[1] += k * y; m[2] = Math.max(m[2], v); } else A.set(o, [k, k * y, v]); } } for (const [o, [k, y, v]] of A) H[o] += (y / k - H[o]) * v; } // neighbours share the ground between them
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const CAVES = [
-  { id: 'NH04', x: 440, z: -2060, a: 3.1416, L: 28, bend: 3, w: d => 1.5 + 2.6 * ease(15, 19.5, d) - 1.2 * ease(25, 28, d), t: d => 2.75 + 1.3 * ease(15, 20, d) },
+  { id: 'NH04', x: 420, z: -2110, a: 2.094, L: 28, bend: 3, w: d => 1.5 + 2.6 * ease(15, 19.5, d) - 1.2 * ease(25, 28, d), t: d => 2.75 + 1.3 * ease(15, 20, d) },
   { id: 'CV01', x: 1432, z: -388, a: 3.1416, L: 15, bend: -1.2, w: d => 2.1 + 1.7 * ease(2, 7, d) - 1.6 * ease(11, 15, d), t: d => 2.7 + .7 * ease(3, 8, d) },
   { id: 'CV02', x: 298, z: -316, a: 1.5708, L: 27, bend: 2, sea: 1, w: d => 4 + 1.4 * ease(8, 15, d) - 2 * ease(22, 27, d), f: d => -2.3 + 3.5 * ease(10.5, 16.5, d), t: d => 6.6 - 2.6 * ease(10, 17, d) }];
 export const caveAt = (c, d, r) => { const o = c.bend * (d / c.L) ** 2 + r, s = Math.sin(c.a), k = Math.cos(c.a); return [c.x + s * d + k * o, c.z + k * d - s * o]; };

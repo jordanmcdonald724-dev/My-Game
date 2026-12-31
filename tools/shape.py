@@ -40,7 +40,7 @@ def dist(P):  # nearest point of a polyline of [x, z, value]: distance and value
         R = 170; i0, i1 = [int(np.clip((v + HALF) / CB, 0, n)) for v in (min(a[0], c[0]) - R, max(a[0], c[0]) + R)]; j0, j1 = [int(np.clip((v + HALF) / CB, 0, n)) for v in (min(a[1], c[1]) - R, max(a[1], c[1]) + R)]
         x, z = X[j0:j1, i0:i1], Z[j0:j1, i0:i1]; ux, uz = c[0] - a[0], c[1] - a[1]; t = np.clip(((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz + 1e-9), 0, 1); d = np.hypot(x - a[0] - ux * t, z - a[1] - uz * t); m = d < D[j0:j1, i0:i1]; D[j0:j1, i0:i1][m] = d[m]; V[j0:j1, i0:i1][m] = (a[2] + (c[2] - a[2]) * t)[m]
     return D, V
-CAVES = [(440, -2060, 3.1416, 28, 15), (1432, -388, 3.1416, 15, 11), (298, -316, 1.5708, 27, 14, 1)]
+CAVES = [(420, -2110, 2.094, 28, 15), (1432, -388, 3.1416, 15, 11), (298, -316, 1.5708, 27, 14, 1)]
 rough = np.clip(h0 - blur(h0, 9), -14, 18) * .8 + noise(34) * 10; noise2 = noise(90); wob = noise(26) * 5; cuts = []
 for i, r in enumerate(V['rivers']):                # streams that fall from the mountains: narrow, shallow, lying on the land
     if r['w'] != 19: P = [p for p in r['p'] if i != 1 or p[1] <= -1290]; D, S = dist(P); hw = r['w'] * .5; d = np.maximum(0, D - hw + np.clip(wob, -2, 5) * ss(hw, hw + 25, D)); hi = ss(12, 30, S); cuts.append((D, d, S, S + .35 + (.16 + .22 * hi) * np.minimum(d, 26) + (.33 + .1 * noise2 + .72 * hi) * np.maximum(0, d - 26) + rough * hi * ss(10, 50, d), hw, 0))
@@ -48,12 +48,13 @@ for r in V['nav']:                                 # rivers for ships: deep, wit
     D, S = dist(r['line']); hw = 7.5; d = np.maximum(0, D - hw - 2.5 + np.clip(wob, -2, 5) * ss(hw, hw + 25, D)); hi = ss(4, 14, S) * ('mountain' in r['name']); bank = S + .35 + (.16 + .22 * hi) * np.minimum(d, 26) + (.33 + .1 * noise2 + .72 * hi) * np.maximum(0, d - 26) + rough * hi * ss(10, 50, d); bank = np.where(d < 9, S - .5 + d * .17, bank); cuts.append((D, d, S, bank, hw, 1))
 meres = []
 for lx, lz, rx, rz, y in V['lakes']: hi = y > 20; q = np.hypot((X - lx) / rx, (Z - lz) / rz); d = (q - 1) * min(rx, rz) + noise(40) * min(9, rz * .16); meres.append((d, y, np.where(d < 9, y - .5 + d * .1, y + .4 + (.3 if hi else .13) * np.minimum(d, 40) + (1.15 if hi else .3 + .1 * noise2) * np.maximum(0, d - 40) + (rough * ss(12, 60, d) if hi else 0)), rx))
+dry = np.min([m[0] for m in meres], axis=0) > 12        # a river has no banks where it crosses a lake
 def carve(h, final):
     for d, y, bank, rx in meres: h = np.where(d < 190, np.minimum(h, bank), h); h = np.where((d > 0) & (d < 14), np.maximum(h, bank), h); h = np.where(d < 0, np.minimum(np.maximum(h, y - 7), np.maximum(y - 5, y - .6 + d * .12)), h)
     for D, d, S, bank, hw, ship in cuts:
         h = np.where(D < 160, h + (np.minimum(h, bank) - h) * (1 - keep), h)
-        if ship: rise = (S > .1) & (D < hw + 26) & (d > 3); h = np.where(rise, np.maximum(h, S + np.minimum(.6, (d - 3) * .17)), h)
-        else: h = np.where((D > hw + 1) & (D < hw + 14) & (S > .1), np.maximum(h, S + .45), h)
+        if ship: rise = dry & (S > .1) & (D < hw + 26) & (d > 3); h = np.where(rise, np.maximum(h, S + np.minimum(.6, (d - 3) * .17)), h)
+        else: h = np.where(dry & (D > hw + 1) & (D < hw + 14) & (S > .1), np.maximum(h, S + .45), h)
     for D, d, S, bank, hw, ship in cuts:           # beds last, so no bank of one river lies across another
         if ship: h = np.where(D < hw + 4, np.minimum(h, np.maximum(S - 3.2, S - 3.2 + 2.9 * np.clip((D - 4.5) / 6.5, 0, 1) ** 1.5)), h)
         else: h = np.where(D < hw + 1, np.minimum(h, S - 1.25 + np.clip(D / hw, 0, 1.3) ** 3 * 1.05), h)
@@ -77,11 +78,11 @@ h = settle(h + (np.minimum(h, fair) - h) * ship, lim, 60); h = harbour(carve(tow
 # ---- the three caves each go into a crag of their own
 def crag(h, x, z, a, L, H, sea=0):
     s, c = np.sin(a), np.cos(a); d = (X - x) * s + (Z - z) * c; r = np.abs((X - x) * c - (Z - z) * s); y = 0 if sea else float(h[int((z + HALF) / CB), int((x + HALF) / CB)]); side = ss(34, 15, r + noise(20) * 5) * ss(L + 44, L + 16, d)
-    up = y + np.clip((d + 1) * 1.7, 0, H + noise(14) * 2) * ss(L + 44, L + 12, d); h = np.where(d > -1, h + (np.maximum(h, up) - h) * side, h); front = ss(14, 8, r) * ss(-34 if sea else -22, -20 if sea else -8, d) * (d <= 1); return h + ((np.minimum(h, -3.4) if sea else y) - h) * front
+    up = y + np.clip((d + 1) * 1.7, 0, (H + noise(12) * 4) * (1 - .45 * np.clip(r / 34, 0, 1) ** 2 - .3 * ss(L, L + 40, d))) * ss(L + 44, L + 12, d); h = np.where(d > -1, h + (np.maximum(h, up) - h) * side, h); front = ss(14 if sea else 27, 8 if sea else 15, r) * ss(-34 if sea else -40, -20 if sea else -24, d) * (d <= 1); return h + ((np.minimum(h, -3.4) if sea else y) - h) * front
 for q in CAVES: h = crag(h, *q)
 # ---- 6. bare rock where it is steep, grass where it no longer is; sand only low down by the sea
 gz, gx = np.gradient(h, CB); s = np.hypot(gx, gz); low = 1 - high; C[0, :, :, 1] *= 1 - low * (1 - keep) * (1 - np.clip(s / .42, .22, 1)); C[0, :, :, 2] *= ss(5.5, 3, h); shore = ss(14, 6, np.abs(cove)) * land; C[0, :, :, 2] *= 1 - .6 * shore; sea = edt(h > 0) * CB; C[0, :, :, 2] = np.maximum(C[0, :, :, 2], 235 * ss(3, 1.6, h) * ss(52, 30, sea) * ss(.4, .25, s) * (1 - np.clip(C[0, :, :, 1] / 160, 0, 1)) * (1 - .6 * shore))
-for x, z, r in [(-225, 560, 95), (964, -1156, 115), (-1128, -688, 115), (-724, 692, 34), (180, 820, 34), (-848, -1100, 46), (-1048, -48, 50), (-1548, -1290, 90), (-1100, -1820, 24), (1392, -160, 26), (2012, -348, 14), (540, -316, 20), (1800, -806, 18), (-628, -1455, 16), (-212, -284, 20)]: C[0, :, :, 0] *= 1 - .92 * near(x, z, r, 45)
+for x, z, r in [(-225, 560, 95), (964, -1156, 115), (-1128, -688, 115), (-724, 692, 34), (180, 820, 34), (-848, -1100, 46), (-1048, -48, 50), (-1548, -1290, 90), (-1100, -1820, 24), (1392, -160, 26), (2012, -348, 14), (540, -316, 20), (1800, -806, 18), (-628, -1455, 16), (-212, -284, 20), (1432, -376, 24), (412, -2100, 20), (1452, -1556, 18)]: C[0, :, :, 0] *= 1 - .92 * near(x, z, r, 45)
 C[0, :, :, 0] = np.where(h < .8, 0, C[0, :, :, 0])
 for c, k in ((0, 1), (0, 2), (1, 1), (1, 2)): C[c, :, :, k] *= 1 - ss(60, 40, D7)   # grass over the river that is gone
 C[1, :, :, 2] = np.where(h < .3, 0, C[1, :, :, 2]); first = np.min([c[0] for c in cuts], axis=0)

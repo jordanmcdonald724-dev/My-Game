@@ -7,7 +7,7 @@ sys.path.insert(0, 'tools'); from route import route
 W = json.load(open('src/world-data.json')); R = [r['p'] for r in W['rivers']]; world = lambda r: [[float(x) * 4 - 2508, float(y) * 4 - 2508] for x, y in r]
 MOUTHS = {0: [[-531, -1533], [-543, -1515], [-537, -1497], [-519, -1482], [-501, -1473], [-483, -1455]], 3: [[-1653, 15], [-1655, 3], [-1665, -9], [-1677, -21], [-1700, -44]], 4: [[-372, 640], [-364, 650], [-357, 662], [-352, 681], [-350, 705]], 5: [[1911, 63], [1923, 51], [1945, 30]], 6: [[711, 327], [687, 351], [663, 375], [639, 399], [622, 418], [600, 440]]}
 WIDE = 19; EAST, WEST, HIGH, PASS = 4.0, 3.4, 40.0, 8.0     # width of a river for ships; the forest lake, the western pond, the mountain lakes, the pond on the pass
-lakes = [list(l) for l in W['lakes']]; lakes[0][4] = lakes[1][4] = HIGH; lakes[2][4] = EAST; lakes[3][4] = WEST; tarn = R[4][0][:2]; lakes.append([tarn[0], tarn[1], 38, 30, PASS])
+lakes = [list(l) for l in W['lakes']]; lakes[0][2:] = [118, 62, HIGH]; lakes[1][2:] = [100, 60, HIGH]; lakes[2][4] = EAST; lakes[3][4] = WEST; tarn = R[4][0][:2]; lakes.append([tarn[0], tarn[1], 38, 30, PASS])
 rivers, nav = [], []
 def lay(name, pts, top, flat=.35, curve=1.4, base=0., draw=True):
     """pts from the head down to the mouth; the surface rises from `base` to `top`"""
@@ -28,4 +28,6 @@ for i, name in ((0, 'western falls'), (2, 'eastern falls')):   # each mountain l
     foot = max(k for k, q in enumerate(R[i]) if q[2] > 7) + 1; lay(name, [q[:2] for q in R[i][foot:]] + [q[:2] for q in MOUTHS.get(i, [])], 0); y = HIGH; P = []
     for q in R[i][:foot]: y = min(y, q[2]); P.append([q[0], q[1], round(y, 2)]); y -= .03
     q = R[i][foot]; rivers.append(dict(w=W['rivers'][i]['w'], p=P + [[q[0], q[1], .02]]))
+for r in rivers:                                  # the lake's own water covers a river that crosses it
+    inside = [min(((q[0] - l[0]) / l[2]) ** 2 + ((q[1] - l[1]) / l[3]) ** 2 for l in lakes) < 1.0 for q in r['p']]; k = next((i for i, v in enumerate(inside) if not v), 0); r['p'] = r['p'][max(0, k - 1):]
 rivers.insert(1, W['rivers'][1]); json.dump(dict(lakes=lakes, rivers=rivers, nav=nav), open('src/rivers.json', 'w'), separators=(',', ':'))
