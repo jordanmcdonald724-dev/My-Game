@@ -1,0 +1,509 @@
+{
+  "title": "Viking world placement proposal",
+  "source_filename": "Viking Fjord Survival Map.png",
+  "source_sha256": "c9c4135cae6f023398be103fbc305d1721d4cb442b1aa73967b55da5c795e8b4",
+  "source_width_px": 1254,
+  "source_height_px": 1254,
+  "coordinate_origin": "top-left of original image, x right, y down",
+  "coordinate_warning": "Illustrated perspective-map anchors only, not world metres, terrain elevation, UE coordinates or validated settlement footprints.",
+  "geography": "Original image embedded unchanged. All pins are proposed placements for review.",
+  "sites": [
+    {
+      "pin": 1,
+      "id": "SB01",
+      "name": "Landing Beach",
+      "x": 457,
+      "y": 792,
+      "u": 0.364434,
+      "v": 0.631579,
+      "region": "Southern Bay",
+      "boards": [
+        1
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Sheltered west side of bay; retain the fallback landing and nearby building wilderness."
+    },
+    {
+      "pin": 2,
+      "id": "SB02",
+      "name": "Fishing Hamlet",
+      "x": 641,
+      "y": 793,
+      "u": 0.511164,
+      "v": 0.632376,
+      "region": "Southern Bay",
+      "boards": [
+        1,
+        16,
+        34
+      ],
+      "kind": "village",
+      "placement_status": "proposed",
+      "note": "Small east-bay fishing settlement, separate from the expanded trading city."
+    },
+    {
+      "pin": 3,
+      "id": "SB03",
+      "name": "Old Harbour / Trading City",
+      "x": 500,
+      "y": 749,
+      "u": 0.398724,
+      "v": 0.597289,
+      "region": "Southern Bay",
+      "boards": [
+        1,
+        15,
+        42
+      ],
+      "kind": "city",
+      "placement_status": "proposed",
+      "note": "Expand the existing northern bay settlement inland; retain a waterfront shipyard, mooring and departure access. Board 42 is the expanded direction; board 15 is earlier compact detail."
+    },
+    {
+      "pin": 4,
+      "id": "SB04",
+      "name": "Coastal Marker",
+      "x": 725,
+      "y": 901,
+      "u": 0.57815,
+      "v": 0.718501,
+      "region": "Southern Bay",
+      "boards": [
+        1,
+        37
+      ],
+      "kind": "record",
+      "placement_status": "proposed",
+      "note": "Southern bay eastern headland; coastal navigation/record position above the shore."
+    },
+    {
+      "pin": 5,
+      "id": "CF01",
+      "name": "Waterfall Landing",
+      "x": 468,
+      "y": 231,
+      "u": 0.373206,
+      "v": 0.184211,
+      "region": "Central Fjord",
+      "boards": [
+        2
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "West side of upper-fjord waterfall inlet, offset from falling water; terrain path required."
+    },
+    {
+      "pin": 6,
+      "id": "CF02",
+      "name": "Ruined Ferry Dock",
+      "x": 570,
+      "y": 504,
+      "u": 0.454545,
+      "v": 0.401914,
+      "region": "Central Fjord",
+      "boards": [
+        2
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "West-shore sandy landing at middle fjord; land route into western lowlands."
+    },
+    {
+      "pin": 7,
+      "id": "CF03",
+      "name": "Branch Lookout",
+      "x": 656,
+      "y": 312,
+      "u": 0.523126,
+      "v": 0.248804,
+      "region": "Central Fjord",
+      "boards": [
+        2,
+        37
+      ],
+      "kind": "record",
+      "placement_status": "proposed",
+      "note": "Central rock spur looking across both upper fjord branches; reachable ridge path."
+    },
+    {
+      "pin": 8,
+      "id": "CF04",
+      "name": "Cliff Storehouse",
+      "x": 738,
+      "y": 509,
+      "u": 0.588517,
+      "v": 0.405901,
+      "region": "Central Fjord",
+      "boards": [
+        2,
+        29
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "East central-fjord cliff terrace, separate from the sea-cave recess; solid foundation and land access."
+    },
+    {
+      "pin": 9,
+      "id": "WL01",
+      "name": "Abandoned Farm",
+      "x": 331,
+      "y": 604,
+      "u": 0.263955,
+      "v": 0.481659,
+      "region": "Western Lowlands",
+      "boards": [
+        3
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Existing lower western farm/ruin cluster; keep its abandonment distinct from the new living-town concept."
+    },
+    {
+      "pin": 10,
+      "id": "WL02",
+      "name": "Hunting Meadow",
+      "x": 269,
+      "y": 448,
+      "u": 0.214514,
+      "v": 0.357257,
+      "region": "Western Lowlands",
+      "boards": [
+        3,
+        11
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Open western grassland; keep a wildlife buffer outside the farming city."
+    },
+    {
+      "pin": 11,
+      "id": "WL03",
+      "name": "Mill Ruin",
+      "x": 418,
+      "y": 517,
+      "u": 0.333333,
+      "v": 0.412281,
+      "region": "Western Lowlands",
+      "boards": [
+        3,
+        14,
+        30
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Visible stream/track crossing west of central fjord; align wheel drop and outlet during terrain blockout."
+    },
+    {
+      "pin": 12,
+      "id": "WL04",
+      "name": "Farmstead Hall",
+      "x": 303,
+      "y": 329,
+      "u": 0.241627,
+      "v": 0.26236,
+      "region": "Western Lowlands",
+      "boards": [
+        3,
+        23,
+        37
+      ],
+      "kind": "record",
+      "placement_status": "proposed",
+      "note": "Upper western farm cluster, outside the proposed farming-city footprint; retain hall record and raider purpose."
+    },
+    {
+      "pin": 13,
+      "id": "EF01",
+      "name": "Lake Camp",
+      "x": 1025,
+      "y": 487,
+      "u": 0.817384,
+      "v": 0.388357,
+      "region": "Eastern Forest",
+      "boards": [
+        4
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Southern/eastern lake bank; small shelters and fishing dock, no longship canal."
+    },
+    {
+      "pin": 14,
+      "id": "EF02",
+      "name": "Resin Grove",
+      "x": 859,
+      "y": 539,
+      "u": 0.685008,
+      "v": 0.429825,
+      "region": "Eastern Forest",
+      "boards": [
+        4,
+        13,
+        19
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Wooded interior west of the eastern wetland; preserve harvestable woodland."
+    },
+    {
+      "pin": 15,
+      "id": "EF03",
+      "name": "Burial Clearing",
+      "x": 907,
+      "y": 587,
+      "u": 0.723285,
+      "v": 0.468102,
+      "region": "Eastern Forest",
+      "boards": [
+        4,
+        33,
+        37
+      ],
+      "kind": "record",
+      "placement_status": "proposed",
+      "note": "Dry woodland clearing west of wetland, not in standing bog water."
+    },
+    {
+      "pin": 16,
+      "id": "EF04",
+      "name": "Woodland Hideout",
+      "x": 1093,
+      "y": 523,
+      "u": 0.871611,
+      "v": 0.417065,
+      "region": "Eastern Forest",
+      "boards": [
+        4,
+        31
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "East/southeast woodland route beyond lake; concealed camp with second footpath."
+    },
+    {
+      "pin": 17,
+      "id": "NH01",
+      "name": "Lower Ore Cut",
+      "x": 419,
+      "y": 188,
+      "u": 0.334131,
+      "v": 0.14992,
+      "region": "Northern Highlands",
+      "boards": [
+        5,
+        13
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Lower western mountain rock bench; reachable progression route from waterfall/lowlands."
+    },
+    {
+      "pin": 18,
+      "id": "NH02",
+      "name": "Mountain Shelter",
+      "x": 598,
+      "y": 147,
+      "u": 0.476874,
+      "v": 0.117225,
+      "region": "Northern Highlands",
+      "boards": [
+        5,
+        24
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "South-facing mountain saddle near snowline; verify walkable approach and fuel shelter."
+    },
+    {
+      "pin": 19,
+      "id": "NH03",
+      "name": "Ridge Watch",
+      "x": 800,
+      "y": 213,
+      "u": 0.637959,
+      "v": 0.169856,
+      "region": "Northern Highlands",
+      "boards": [
+        5,
+        37
+      ],
+      "kind": "record",
+      "placement_status": "proposed",
+      "note": "Eastern high ridge; lookout and record, separate from royal district below."
+    },
+    {
+      "pin": 20,
+      "id": "NH04",
+      "name": "Upper Mine / Interior",
+      "x": 641,
+      "y": 80,
+      "u": 0.511164,
+      "v": 0.063796,
+      "region": "Northern Highlands",
+      "boards": [
+        5,
+        25
+      ],
+      "kind": "cave",
+      "placement_status": "proposed",
+      "note": "High mountain rock bench; portal and compact chamber. Verify slope and return path; pin is not a surveyed entrance."
+    },
+    {
+      "pin": 21,
+      "id": "OI01",
+      "name": "Quarry Island",
+      "x": 174,
+      "y": 911,
+      "u": 0.138756,
+      "v": 0.726475,
+      "region": "Offshore Islands",
+      "boards": [
+        6
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Use the existing pale southwest quarry island, retaining its jetty and characteristic quarry bowl."
+    },
+    {
+      "pin": 22,
+      "id": "OI02",
+      "name": "Watchtower Island",
+      "x": 377,
+      "y": 1044,
+      "u": 0.300638,
+      "v": 0.832536,
+      "region": "Offshore Islands",
+      "boards": [
+        6,
+        32,
+        37
+      ],
+      "kind": "record",
+      "placement_status": "proposed",
+      "note": "Use the existing small round tower on the southern/southwestern island. Preserve its round architecture."
+    },
+    {
+      "pin": 23,
+      "id": "OI03",
+      "name": "Ruined Stronghold",
+      "x": 1176,
+      "y": 837,
+      "u": 0.937799,
+      "v": 0.667464,
+      "region": "Offshore Islands",
+      "boards": [
+        6,
+        28
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Use the eastern offshore island with existing tower/ruins; compact hillfort enclosure fits island, no enlarged coast."
+    },
+    {
+      "pin": 24,
+      "id": "OI04",
+      "name": "Outer Anchorage",
+      "x": 925,
+      "y": 1061,
+      "u": 0.73764,
+      "v": 0.846093,
+      "region": "Offshore Islands",
+      "boards": [
+        6,
+        35
+      ],
+      "kind": "site",
+      "placement_status": "proposed",
+      "note": "Sheltered western lee of the southern/southeastern wooded island group; verify depth and longship turning clearance."
+    },
+    {
+      "pin": 25,
+      "id": "CITY-W",
+      "name": "Western Farming City",
+      "x": 287,
+      "y": 393,
+      "u": 0.228868,
+      "v": 0.313397,
+      "region": "Western Lowlands",
+      "boards": [
+        43
+      ],
+      "kind": "city",
+      "placement_status": "proposed",
+      "note": "Central western lowland terrace near existing tracks, south of WL04; town core here, fields follow actual usable ground. Do not merge or delete WL04."
+    },
+    {
+      "pin": 26,
+      "id": "CITY-K",
+      "name": "King's Seat",
+      "x": 813,
+      "y": 332,
+      "u": 0.648325,
+      "v": 0.264753,
+      "region": "Eastern fjord terrace",
+      "boards": [
+        44
+      ],
+      "kind": "city",
+      "placement_status": "proposed",
+      "note": "Eastern upper-fjord terrace below high ridge; royal hall on existing raised ground, lower town on accessible benches, private landing toward fjord. Terrain-fit review required."
+    },
+    {
+      "pin": 27,
+      "id": "CAVE-C",
+      "name": "Fjord Sea Cave",
+      "x": 735,
+      "y": 454,
+      "u": 0.586124,
+      "v": 0.362041,
+      "region": "Central Fjord",
+      "boards": [
+        26
+      ],
+      "kind": "cave",
+      "placement_status": "proposed",
+      "note": "East-facing central fjord shoreline recess north of storehouse. Entrance in existing cliff with dry ledge; no new inlet cut through terrain."
+    },
+    {
+      "pin": 28,
+      "id": "CAVE-F",
+      "name": "Forest Rock Refuge",
+      "x": 902,
+      "y": 487,
+      "u": 0.719298,
+      "v": 0.388357,
+      "region": "Eastern Forest",
+      "boards": [
+        27
+      ],
+      "kind": "cave",
+      "placement_status": "proposed",
+      "note": "Mossy woodland outcrop west of lake approach; shallow refuge distinct from camp/hideout."
+    }
+  ],
+  "shared_boards": {
+    "7": "Vessel family",
+    "8": "Building/workshop language",
+    "9": "Clothing",
+    "10": "Equipment",
+    "11": "Wildlife/habitat",
+    "12": "Raider family",
+    "13": "Resources/materials",
+    "14": "Craft workshops",
+    "17": "Structural building kit",
+    "18": "Shore kit",
+    "19": "Foliage",
+    "20": "Surface materials",
+    "21": "Ruin kit",
+    "22": "Weather/effects",
+    "34": "Small boat interactions",
+    "35": "Longship interactions",
+    "36": "Home fixtures",
+    "37": "Six regional record object treatments",
+    "38": "Inventory/production UI",
+    "39": "HUD/construction UI",
+    "40": "Journal/map/completion UI",
+    "41": "Menus/saves/accessibility UI"
+  }
+}

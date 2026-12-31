@@ -17,7 +17,7 @@ export function weather(sec, seed) { const n = Math.floor(sec / 170), r = n < 2 
 export const WEAPON = { '': [5, 2.6], knife: [10, 2.7], axe: [14, 3], ironaxe: [22, 3], pick: [14, 3], rod: [4, 3], spear: [24, 3.9], sword: [32, 3.2], ironpick: [18, 3], ironspear: [30, 3.9], club: [18, 3], bow: [30, 95] };
 export const TOUGH = { door: 320, doorway: 700, wall: 700, halfwall: 420, window: 600, roof: 420, ridge: 600, gable: 260, floor: 600, stairs: 360, post: 420, beam: 300, ladder: 160, paling: 220, gate: 300, torch: 60, net: 160, campfire: 200, chest: 260, workbench: 260, stockade: 1500, stockgate: 900, kiln: 700, forge: 900, tanning: 160, carpenter: 260, sailmaker: 220, dock: 500, moorpost: 300, shipyard: 900 }; // foundations and beds can't be broken
 export const RAID = { warn: 180, last: 1200, shield: 7200, rest: 1200, settle: 1200, newcomer: 1200, wake: 15, mend: 250 };
-export const SAFE = [[-450, 620, 48], [-640, 606, 42], [-222, 572, 126], [-140, -745, 88], [-1000, -620, 84], [-1168, -580, 32], [1337, -696, 30], [-960, 1652, 30], [141, -1204, 30]]; // the landing, the market and the people's homes: no fighting, no building
+export const SAFE = [[-724, 692, 48], [180, 820, 42], [-222, 572, 126], [964, -1156, 126], [-1128, -688, 126], [-848, -1100, 32], [1800, -806, 30], [-960, 1652, 30], [-628, -1455, 30]]; // the landing, the market and the people's homes: no fighting, no building
 export const safeAt = (x, z) => SAFE.some(([a, b, r]) => Math.hypot(a - x, b - z) < r);
 // Raiders carry off at most half of every stack
 export const share = s => { const take = [], keep = []; for (const x of s) if (x) { const n = Math.ceil(x[1] / 2), k = x[1] - n; take.push([x[0], n]); if (k) keep.push([x[0], k]); } return [take, keep]; };
