@@ -1,11 +1,11 @@
 // Boats and animals.
 import { loadGlb } from './util.js'; import * as THREE from 'three';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
-import { height, slopeAt, clamp, damp, lerp, angDiff } from './world.js'; import { waveAt } from './water.js'; import { buildShip, SHIPS } from './models.js'; import { drive } from './seafaring.js'; import { VESSELS, WOLF, BOAR, TUNE } from './data.js'; import { makeInv } from './inventory.js'; import { shells, furMaterial, smoothSkin } from './fur.js';
+import { height, level, slopeAt, clamp, damp, lerp, angDiff } from './world.js'; import { waveAt } from './water.js'; import { buildShip, SHIPS } from './models.js'; import { drive } from './seafaring.js'; import { VESSELS, WOLF, BOAR, TUNE } from './data.js'; import { makeInv } from './inventory.js'; import { shells, furMaterial, smoothSkin } from './fur.js';
 export class Boat {
   constructor(g, d) { Object.assign(this, { id: d.id, kind: d.kind, x: d.x, z: d.z, yaw: d.yaw, v: 0, gear: 0, steer: 0, w: 0, y: 0, pitch: 0, roll: 0, amt: 0, row: 0, grounded: false, hp: d.hp ?? 100, moored: !!d.moored, last: d.last || null }); this.g = g; this.inv = d.inv || makeInv(VESSELS[d.kind].cargo); this.S = SHIPS[d.kind]; this.m = buildShip(d.kind); this.m.group.rotation.order = 'YXZ'; g.scene.add(this.m.group); const L = this.S.L / 2, B = this.S.B / 2; this.hull = [[0, L * .88], [0, -L * .86], [B * .8, L * .4], [-B * .8, L * .4], [B * .85, -L * .35], [-B * .85, -L * .35], [0, 0]]; }
   world(lx, lz, x = this.x, z = this.z, yaw = this.yaw) { const s = Math.sin(yaw), c = Math.cos(yaw); return [x + lx * c + lz * s, z - lx * s + lz * c]; }
-  shoal(x, z, yaw) { let m = -99; for (const [a, b] of this.hull) { const [X, Z] = this.world(a, b, x, z, yaw); m = Math.max(m, height(X, Z)); } return m; }
+  shoal(x, z, yaw) { let m = -99; for (const [a, b] of this.hull) { const [X, Z] = this.world(a, b, x, z, yaw); m = Math.max(m, height(X, Z) - level(X, Z)); } return m; } // the highest ground under the hull, measured from the water
   dist(x, z) { const s = Math.sin(this.yaw), c = Math.cos(this.yaw), dx = x - this.x, dz = z - this.z, lz = dx * s + dz * c, lx = dx * c - dz * s; return Math.hypot(Math.max(0, Math.abs(lx) - this.S.B / 2), Math.max(0, Math.abs(lz) - this.S.L / 2)); }
   get speedText() { return Math.abs(this.v * 1.94).toFixed(1) + ' kn'; }
   get stateText() { return this.grounded ? 'Aground: lower sail and back water' : ''; }

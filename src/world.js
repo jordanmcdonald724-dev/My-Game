@@ -1,9 +1,9 @@
 // Terrain data: heights and ground cover, sampled by both the CPU (physics) and the GPU (drawing).
 import * as THREE from 'three';
-import data from './world-data.json'; import { PADS } from './pads.js';
+import data from './world-data.json'; import run from './rivers.json'; import { PADS } from './pads.js';
 // The traced data is 1254 x 1254 at 4 m. Heights are refined to 2 m on load, with rock and soil detail added.
 export const NB = data.n, CB = data.cell, N = NB * 2, CELL = CB / 2, HALF = NB * CB / 2, SY = data.sy;
-export const sites = data.sites, lakes = data.lakes, rivers = data.rivers;
+export const sites = data.sites, lakes = run.lakes, rivers = run.rivers;
 // The falls at the Waterfall Landing drop straight into the sea: their old valley is cut down into a narrow inlet
 export const INLET = { pool: [171, -1253, 23], line: [[171, -1253], [172, -1200], [175, -1150], [178, -1115], [171, -1085], [171, -1040], [160, -1010]] };
 { const p = rivers[1].p, i = p.findIndex(q => q[1] > -1290); p.splice(i); p.push([170, -1287, 53], [170.2, -1281, 49.5], [170.4, -1277, 38], [170.7, -1274, 17], [171, -1272.6, .1]); }
@@ -76,19 +76,26 @@ export function height(x, z) {
 }
 export function slopeAt(x, z, out) { const e = 1.2, gx = (height(x + e, z) - height(x - e, z)) / (2 * e), gz = (height(x, z + e) - height(x, z - e)) / (2 * e); if (out) { out.x = gx; out.z = gz; } return Math.hypot(gx, gz); }
 export function cover(set, ch, x, z) { const i = Math.round((x + HALF) / CB), j = Math.round((z + HALF) / CB); if (i < 0 || j < 0 || i >= NB || j >= NB) return 0; return set[(j * NB + i) * 4 + ch] / 255; }
-// The land itself is shaped by tools/shape.py. Below the last rapids a river is the sea's: level, deep, and open to boats. The traced lines stopped short of the coast, so each is led out to open water
-const MOUTHS = { 0: [[-531, -1533], [-543, -1515], [-537, -1497], [-519, -1482], [-501, -1473], [-483, -1455]], 3: [[-1653, 15], [-1655, 3], [-1665, -9], [-1677, -21], [-1700, -44]], 4: [[-372, 640], [-364, 650], [-357, 662], [-352, 681], [-350, 705]], 5: [[1911, 63], [1923, 51], [1945, 30]], 6: [[711, 327], [687, 351], [663, 375], [639, 399], [622, 418], [600, 440]] };
-export const TIDAL = []; rivers.forEach((r, i) => { if (i === 1) return; const P = r.p; let k = P.length - 1; while (k > 0 && P[k][2] < 3.4) k--; if (k > P.length - 4) return; const y = P[k][2], end = k + 2; TIDAL.push({ w: r.w, line: [...P.slice(end).map(p => [p[0], p[1]]), ...(MOUTHS[i] || [])], rapid: [P[k], [P[k + 1][0], P[k + 1][1], y * .5], [P[end][0], P[end][1], .02]] }); P.splice(k + 1, 1, [P[k + 1][0], P[k + 1][1], y * .5]); P.splice(end, 1, [P[end][0], P[end][1], .02]); P.length = end + 1; });
+// The land is shaped by tools/shape.py and the rivers laid by tools/rivers.py. These are the ones boats can use, head to mouth, as [x, z, height of the water]
+export const NAV = run.nav.filter(Boolean);
 // Fresh water surface height at a point, or null
 const riverHash = new Map();
 export const riverPts = [];
 for (const r of rivers) r.p.forEach((p, i) => { const q = r.p[i + 1]; if (!q) return; const L = Math.hypot(q[0] - p[0], q[1] - p[1]), k = Math.max(1, Math.ceil(L / 2)); for (let s = 0; s < k; s++) { const t = s / k, o = { x: p[0] + (q[0] - p[0]) * t, z: p[1] + (q[1] - p[1]) * t, y: p[2] + (q[2] - p[2]) * t, w: r.w }; riverPts.push(o); const key = (o.x >> 3) + ',' + (o.z >> 3); if (!riverHash.has(key)) riverHash.set(key, []); riverHash.get(key).push(o); } });
 // The mill stands on the outer bank where the river bends: a point on the water, and the way from the bank to the water
-export const MILL = (() => { const p = riverPts.filter(p => Math.hypot(p.x + 748, p.z + 424) < 60), o = p.reduce((a, b) => Math.hypot(b.x + 749, b.z + 412) < Math.hypot(a.x + 749, a.z + 412) ? b : a), i = p.indexOf(o), a = p[i - 2], b = p[i + 2], l = Math.hypot(b.x - a.x, b.z - a.z), n = [-(b.z - a.z) / l, (b.x - a.x) / l], s = n[0] > 0 ? 1 : -1, f = [n[0] * s, n[1] * s]; return { rx: o.x, rz: o.z, y: o.y, w: o.w, f, x: o.x - f[0] * 14, z: o.z - f[1] * 14 }; })();
+export const MILL = (() => { const p = riverPts.filter(p => Math.hypot(p.x + 748, p.z + 424) < 60), o = p.reduce((a, b) => Math.hypot(b.x + 749, b.z + 412) < Math.hypot(a.x + 749, a.z + 412) ? b : a), i = p.indexOf(o), a = p[i - 2], b = p[i + 2], l = Math.hypot(b.x - a.x, b.z - a.z), n = [-(b.z - a.z) / l, (b.x - a.x) / l], s = n[0] > 0 ? 1 : -1, f = [n[0] * s, n[1] * s]; return { rx: o.x, rz: o.z, y: o.y, w: o.w, f, x: o.x - f[0] * (o.w / 2 + 8.8), z: o.z - f[1] * (o.w / 2 + 8.8) }; })();
+// Height of the water a boat floats on: 0 at sea, more up a river or on a lake. Also right at the banks, where a hull reaches over them
+const damp64 = new Set(); for (const p of riverPts) for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) damp64.add(((p.x + i * 24) >> 6) + ',' + ((p.z + j * 24) >> 6));
+export function level(x, z) {
+  for (const [lx, lz, rx, rz, y] of lakes) if (((x - lx) / rx) ** 2 + ((z - lz) / rz) ** 2 < 1.35) return y;
+  if (!damp64.has((x >> 6) + ',' + (z >> 6))) return 0; let best = 1e9, y = 0; const cx = x >> 3, cz = z >> 3;
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) for (const p of riverHash.get((cx + i) + ',' + (cz + j)) || []) { const d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < best && d < (p.w * .5 + 14) ** 2 && p.w > 17) { best = d; y = p.y; } }
+  return Math.max(0, y);
+}
 export function freshWater(x, z) {
   for (const [lx, lz, rx, rz, y] of lakes) if (((x - lx) / rx) ** 2 + ((z - lz) / rz) ** 2 < 1.5 && height(x, z) < y) return y;
   let best = 1e9, y = null; const cx = x >> 3, cz = z >> 3;
-  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const p of riverHash.get((cx + i) + ',' + (cz + j)) || []) { const d = Math.hypot(p.x - x, p.z - z); if (d < best && d < p.w * .5 + 1.5) { best = d; y = p.y; } }
+  for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const p of riverHash.get((cx + i) + ',' + (cz + j)) || []) { const d = Math.hypot(p.x - x, p.z - z); if (d < best && d < p.w * .5 + 5) { best = d; y = p.y; } }
   return y !== null && y > .05 && height(x, z) < y ? y : null;
 }
 export function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }

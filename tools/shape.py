@@ -29,7 +29,7 @@ def settle(h, lim, it):
     return h
 h = settle(h, lim, 420)
 # ---- 3. rivers lie in valleys: a level bed, low banks, then ground that opens out
-src = open('src/world.js').read(); MOUTHS = {int(k): json.loads(v) for k, v in re.findall(r"(\d+): (\[\[[^\n]*?\]\])(?=, \d+:| \};)", src[src.index('const MOUTHS'):src.index('export const TIDAL')])}
+V = json.load(open('src/rivers.json')); hx, hz, ux, uz, hy = V['head']
 def dist(P):  # nearest point of a polyline of [x, z, value]: distance and value
     D = np.full((n, n), 1e9); V = np.zeros((n, n))
     for a, c in zip(P[:-1], P[1:]):
@@ -37,20 +37,25 @@ def dist(P):  # nearest point of a polyline of [x, z, value]: distance and value
         x, z = X[j0:j1, i0:i1], Z[j0:j1, i0:i1]; ux, uz = c[0] - a[0], c[1] - a[1]; t = np.clip(((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz + 1e-9), 0, 1); d = np.hypot(x - a[0] - ux * t, z - a[1] - uz * t); m = d < D[j0:j1, i0:i1]; D[j0:j1, i0:i1][m] = d[m]; V[j0:j1, i0:i1][m] = (a[2] + (c[2] - a[2]) * t)[m]
     return D, V
 noise2 = noise(90); wob = noise(26) * 5; cuts = []
-for i, r in enumerate(W['rivers']):
-    P = [list(p) for p in r['p']]
-    if i == 1: P = [p for p in P if p[1] <= -1290]
-    else:
-        k = len(P) - 1
-        while k > 0 and P[k][2] < 3.4: k -= 1
-        if k <= len(P) - 4: y = P[k][2]; P[k + 1][2] = y * .5; P = P[:k + 2] + [[p[0], p[1], .02 if q == 0 else -.6] for q, p in enumerate(P[k + 2:])] + [[p[0], p[1], -.6] for p in MOUTHS.get(i, [])]
-    D, S = dist(P); hw = r['w'] * .5; tide = ss(.6, 0, S); d = np.maximum(0, D - hw - 2.5 * tide + np.clip(wob, -2, 5) * ss(hw, hw + 25, D)); surf = np.maximum(S, 0)
-    bank = surf + .35 + .16 * np.minimum(d, 26) + (.33 + .1 * noise2) * np.maximum(0, d - 26); bank = np.where(d < 9 * tide, surf - .5 + d * .17, bank); cuts.append((D, d, surf, bank, hw, tide, S))
+for i, r in enumerate(V['rivers']):                # mountain streams and brooks: narrow, shallow, lying on the land
+    if i in (0, 1, 2, 9): P = [p for p in r['p'] if i != 1 or p[1] <= -1290]; D, S = dist(P); hw = r['w'] * .5; d = np.maximum(0, D - hw + np.clip(wob, -2, 5) * ss(hw, hw + 25, D)); cuts.append((D, d, S, S + .35 + .16 * np.minimum(d, 26) + (.33 + .1 * noise2) * np.maximum(0, d - 26), hw, 0))
+for i, r in enumerate(V['nav']):                   # rivers for ships: deep, with shelving banks
+    if not r: continue
+    D, S = dist([p for p in r['line']]); hw = 7.5; d = np.maximum(0, D - hw - 2.5 + np.clip(wob, -2, 5) * ss(hw, hw + 25, D)); bank = S + .35 + .16 * np.minimum(d, 26) + (.33 + .1 * noise2) * np.maximum(0, d - 26); bank = np.where(d < 9, S - .5 + d * .17, bank)
+    if i == 4: up = (X - hx) * ux + (Z - hz) * uz; bank = np.where(D < 170, bank + 2.6 * np.maximum(0, up - 8), bank)   # the fall at its head comes down a cliff
+    cuts.append((D, d, S, bank, hw, 1))
+meres = []
+for lx, lz, rx, rz, y in V['lakes'][2:]: q = np.hypot((X - lx) / rx, (Z - lz) / rz); d = (q - 1) * min(rx, rz) + noise(40) * 9; meres.append((d, y, np.where(d < 9, y - .5 + d * .1, y + .4 + .13 * np.minimum(d, 40) + (.3 + .1 * noise2) * np.maximum(0, d - 40))))
+cliff = near(hx + ux * 11, hz + uz * 11, 16, 22); lim = np.maximum(lim, 2.6 * cliff)
 def carve(h, final):
-    for D, d, surf, bank, hw, tide, S in cuts:
-        k = 1 - keep; h = np.where(D < 160, h + (np.minimum(h, bank) - h) * k, h)
-        rim = (D > hw + 1) & (D < hw + 14) & (tide < .5); h = np.where(rim, np.maximum(h, surf + .45), h)
-        bed = np.where(tide > .5, -3.3, S - 1.25) + np.clip(D / (hw + 2.5 * tide), 0, 1.3) ** 3 * np.where(tide > .5, 2.6, 1.05); h = np.where(D < hw + 3.5 * tide + 1, np.minimum(h, bed), h)
+    for d, y, bank in meres: h = np.where(d < 190, np.minimum(h, bank), h); h = np.where((d > 0) & (d < 14), np.maximum(h, bank), h); h = np.where(d < 0, np.minimum(np.maximum(h, y - 7), np.maximum(y - 5, y - .6 + d * .12)), h)
+    for D, d, S, bank, hw, ship in cuts:
+        h = np.where(D < 160, h + (np.minimum(h, bank) - h) * (1 - keep), h)
+        if ship: rise = (S > .1) & (D < hw + 26) & (d > 3); h = np.where(rise, np.maximum(h, S + np.minimum(.6, (d - 3) * .17)), h)
+        else: h = np.where((D > hw + 1) & (D < hw + 14) & (S > .1), np.maximum(h, S + .45), h)
+    for D, d, S, bank, hw, ship in cuts:           # beds last, so no bank of one river lies across another
+        if ship: h = np.where(D < hw + 4, np.minimum(h, np.maximum(S - 3.2, S - 3.2 + 2.9 * np.clip((D - 4.5) / 6.5, 0, 1) ** 1.5)), h)
+        else: h = np.where(D < hw + 1, np.minimum(h, S - 1.25 + np.clip(D / hw, 0, 1.3) ** 3 * 1.05), h)
     return h
 # ---- 4. Old Harbour: a round cove with a low shore, and the hill behind it as it was
 q = np.hypot((X + 222) / 92, (Z - 676) / 66); cove = (q - 1) * 74 + noise(18) * 1.5 + noise(60) * 2.5; land = Z < 716
@@ -71,5 +76,8 @@ h = settle(h + (np.minimum(h, fair) - h) * ship, lim, 60); h = harbour(carve(tow
 gz, gx = np.gradient(h, CB); s = np.hypot(gx, gz); low = 1 - high; C[0, :, :, 1] *= 1 - low * (1 - keep) * (1 - np.clip(s / .42, .22, 1)); C[0, :, :, 2] *= ss(5.5, 3, h); shore = ss(14, 6, np.abs(cove)) * land; C[0, :, :, 2] *= 1 - .6 * shore; sea = edt(h > 0) * CB; C[0, :, :, 2] = np.maximum(C[0, :, :, 2], 235 * ss(3, 1.6, h) * ss(52, 30, sea) * ss(.4, .25, s) * (1 - np.clip(C[0, :, :, 1] / 160, 0, 1)) * (1 - .6 * shore))
 for x, z, r in [(-225, 560, 95), (-140, -735, 62), (-1000, -620, 60)]: C[0, :, :, 0] *= 1 - .92 * near(x, z, r, 45)
 C[0, :, :, 0] = np.where(h < .8, 0, C[0, :, :, 0])
+C[1, :, :, 2] = np.where(h < .3, 0, C[1, :, :, 2]); first = np.min([c[0] for c in cuts], axis=0)
+for D, d, S, bank, hw, ship in cuts: m = D < 60; under = m & (h < S + .5); C[0, :, :, 0] = np.where(under, 0, C[0, :, :, 0]); C[1, :, :, 2] = np.where(m & (D <= first + .01), np.maximum(C[1, :, :, 2], 255 * ss(1.1, .1, h - S) * ss(.02, .1, S)), C[1, :, :, 2])
+for d, y, bank in meres: C[0, :, :, 0] = np.where((d < 60) & (h < y + .6), 0, C[0, :, :, 0]); C[1, :, :, 2] = np.where(d < 60, 255 * ss(1.1, .1, h - y), C[1, :, :, 2])
 raw = np.round(np.clip(h / SY, -32000, 32000)).astype('<i2').tobytes() + np.clip(C, 0, 255).astype('u1').tobytes(); open('public/data/world.dat', 'wb').write(gzip.compress(raw, 1)); subprocess.run(['python3', 'tools/pack.py'], check=True)
 land0, land1 = (h0 > .5).sum(), (h > .5).sum(); np.save('tools/work/shaped.npy', h.astype(np.float32)); print('land', land0, 'to', land1, '; low ground steeper than .8:', int(((s > .8) & (h > .5) & (Z > -1100) & (keep < .1)).sum()))

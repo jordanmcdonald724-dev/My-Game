@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.16.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.17.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -117,3 +117,7 @@ The owner found houses in the air, stairs that ended short, houses without insid
 - **Breaking stone and ore.** Cracks spread with each blow, then the rock breaks into its own pieces.
 - **Sound.** Recorded blows from Patch's library with synthesised weight, cracking, fall and crash. Levels were measured; nobody has listened to them yet.
 - **Known gaps.** Others in a shared world see the fall and the break, not each blow before it. The town streets still have short steep banks between some houses.
+
+## Rivers at 0.17.0
+
+The owner met a step of about three metres in the river behind the landing: the old lower reaches were sea level, then the water jumped to the upper river. All eight rivers were laid again. A test sails a longship up every one, from the sea to its lake, its fork or the waterfall at its head, and fails on any step over 15 cm, any shallows or any grounding.

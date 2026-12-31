@@ -68,8 +68,10 @@
 | Models are packed as `.gz` and unpacked by the game, not by the host | Works the same on Patch, in Patch's local server and anywhere else | `loadGlb` in `src/util.js` |
 | Ships are built in the workshop queue at a shipyard | The timer, saving, refunds and the rules for teams were already there and tested | `src/shipyard.js`, `WORKS` in `server/proto.js` |
 | No two parts of the game may share a method name by accident | "Haul the ship" silently broke "haul the net" | `tests/names.test.js` |
-| The lower reach of every river is sea level, up to the last rapids | Boats float on the sea; a river that climbs from its first metre can never be rowed | `TIDAL` in `src/world.js`, `tools/shape.py` |
+| The lower reach of every river is sea level, up to the last rapids | Replaced in 0.17.0, see below | |
 | Old Harbour follows a round cove and the hill behind it; no terraces, no straight quay | The owner found the box-cut ground wrong beside the concept boards. Houses find their own places along curved lanes | `COVE`, `LANES`, `settle` in `src/cities.js` |
 | Homes go up or down with the ground when the land changes | Nobody's house is left in the air by an update | `resettle` in `src/persist.js` |
 | Land is shaped offline, by slope limits and river valleys, never cut with boxes while loading | Straight cuts left cliffs and dams that made no sense | `tools/shape.py`, then `tools/pads.mjs` |
 | A struck tree or rock is swapped for a stand-in that can be cut or broken | The rest of the forest stays cheap to draw, and the cut is real | `src/harvest.js` |
+| Rivers are level with the sea for a third of their length, then rise no faster than 1 in 80; boats ride the river's own surface | A short steep rapid stopped every boat in the middle of the map | `tools/rivers.py`, `level` in `src/world.js`, `NAV` |
+| The two lowland lakes stand about 4 m above the sea, in valleys | Three rivers meet in the eastern lake, so a ship can cross from coast to coast | `tools/rivers.py` |
