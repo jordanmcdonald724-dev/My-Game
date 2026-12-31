@@ -101,5 +101,5 @@ Status is kept up to date as each lands.
 | City | In the game | State |
 |---|---|---|
 | King's Seat (KS01) | Headland in the central fjord: twin gate towers, palisade with wall towers, town, court on the upper terrace, king's hall with the king on his dais, landing with the royal longship | **Done**. Still to do: carved panel over the hall door, stone retaining wall under the court |
-| Old Harbour (SB03) | Harbour basin with a stone quay, three piers and moored ships, market street up to a trading hall, shipyard with crane, a new quarter | **Done**. Still to do: timber wharf front |
+| Old Harbour (SB03) | Round cove with a timber wharf, five piers and moored ships, boathouses on the shore, a winding market street up to the trading hall, shipyard with crane | **Done** |
 | Western Town (WT01) | Assembly green with hall, well, bell and notice board; smithy, barns, pens with sheep and cattle, ploughed fields | **Done**. Still to do: a stream with a bridge, orchards |

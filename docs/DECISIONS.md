@@ -68,6 +68,8 @@
 | Models are packed as `.gz` and unpacked by the game, not by the host | Works the same on Patch, in Patch's local server and anywhere else | `loadGlb` in `src/util.js` |
 | Ships are built in the workshop queue at a shipyard | The timer, saving, refunds and the rules for teams were already there and tested | `src/shipyard.js`, `WORKS` in `server/proto.js` |
 | No two parts of the game may share a method name by accident | "Haul the ship" silently broke "haul the net" | `tests/names.test.js` |
-| The lower reach of every river is sea level, up to the last rapids | Boats float on the sea; a river that climbs from its first metre can never be rowed | `TIDAL`, `channels` in `src/world.js` |
-| Old Harbour stands on three terraces, about ninety buildings | The owner wanted a real city. Houses far away are drawn plain, so it costs about a quarter more than before | `lots` in `src/cities.js`, `plain` in `src/homes.js` |
+| The lower reach of every river is sea level, up to the last rapids | Boats float on the sea; a river that climbs from its first metre can never be rowed | `TIDAL` in `src/world.js`, `tools/shape.py` |
+| Old Harbour follows a round cove and the hill behind it; no terraces, no straight quay | The owner found the box-cut ground wrong beside the concept boards. Houses find their own places along curved lanes | `COVE`, `LANES`, `settle` in `src/cities.js` |
 | Homes go up or down with the ground when the land changes | Nobody's house is left in the air by an update | `resettle` in `src/persist.js` |
+| Land is shaped offline, by slope limits and river valleys, never cut with boxes while loading | Straight cuts left cliffs and dams that made no sense | `tools/shape.py`, then `tools/pads.mjs` |
+| A struck tree or rock is swapped for a stand-in that can be cut or broken | The rest of the forest stays cheap to draw, and the cut is real | `src/harvest.js` |

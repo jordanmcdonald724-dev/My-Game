@@ -37,7 +37,7 @@ vec3 n; n.xz=nd.xy*2.-1.; n.y=sqrt(max(.02,1.-dot(n.xz,n.xz))); n=normalize(n);
 float mac=vnoise(vW.xz*.021)*.6+vnoise(vW.xz*.083)*.4, mic=vnoise(vW.xz*.9);
 float dist=length(vW-cameraPosition);
 float slope=1.-n.y;
-float wR=smoothstep(.3,.62,c1.g*.75+slope*1.35+(mic-.5)*.22), wN=smoothstep(.35,.65,c1.a+(mic-.5)*.3)*(1.-smoothstep(.34,.5,slope));
+float wR=smoothstep(.3,.62,c1.g*.75+max(0.,slope-.1)*1.3*(.62+.62*vnoise(vW.xz*.021)+.3*vnoise(vW.xz*.09))+(mic-.5)*.22), wN=smoothstep(.35,.65,c1.a+(mic-.5)*.3)*(1.-smoothstep(.34,.5,slope));
 float wS=smoothstep(.35,.7,c1.b+(mac-.5)*.3), under=smoothstep(.3,-1.2,vW.y); wS=max(wS,under*(1.-wR*.8));
 float sn1=vnoise(vW.xz*.07)*.45+vnoise(vW.xz*.23)*.35+vnoise(vW.xz*.71)*.2; float bare=smoothstep(.45,.5,sn1*.8+vnoise(vW.xz*2.9)*.07+mic*.09+c1.a*.05-slope*.3); wR=max(wR,smoothstep(.3,.7,c1.a)*.85); wN*=bare; // snow lies in patches, with stone between
 float wP=smoothstep(.4,.5,vnoise(vW.xz*.045+7.)*.62+vnoise(vW.xz*.17)*.26+mic*.12+smoothstep(1.7,.5,vW.y)*.07)*smoothstep(3.2,1.5,vW.y)*smoothstep(-2.2,-.2,vW.y)*max(wS,.0)*(1.-wR); wP=max(wP,smoothstep(.12,.4,c2.b)*smoothstep(.3,.55,mic*.5+mac*.5)*.85*(1.-wR));

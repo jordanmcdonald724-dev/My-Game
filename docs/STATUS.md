@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.15.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.16.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -108,3 +108,12 @@ The owner found houses in the air, stairs that ended short, houses without insid
 | No way from the harbour piers to the town | 6 piers | Stepped ramps, walked by a test |
 
 `node tests/play.cjs world` runs all of this.
+
+## Land, harbour and harvesting at 0.16.0
+
+- **Land.** Reshaped from the original map by `tools/shape.py`: spikes along the coasts, straight-sided plateaus and trench-like rivers are gone. Outside the highlands and the caves, about 1 in 1,900 sampled points of land is still steeper than 40 degrees.
+- **Old Harbour.** Terraces, square basin and stone quay wall removed. A curved cove, a timber wharf along the shore, boathouses facing the water, and 93 buildings along winding lanes up to the trading hall. All have interiors.
+- **Felling.** The axe opens a notch that deepens with each blow; the trunk shivers, tears off its stump, falls away from the axe between its neighbours, and lies there before it is cleared.
+- **Breaking stone and ore.** Cracks spread with each blow, then the rock breaks into its own pieces.
+- **Sound.** Recorded blows from Patch's library with synthesised weight, cracking, fall and crash. Levels were measured; nobody has listened to them yet.
+- **Known gaps.** Others in a shared world see the fall and the break, not each blow before it. The town streets still have short steep banks between some houses.

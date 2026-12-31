@@ -36,7 +36,7 @@ def dist(P):  # nearest point of a polyline of [x, z, value]: distance and value
         R = 170; i0, i1 = [int(np.clip((v + HALF) / CB, 0, n)) for v in (min(a[0], c[0]) - R, max(a[0], c[0]) + R)]; j0, j1 = [int(np.clip((v + HALF) / CB, 0, n)) for v in (min(a[1], c[1]) - R, max(a[1], c[1]) + R)]
         x, z = X[j0:j1, i0:i1], Z[j0:j1, i0:i1]; ux, uz = c[0] - a[0], c[1] - a[1]; t = np.clip(((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz + 1e-9), 0, 1); d = np.hypot(x - a[0] - ux * t, z - a[1] - uz * t); m = d < D[j0:j1, i0:i1]; D[j0:j1, i0:i1][m] = d[m]; V[j0:j1, i0:i1][m] = (a[2] + (c[2] - a[2]) * t)[m]
     return D, V
-wob = noise(26) * 5; cuts = []
+noise2 = noise(90); wob = noise(26) * 5; cuts = []
 for i, r in enumerate(W['rivers']):
     P = [list(p) for p in r['p']]
     if i == 1: P = [p for p in P if p[1] <= -1290]
@@ -45,7 +45,7 @@ for i, r in enumerate(W['rivers']):
         while k > 0 and P[k][2] < 3.4: k -= 1
         if k <= len(P) - 4: y = P[k][2]; P[k + 1][2] = y * .5; P = P[:k + 2] + [[p[0], p[1], .02 if q == 0 else -.6] for q, p in enumerate(P[k + 2:])] + [[p[0], p[1], -.6] for p in MOUTHS.get(i, [])]
     D, S = dist(P); hw = r['w'] * .5; tide = ss(.6, 0, S); d = np.maximum(0, D - hw - 2.5 * tide + np.clip(wob, -2, 5) * ss(hw, hw + 25, D)); surf = np.maximum(S, 0)
-    bank = surf + .35 + .16 * np.minimum(d, 26) + .42 * np.maximum(0, d - 26); bank = np.where(d < 9 * tide, surf - .5 + d * .17, bank); cuts.append((D, d, surf, bank, hw, tide, S))
+    bank = surf + .35 + .16 * np.minimum(d, 26) + (.33 + .1 * noise2) * np.maximum(0, d - 26); bank = np.where(d < 9 * tide, surf - .5 + d * .17, bank); cuts.append((D, d, surf, bank, hw, tide, S))
 def carve(h, final):
     for D, d, surf, bank, hw, tide, S in cuts:
         k = 1 - keep; h = np.where(D < 160, h + (np.minimum(h, bank) - h) * k, h)
