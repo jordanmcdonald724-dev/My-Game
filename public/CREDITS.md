@@ -65,7 +65,7 @@ Viking Survival by nightcircutstudios. World map, design brief and direction by 
 
 ## Fonts
 
-- Almendra by Ana Sanfelippo and Alegreya Sans by Juan Pablo del Peral, SIL Open Font License 1.1, served by Google Fonts.
+- Almendra by Ana Sanfelippo and Alegreya Sans by Juan Pablo del Peral, SIL Open Font License 1.1.
 
 ## Code
 

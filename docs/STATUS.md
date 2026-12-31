@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.26.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.27.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -129,7 +129,7 @@ The owner met a step of about three metres in the river behind the landing: the 
 - **Towns.** King's Seat (89 buildings) stands above its own river landing; Western Town has 95. Both use the lane layout made for Old Harbour.
 - **Ships.** Rowing boat (3 aboard), small boat (3), longship (6), warship (12, shields and striped sail).
 - **Reach.** A test finds a walkable way from ship water to every place. The furthest is Western Town, about 390 m.
-- **Known gaps.** Masts pass through low bridges. King's Seat is smaller than drawn: the picture shows it about 900 m wide.
+- **Known gaps.** King's Seat is smaller than drawn: the picture shows it about 900 m wide.
 
 ## Ground, fish and hands at 0.19.0
 
@@ -175,3 +175,12 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 
 - Mail shirt, plate armour and helmet are forged (King Harald also sells mail and helmets); the old war harness is his fourth favour, for fifteen raiders. Each protects while carried: the best body piece that still holds, times the helmet (`armour()` in `src/game.js`). They wear and are mended with iron at a forge.
 - A look asks for the armour it shows (third entry of an outfit in `src/avatar.js`; a fourth means any one will do). `worn()` is the wish as it can be worn now, and is what others are sent. New armour goes on at once, lost armour comes off (`folkUpdate`).
+
+## One look for every window, 0.27.0
+
+- **Windows.** All in `src/ui.js` and `src/style.css`. Three sizes (`SIZE`): small to answer, medium to choose, large to work in; a large one keeps its height. Every window is `head`, optional `tabs`, its content, and `end` (leave on the left, the main action on the right in red). Lists are made with `row`. Esc always does what the leave button does. Colours, plates and sizes are the variables at the top of the sheet: use them, do not add new ones.
+- **Fonts** are in `public/fonts` (Open Font Licence), no longer loaded from Google.
+- **People.** Ids and names are unique, with a test. Five passers-by shared an id with a townsperson, so meeting one counted as meeting both.
+- **Bridges.** Ships taller than a bridge lay their masts back (`spans` in `src/places.js`, `down` in `Boat.update`), and both bridges have an open span without posts.
+- **Also:** a true flatfish for the halibut, flames that stay orange in daylight, axes and picks at one size in the hand, a spade and rake in the yards.
+- **Still open.** Others in a shared world do not see each blow on a tree. Waterfall Landing has steep edges.
