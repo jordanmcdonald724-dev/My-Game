@@ -154,6 +154,86 @@
         "files": "models/folk/**",
         "license": "CC0-1.0",
         "author": "MakeHuman team and contributors (MPFB), prepared by Patch"
+      },
+      {
+        "files": "models/fish/bream.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/burbot.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/char.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/cod.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/eel.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/grayling.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/haddock.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/hake.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/herring.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/mackerel.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/perch.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/pike.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/salmon.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/sturgeon.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/trout.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/fish/whitefish.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Fish pack supplied by the game's owner"
       }
     ]
   }
