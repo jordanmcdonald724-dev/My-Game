@@ -1,5 +1,5 @@
 // Slot inventories. Pure functions with no drawing or saving, so tests/ can check every transaction.
-// A slot is null or { id, n }. Every change either happens completely or not at all.
+// A slot is null or { id, n }, with w added on a tool that has seen use: how many blows it has taken. Every change either happens completely or not at all.
 export const makeInv = cap => ({ cap, slots: Array(cap).fill(null) });
 export const count = (inv, id) => inv.slots.reduce((a, s) => a + (s && s.id === id ? s.n : 0), 0);
 export const used = inv => inv.slots.filter(Boolean).length;
@@ -21,18 +21,20 @@ export function craft(inv, recipe, defs, stations = {}) {
   commit(inv, c); return { ok: true };
 }
 // Move n from a slot to another container. Reports how many moved; the rest stays where it was.
-export function transfer(from, i, to, n, defs) { const s = from.slots[i]; if (!s || from === to) return 0; const k = Math.min(n ?? s.n, s.n, space(to, s.id, defs)); if (k <= 0) return 0; fill(to, s.id, k, defs); s.n -= k; if (!s.n) from.slots[i] = null; return k; }
+export function transfer(from, i, to, n, defs) { const s = from.slots[i]; if (!s || from === to) return 0; const k = Math.min(n ?? s.n, s.n, space(to, s.id, defs)); if (k <= 0) return 0; if (s.w) { const j = to.slots.indexOf(null); if (j < 0) return 0; to.slots[j] = s; from.slots[i] = null; return 1; } fill(to, s.id, k, defs); s.n -= k; if (!s.n) from.slots[i] = null; return k; }
 // Put a stack on a slot: fills an empty slot, combines equal stacks, or swaps. half moves half.
 export function place(from, i, to, j, defs, half) {
   if (from === to && i === j) return false; const a = from.slots[i], b = to.slots[j]; if (!a) return false; const n = half ? Math.ceil(a.n / 2) : a.n;
-  if (!b) { to.slots[j] = { id: a.id, n }; a.n -= n; if (!a.n) from.slots[i] = null; return true; }
+  if (!b) { to.slots[j] = { id: a.id, n, ...(a.w ? { w: a.w } : {}) }; a.n -= n; if (!a.n) from.slots[i] = null; return true; }
   if (b.id === a.id) { const k = Math.min(n, defs[a.id].stack - b.n); if (!k) return false; b.n += k; a.n -= k; if (!a.n) from.slots[i] = null; return true; }
   if (half) return false; from.slots[i] = b; to.slots[j] = a; return true;
 }
 export function split(inv, i) { const s = inv.slots[i], j = inv.slots.indexOf(null); if (!s || s.n < 2 || j < 0) return false; const k = Math.floor(s.n / 2); s.n -= k; inv.slots[j] = { id: s.id, n: k }; return true; }
-export function takeSlot(inv, i, n) { const s = inv.slots[i]; if (!s) return null; const k = Math.min(n ?? s.n, s.n); s.n -= k; if (!s.n) inv.slots[i] = null; return { id: s.id, n: k }; }
+export function takeSlot(inv, i, n) { const s = inv.slots[i]; if (!s) return null; const k = Math.min(n ?? s.n, s.n); s.n -= k; if (!s.n) inv.slots[i] = null; return { id: s.id, n: k, ...(s.w ? { w: s.w } : {}) }; }
+// Put a stack down whole, keeping its wear
+export function put(inv, s, defs) { if (!s.w) return add(inv, s.id, s.n, defs); const j = inv.slots.indexOf(null); if (j < 0) return false; inv.slots[j] = { ...s }; return true; }
 // Loading: keep known items, set unknown ones aside instead of deleting them
-export function restore(raw, cap, defs, unknown = []) { const inv = makeInv(cap); (raw || []).forEach((s, i) => { if (!s) return; const [id, n] = s; if (!defs[id] || !Number.isInteger(n) || n <= 0) { unknown.push(s); return; } if (i < cap && n <= defs[id].stack) inv.slots[i] = { id, n }; else { const left = fill(inv, id, n, defs); if (left) unknown.push([id, left]); } }); return inv; }
-export const pack = inv => inv.slots.map(s => s && [s.id, s.n]);
+export function restore(raw, cap, defs, unknown = []) { const inv = makeInv(cap); (raw || []).forEach((s, i) => { if (!s) return; const [id, n, w] = s; if (!defs[id] || !Number.isInteger(n) || n <= 0) { unknown.push(s); return; } if (i < cap && n <= defs[id].stack) inv.slots[i] = { id, n, ...(w > 0 && defs[id].dur ? { w: Math.min(w, defs[id].dur) } : {}) }; else { const left = fill(inv, id, n, defs); if (left) unknown.push([id, left]); } }); return inv; }
+export const pack = inv => inv.slots.map(s => s && (s.w ? [s.id, s.n, s.w] : [s.id, s.n]));
 // Swap several things for several others in one step: a sale, a purchase or a finished task
 export function exchange(inv, out, into, defs) { if (!canAfford(inv, out)) return false; const c = clone(inv); for (const i in out) drain(c, i, out[i]); for (const i in into) if (fill(c, i, into[i], defs)) return false; commit(inv, c); return true; }
