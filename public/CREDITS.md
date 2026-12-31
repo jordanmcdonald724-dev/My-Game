@@ -25,6 +25,10 @@ Viking Survival by nightcircutstudios. World map, design brief and direction by 
 - "Dark Planks" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/dark_planks), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file. Changed again: resized and recoloured.
 - "Thatch Roof Angled" by Rob Tuytel and Dimitrios Savva (Poly Haven, https://polyhaven.com/a/thatch_roof_angled), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file. Changed again: resized and recoloured.
 - "Stacked Stone Wall" by Dimitrios Savva (Poly Haven, https://polyhaven.com/a/stacked_stone_wall), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file. Changed again: resized and recoloured.
+- "Wood Planks Grey" by Rob Tuytel (Poly Haven, https://polyhaven.com/a/wood_planks_grey), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file. Changed again: resized and recoloured.
+- "Japanese Stone Wall" by Rico Cilliers, Charlotte Baglioni and Dario Barresi (Poly Haven, https://polyhaven.com/a/japanese_stone_wall), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file. Changed again: resized and recoloured.
+- "Wood Siding 010" by ambientCG (ambientCG, https://ambientcg.com/a/WoodSiding010), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected from the zip, credit added to each file. Changed again: resized and recoloured.
+- "Moss 001" by ambientCG (ambientCG, https://ambientcg.com/a/Moss001), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected from the zip, credit added to each file. Changed again: resized and recoloured.
 
 ## Sound and music
 

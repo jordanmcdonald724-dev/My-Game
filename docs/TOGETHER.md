@@ -1,6 +1,6 @@
 # Playing together
 
-Early test, 0.6.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
+Early test, 0.7.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
 
 ## What is shared
 
@@ -12,7 +12,19 @@ Early test, 0.6.0. **Title screen, Play together**: join a world, start a privat
 | Chests, sacks, boats and cargo | Old chests at sites, the damaged boat |
 | Time of day, weather, waves | |
 
-What a team builds is theirs: others can't open, take apart or bar it. Players can't hurt each other.
+What a team builds is theirs: others can't open, take apart or bar it, except in a raid.
+
+## Fighting and raids
+
+Teams can fight anywhere but common ground. To break into a home, a team declares a raid from the team screen (**T**).
+
+| Step | |
+|---|---|
+| Declare | Both teams need a home, the defenders at least 20 minutes old. Somebody must be there to defend, and raiders may be at most twice as many, plus one |
+| Warning | 3 minutes |
+| Raid | 20 minutes. Axes break walls fastest; foundations and beds never break. Defenders mend with wood (**R**) |
+| Loot | Half of each stack in a broken chest spills out. The rest stays the owners' |
+| After | Defenders put everything back for free. Two hours of peace for them, 20 minutes' rest for the raiders |
 
 ## Limits
 
@@ -24,6 +36,7 @@ What a team builds is theirs: others can't open, take apart or bar it. Players c
 |---|---|
 | `npm test`: the server's rules | Teams, one winner for each tree, chests one at a time, boats, leaving, nonsense input |
 | `tests/together.cjs`: three real browsers through Patch's test servers | Join by code, see each other, build, share a chest, one steers while two ride 59 m, helm handed over, coming back |
+| Raid between two real browsers on Patch's test servers, with short waiting times | Sword 32 damage, 5 through a shield; arrow hits; wall broken in 13 s; raid ends; wall rebuilt |
 | 64 test players in one spot on Patch's test servers | All joined in 8 s, eight teams of 8, 10 updates a second each, 154 ms worst gap, no errors |
 | Server work with 64 players and a full world | 15 ms of the 500 ms allowed each second |
 
@@ -33,5 +46,4 @@ What a team builds is theirs: others can't open, take apart or bar it. Players c
 
 1. Wolves and deer shared by everyone near them.
 2. Trading and favours that work for a team.
-3. Whether teams can raid each other: the owner's decision.
-4. Worlds that last longer than a day.
+3. Worlds that last longer than a day.

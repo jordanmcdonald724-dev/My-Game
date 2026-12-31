@@ -93,6 +93,7 @@ export class World extends Game {
   die() { const b = this.boat; super.die(); if (this.net && b && !this.boat) { this.net.send({ k: 'ashore', id: b.id, x: b.x, z: b.z, a: b.yaw }); this.rider = 0; } }
   relaunch(b) { super.relaunch(b); if (this.net && b !== this.boat) this.net.send({ k: 'moved', id: b.id, x: b.x, z: b.z, a: b.yaw }); }
   // ---- fighting and raiding
+  footing(q, ...r) { return this.net && !this.net.peace && safeAt(q.x, q.z) ? 'this is common ground, build a little further out' : super.footing(q, ...r); }
   leave(at, list) { const k = this.killer; if (!this.net || !k || k.t < this.clock) return super.leave(at, list); this.net.send({ k: 'fell', by: k.id }); this.killer = null; const take = [], keep = []; for (const s of list) { if (ITEMS[s.id].stack === 1) { keep.push(s); continue; } const n = Math.floor(s.n / 2); if (n) take.push({ id: s.id, n }); if (s.n - n) keep.push({ id: s.id, n: s.n - n }); } if (take.length) this.dropAt(at[0] + .8, at[1], take, 'Spoils', 'open'); if (keep.length) super.leave(at, keep); }
   respawn() { super.respawn(); this.killer = null; this.net?.send({ k: 'woke' }); }
   foes() { const N = this.net, L = []; for (const m of N.mates.values()) if (m.t !== N.team && m.now && m.d < 140 && !(m.now.f & F.dead)) L.push(m); return L; }

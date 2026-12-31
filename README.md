@@ -53,6 +53,8 @@ There are three worlds, kept in the browser's local storage. Each has a main sav
 | `src/game.js` | Player, interaction, survival, camera |
 | `src/folk.js`, `src/people.js`, `src/cast.js`, `src/person.js` | What people say and trade; talking and tasks; how they look |
 | `server/room.js`, `server/proto.js`, `src/online.js` | Playing together: the server's rules, what both sides share, the players' side |
+| `src/combat.js` | Shield, bow and arrows |
+| `src/architecture.js` | Everything built of wood, stone and sod |
 | `src/fishing.js` | Rods, shoals and nets |
 | `src/fur.js` | Fur and beards |
 | `src/build.js`, `src/places.js`, `src/persist.js` | Building and shelter; sites and collisions; worlds and settings |
@@ -61,6 +63,6 @@ There are three worlds, kept in the browser's local storage. Each has a main sav
 | `src/world.js`, `terrain.js`, `water.js`, `sky.js`, `flora.js` | The region |
 | `src/ui.js`, `src/input.js`, `src/audio.js` | Screens, controls, sound |
 | `tools/mask.py`, `tools/terrain.py` | Turn the map into terrain |
-| `docs/` | [Status and tests](docs/STATUS.md), [checked against the version 2 brief](docs/BRIEF-V2.md), [decisions](docs/DECISIONS.md), [tuning](docs/TUNING.md), [playtest guide](docs/PLAYTEST.md), [roadmap](docs/ROADMAP.md), [playing together](docs/TOGETHER.md) |
+| `docs/` | [Status and tests](docs/STATUS.md), [checked against the version 2 brief](docs/BRIEF-V2.md), [decisions](docs/DECISIONS.md), [tuning](docs/TUNING.md), [playtest guide](docs/PLAYTEST.md), [roadmap](docs/ROADMAP.md), [playing together](docs/TOGETHER.md), [look](docs/ART-DIRECTION.md) |
 
 Credits: [public/CREDITS.md](public/CREDITS.md).

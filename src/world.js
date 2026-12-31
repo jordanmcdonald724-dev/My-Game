@@ -27,7 +27,7 @@ export async function loadWorld(onProgress) {
   tex.normal = t(nm, THREE.RGBAFormat, THREE.UnsignedByteType, THREE.LinearFilter, true);
   tex.cover1 = t(new Uint8Array(C1), THREE.RGBAFormat, THREE.UnsignedByteType, THREE.LinearFilter, true, NB);
   tex.cover2 = t(new Uint8Array(C2), THREE.RGBAFormat, THREE.UnsignedByteType, THREE.LinearFilter, true, NB);
-  onProgress?.(1);
+  tex.path = t(PATH, THREE.RedFormat, THREE.UnsignedByteType, THREE.LinearFilter, true, PN); onProgress?.(1);
 }
 function refine(b) {
   const h = new Float32Array(N * N), k = SY / 100, at = (i, j) => b[Math.min(NB - 1, Math.max(0, j)) * NB + Math.min(NB - 1, Math.max(0, i))];
@@ -39,6 +39,10 @@ function refine(b) {
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const o = j * N + i, y = h[o]; if (y < 1.5 && y > -1.5) continue; const c = ((j >> 1) * NB + (i >> 1)) * 4, rock = C1[c + 1] / 255, calm = 1 - Math.min(1, (C2[c + 1] + C2[c + 2]) / 160); if (calm <= 0) continue; h[o] += (noise(i * .37, j * .37) * 1.5 + noise(i * .83 + 9, j * .83) * .7) * (rock * .95 + .07) * calm * Math.min(1, (Math.abs(y) - 1.5) / 3); }
   return h;
 }
+// Worn paths, 1.2 m to a dot: stamped once the sites are laid out, read by the ground, the grass and the plants
+export const PN = 4096, PATH = new Uint8Array(PN * PN), PC = NB * CB / PN;
+export function wear(x, z, r, v = 1) { const u = (x + HALF) / PC, w = (z + HALF) / PC, R = Math.ceil(r / PC) + 1; for (let j = Math.max(0, w - R | 0); j <= Math.min(PN - 1, w + R); j++) for (let i = Math.max(0, u - R | 0); i <= Math.min(PN - 1, u + R); i++) { const d = Math.hypot(i + .5 - u, j + .5 - w) * PC / r, a = v * 255 * Math.min(1, Math.max(0, (1.25 - d) / .6)); if (a > PATH[j * PN + i]) PATH[j * PN + i] = a; } }
+export const pathAt = (x, z) => { const i = (x + HALF) / PC | 0, j = (z + HALF) / PC | 0; return i < 0 || j < 0 || i >= PN || j >= PN ? 0 : PATH[j * PN + i] / 255; };
 export function height(x, z) {
   let u = (x + HALF) / CELL, v = (z + HALF) / CELL;
   if (u < 0 || v < 0 || u >= N - 1 || v >= N - 1) return -40;

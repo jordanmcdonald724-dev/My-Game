@@ -21,12 +21,12 @@ export async function createTerrain(scene, shared, low) {
   const mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
   if (low) mat.defines = { ...mat.defines, LOWQ: 1 };
   mat.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uHeight: { value: tex.height }, uNorm: { value: tex.normal }, uC1: { value: tex.cover1 }, uC2: { value: tex.cover2 }, uAlb: { value: alb }, uNrm: { value: nrm }, uTime: shared.time, uSunDir: shared.sunDir, uWetness: shared.wet });
+    Object.assign(s.uniforms, { uHeight: { value: tex.height }, uNorm: { value: tex.normal }, uC1: { value: tex.cover1 }, uC2: { value: tex.cover2 }, uPath: { value: tex.path }, uAlb: { value: alb }, uNrm: { value: nrm }, uTime: shared.time, uSunDir: shared.sunDir, uWetness: shared.wet });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec3 aPatch; varying vec3 vW;${groundGLSL}`)
       .replace('#include <begin_vertex>', `vec2 wp=aPatch.xy+position.xz*aPatch.z; vec3 transformed=vec3(wp.x, groundH(wp)-position.y*aPatch.z*.07, wp.y); vW=transformed;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 precision highp sampler2DArray;
-varying vec3 vW; uniform sampler2D uNorm,uC1,uC2; uniform sampler2DArray uAlb,uNrm; uniform float uTime,uWetness; uniform vec3 uSunDir;
+varying vec3 vW; uniform sampler2D uNorm,uC1,uC2,uPath; uniform sampler2DArray uAlb,uNrm; uniform float uTime,uWetness; uniform vec3 uSunDir;
 vec3 gN; float gRough; vec3 gDetail;
 float vhash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(vhash(i),vhash(i+vec2(1,0)),f.x),mix(vhash(i+vec2(0,1)),vhash(i+vec2(1,1)),f.x),f.y);}
@@ -41,21 +41,21 @@ float slope=1.-n.y;
 float wR=smoothstep(.3,.62,c1.g*.75+slope*1.35+(mic-.5)*.22), wN=smoothstep(.35,.65,c1.a+(mic-.5)*.3)*(1.-smoothstep(.34,.5,slope));
 float wS=smoothstep(.35,.7,c1.b+(mac-.5)*.3), under=smoothstep(.3,-1.2,vW.y); wS=max(wS,under*(1.-wR*.8));
 float wF=smoothstep(.25,.7,c1.r+(mac-.5)*.35), trail=smoothstep(.3,.75,c2.g+(mic-.5)*.4);
-wF=max(wF,trail); wF=max(wF,c2.b*.7);
+float worn=smoothstep(.2,.62,texture2D(uPath,(vW.xz+${HALF}.)/${(HALF * 2).toFixed(1)}).r+(mic-.5)*.45+(vnoise(vW.xz*3.1)-.5)*.2)*smoothstep(.55,.2,slope); wF=max(wF,trail); wF=max(wF,worn); wR*=1.-worn*.8; wS*=1.-worn*.55; wN*=1.-worn*.5; wF=max(wF,c2.b*.7);
 float L[5]; L[2]=wR*(1.-wN*.9); float rest=1.-L[2]; L[4]=wN*rest; rest-=L[4]; L[3]=wS*rest; rest-=L[3]; L[1]=wF*rest; L[0]=rest-L[1];
 vec3 col=vec3(0.); vec3 dn=vec3(0.);
 vec2 p1=vW.xz/5.5, dx=dFdx(p1), dy=dFdy(p1); float far=smoothstep(25.,140.,dist);
 for(int i=0;i<5;i++){ if(L[i]<.01) continue; float fi=float(i);
   if(i==2){ vec3 an=pow(abs(n),vec3(4.)); an/=an.x+an.y+an.z; vec2 a=vW.zy/9., b=vW.xy/9., c=vW.xz/9.; vec2 f=vec2(1./9.);
     vec3 r=textureGrad(uAlb,vec3(a,2.),dx*.6,dy*.6).rgb*an.x+textureGrad(uAlb,vec3(b,2.),dx*.6,dy*.6).rgb*an.z+textureGrad(uAlb,vec3(c,2.),dx*.6,dy*.6).rgb*an.y;
-    vec3 r2=textureGrad(uAlb,vec3((an.x>an.z?a:b)*.17,2.),dx*.1,dy*.1).rgb; r=mix(r,r2,.35+.4*far)*mix(vec3(.82,.84,.88),vec3(1.12,1.06,.96),mac);
+    vec3 r2=textureGrad(uAlb,vec3((an.x>an.z?a:b)*.17,2.),dx*.1,dy*.1).rgb; r=mix(r,r2,.35+.4*far); r=mix(vec3(dot(r,vec3(.34,.4,.26)))*vec3(.98,1.02,1.04),r,.22)*1.06*mix(vec3(.82,.84,.88),vec3(1.12,1.06,.96),mac);
     float moss=smoothstep(.62,.9,n.y)*smoothstep(.45,.7,mac+mic*.2)*(1.-c1.a)*(1.-smoothstep(.45,.8,c1.g)); r=mix(r,vec3(.17,.2,.07),moss*.75*(1.-under)); col+=r*L[i];
     #ifndef LOWQ
     vec3 m1=textureGrad(uNrm,vec3(an.x>an.z?a:b,2.),dx*.6,dy*.6).xyz*2.-1.; dn+=vec3(m1.x,m1.y,0.)*L[i]*1.3;
     #endif
   } else { float s=i==3?1.4:1.; vec3 t=textureGrad(uAlb,vec3(p1*s,fi),dx*s,dy*s).rgb, u=textureGrad(uAlb,vec3(p1.yx*.137*s+.3,fi),dx.yx*.137*s,dy.yx*.137*s).rgb; t=mix(t,u,.35+.35*far);
-    if(i==0) t*=mix(vec3(.5,.72,.32),vec3(.86,.93,.44),mac*.8+c2.a*.2); else if(i==1) t*=mix(vec3(.72,.74,.5),mix(vec3(.95,.9,.66),vec3(1.35,.95,.5),c2.r),mac); else if(i==3) t*=mix(vec3(1.05),vec3(1.2,1.12,.98),mac); else t=mix(t,vec3(.86,.9,.97),.55);
-    if(i==1) t*=mix(vec3(1.),vec3(1.25,1.08,.88),trail);
+    if(i==0) t*=mix(vec3(.5,.84,.36),vec3(.84,1.06,.5),mac*.8+c2.a*.2); else if(i==1) t*=mix(vec3(.72,.74,.5),mix(vec3(.95,.9,.66),vec3(1.08,.98,.64),c2.r),mac); else if(i==3) t*=mix(vec3(1.05),vec3(1.2,1.12,.98),mac); else t=mix(t,vec3(.86,.9,.97),.55);
+    if(i==1) t*=mix(vec3(1.),vec3(1.25,1.08,.88),trail); if(i==1) t=mix(t,vec3(dot(t,vec3(.33)))*mix(vec3(1.5,1.2,.92),vec3(2.1,1.8,1.45),vnoise(vW.xz*1.7)),worn*.85);
     col+=t*L[i];
     #ifndef LOWQ
     if(dist<90.){ vec3 m1=textureGrad(uNrm,vec3(p1*s,fi),dx*s,dy*s).xyz*2.-1.; dn+=vec3(m1.x,0.,-m1.y)*L[i]*.9*(1.-smoothstep(50.,90.,dist)); }
