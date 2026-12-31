@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.14.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.15.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -91,3 +91,20 @@ All 24 major sites and six regional records are placed. Tests visit every site a
 | Slow computers waited 18 seconds or more for help, and only got a lower resolution | A lighter mode within a few seconds, from the title screen on |
 | The notice board could not be closed with Esc | Fixed before release |
 | No proof that everything in the game can be reached, or that trade cannot be milked | A unit test checks both |
+
+## Audit at 0.15.0, after the owner played
+
+The owner found houses in the air, stairs that ended short, houses without insides, rivers dammed at the mouth and a city that was too small. The tests had checked that things existed, not that a person could use them. What was measured, and what is true now:
+
+| Found | How many | Now |
+|---|---|---|
+| Rivers that ended in a bank before the sea | 5 of 9 | All open. A test rows a small boat up each of the eight that reach the sea at its level; the ninth is a waterfall |
+| Houses that were solid boxes inside | 28, and the mill | Every one can be entered and is furnished |
+| Doorways crossed by a tarred board | Every cottage | Clear |
+| Buildings on slopes, up to 2.7 m off the ground on one side | 22 | Level ground under each |
+| Doors that could not be reached | 4 of 149 | None. A test walks through all 149 |
+| Smaller things standing off the ground | About 100 of 1,600 | 10, all slight |
+| Things poking through house walls | 7 | None |
+| No way from the harbour piers to the town | 6 piers | Stepped ramps, walked by a test |
+
+`node tests/play.cjs world` runs all of this.
