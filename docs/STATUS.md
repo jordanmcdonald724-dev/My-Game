@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.25.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.26.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -170,3 +170,8 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 - `tools/fit.py` fits armour that has no skeleton onto one of our people, by matching joints and borrowing the bend of the body beneath. Used for the men's harness (`harness`, in the knight) and the women's plate (`plate`, in the maiden).
 - `tools/ranger.py` prepares the ranger. In the game she is Eydis, at Old Harbour, and an outfit for players.
 - The maiden's pictures were upside down against her layout until this version. `girlf.blend` is the corrected source; her face and eyes now have pictures of their own.
+
+## Armour is earned, 0.26.0
+
+- Mail shirt, plate armour and helmet are forged (King Harald also sells mail and helmets); the old war harness is his fourth favour, for fifteen raiders. Each protects while carried: the best body piece that still holds, times the helmet (`armour()` in `src/game.js`). They wear and are mended with iron at a forge.
+- A look asks for the armour it shows (third entry of an outfit in `src/avatar.js`; a fourth means any one will do). `worn()` is the wish as it can be worn now, and is what others are sent. New armour goes on at once, lost armour comes off (`folkUpdate`).
