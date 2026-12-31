@@ -98,8 +98,8 @@ Status is kept up to date as each lands.
 
 ## Fifth set of boards: the three cities
 
-| City | Board | State |
+| City | In the game | State |
 |---|---|---|
-| King's Seat | Palisaded town on a height by the sea, twin gate towers, inner royal court, king's hall with a throne, private landing | Not started |
-| Old Harbour | Trading city: wharf along the water, market street, shipyard quarter, trading hall you can enter | A harbour village stands there now |
-| Western Town | Farming town round an assembly green: longhall, well, bell, notice board, fields, animals, working street | Not started |
+| King's Seat (KS01) | Headland in the central fjord: twin gate towers, palisade with wall towers, town, court on the upper terrace, king's hall with the king on his dais, landing with the royal longship | **Done**. Still to do: carved panel over the hall door, stone retaining wall under the court |
+| Old Harbour (SB03) | Harbour basin with a stone quay, three piers and moored ships, market street up to a trading hall, shipyard with crane, a new quarter | **Done**. Still to do: denser stalls along the street, timber wharf front |
+| Western Town (WT01) | Assembly green with hall, well, bell and notice board; smithy, barns, pens with sheep and cattle, ploughed fields | **Done**. Still to do: a stream with a bridge, orchards |

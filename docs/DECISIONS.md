@@ -57,3 +57,8 @@
 | Worn-out tools still work at a third of their strength | Nobody should be stuck without a tool | `wearOut` in `src/game.js` |
 | A hull at 0% floats low and slow, and never sinks | The board: riding lower but still afloat | `src/seafaring.js` |
 | Wind changes sailing speed from about half to a little over full; it never stops a ship | Enough to plan a route by | `drive` in `src/seafaring.js` |
+| Towns are levelled into the land and drawn in batches | A house is 22,000 triangles. Batching keeps a whole town about as heavy as deep forest | `level` in `src/world.js`, `src/batch.js` |
+| A harbour basin was dug at Old Harbour, bringing the sea 40 m closer | The board shows ships at the quay in front of the houses | `basin` in `CITIES` |
+| Buildings a player already had where a town grew are kept, and the town leaves out what is in their way | Nobody loses a home to an update | `yieldTo` in `src/places.js` |
+| All three towns are on the map from the start; the other places still have to be found | They are towns: everybody knows where they are | |
+| No fighting or building in the towns | Common ground, like the landing | `SAFE` in `server/proto.js` |
