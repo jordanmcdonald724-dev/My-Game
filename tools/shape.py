@@ -55,19 +55,21 @@ def carve(h, final):
 # ---- 4. Old Harbour: a round cove with a low shore, and the hill behind it as it was
 q = np.hypot((X + 222) / 92, (Z - 676) / 66); cove = (q - 1) * 74 + noise(18) * 1.5 + noise(60) * 2.5; land = Z < 716
 def harbour(h):
-    d = np.maximum(0, cove); shelf = 1.15 + .02 * np.minimum(d, 17) + .2 * np.maximum(0, d - 17) ** 1.04; w = ss(125, 60, d) * land; h = h + (np.minimum(h, shelf) - h) * w
+    d = np.maximum(0, cove); shelf = 1.15 + .02 * np.minimum(d, 17) + .205 * np.maximum(0, d - 17); w = ss(185, 115, d) * land; h = h + (np.minimum(h, shelf) - h) * w
     h = np.where((d < 17) & (Z < 640) & (d > 0), np.maximum(h, 1.05 + .02 * d), h); return np.where(cove < 0, np.minimum(h, np.maximum(-3.6, .9 + cove * .55)), h)
 # ---- 5. King's Seat on its headland, Western Town on a wide level green
 def towns(h):
-    for x, z, rx, rz, y, e in [(-142, -755, 43, 34, 9.4, 40), (-160, -697, 23, 16, 17.2, 24), (-1000, -620, 60, 56, 9.4, 75), (-237, 500, 15, 17, 25.5, 42)]:
+    for x, z, rx, rz, y, e in [(-142, -755, 43, 34, 9.4, 40), (-160, -697, 23, 16, 17.2, 24), (-1000, -620, 60, 56, 9.4, 75), (-237, 500, 15, 17, 22.5, 42)]:
         q = np.hypot((X - x) / rx, (Z - z) / rz); o = np.maximum(0, q - 1) * min(rx, rz) + noise(24) * 4 * ss(1, 1.4, q); h = h + (y + noise(30) * .35 - h) * ss(e, 0, o) * np.where((h > .8) | (o <= 0), 1, 0)
     return h
+fair = np.maximum(h0, -4.5); ship = ss(-2, -3, blur(h0, .8)) * (1 - ss(92, 60, np.abs(X + 222)) * ss(80, 50, np.abs(Z - 690)))   # water deep enough for a longship stays that deep
+sound = np.clip(blur((h0 < -1.8).astype(float), 1.2) * 1.7 - .1, 0, 1) * ss(-1020, -1090, Z)              # and the narrow sounds round the highlands stay wide enough for her
 for step in range(3):
     h = towns(harbour(carve(h, 0))); h = settle(h, lim, 90); a = blur(h, 1.1); m = (1 - high) * (1 - keep); h = h + (a - h) * m
-h = harbour(carve(towns(h), 1)); a = blur(h, .7); h = h + (a - h) * (1 - high) * (1 - keep) * ss(0, .8, np.abs(h)); h = carve(h, 1)
+h = settle(h + (np.minimum(h, fair) - h) * ship, lim, 60); h = harbour(carve(towns(h), 1)); a = blur(h, .7); h = h + (a - h) * (1 - high) * (1 - keep) * ss(0, .8, np.abs(h)); h = carve(h, 1); h = h + (np.minimum(h, -3.6) - h) * sound * (1 - keep)
 # ---- 6. bare rock where it is steep, grass where it no longer is; sand only low down by the sea
 gz, gx = np.gradient(h, CB); s = np.hypot(gx, gz); low = 1 - high; C[0, :, :, 1] *= 1 - low * (1 - keep) * (1 - np.clip(s / .42, .22, 1)); C[0, :, :, 2] *= ss(5.5, 3, h); shore = ss(14, 6, np.abs(cove)) * land; C[0, :, :, 2] *= 1 - .6 * shore; sea = edt(h > 0) * CB; C[0, :, :, 2] = np.maximum(C[0, :, :, 2], 235 * ss(3, 1.6, h) * ss(52, 30, sea) * ss(.4, .25, s) * (1 - np.clip(C[0, :, :, 1] / 160, 0, 1)) * (1 - .6 * shore))
 for x, z, r in [(-225, 560, 95), (-140, -735, 62), (-1000, -620, 60)]: C[0, :, :, 0] *= 1 - .92 * near(x, z, r, 45)
 C[0, :, :, 0] = np.where(h < .8, 0, C[0, :, :, 0])
 raw = np.round(np.clip(h / SY, -32000, 32000)).astype('<i2').tobytes() + np.clip(C, 0, 255).astype('u1').tobytes(); open('public/data/world.dat', 'wb').write(gzip.compress(raw, 1)); subprocess.run(['python3', 'tools/pack.py'], check=True)
-land0, land1 = (h0 > .5).sum(), (h > .5).sum(); print('land', land0, 'to', land1, '; low ground steeper than .8:', int(((s > .8) & (h > .5) & (Z > -1100) & (keep < .1)).sum()))
+land0, land1 = (h0 > .5).sum(), (h > .5).sum(); np.save('tools/work/shaped.npy', h.astype(np.float32)); print('land', land0, 'to', land1, '; low ground steeper than .8:', int(((s > .8) & (h > .5) & (Z > -1100) & (keep < .1)).sum()))
