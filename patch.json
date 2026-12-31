@@ -1,32 +1,42 @@
 {
   "project": "nightcircutstudios/viking-survival",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "channel": "public",
   "files": "dist",
   "recipe": {
     "credits": [
       {
-        "files": "models/viking.glb",
+        "files": "models/viking.gz",
         "license": "CC-BY-4.0",
         "author": "Scenario (AI-generated with Tripo), Bearded barbarian with hammer"
       },
       {
-        "files": "models/wolf.glb",
+        "files": "models/wolf.gz",
         "license": "CC-BY-4.0",
         "author": "Polyfork"
       },
       {
-        "files": "models/sheep.glb",
+        "files": "models/dog.gz",
         "license": "CC-BY-4.0",
         "author": "Polyfork"
       },
       {
-        "files": "models/cow.glb",
+        "files": "models/hen.gz",
         "license": "CC-BY-4.0",
         "author": "Polyfork"
       },
       {
-        "files": "models/deer.glb",
+        "files": "models/sheep.gz",
+        "license": "CC-BY-4.0",
+        "author": "Polyfork"
+      },
+      {
+        "files": "models/cow.gz",
+        "license": "CC-BY-4.0",
+        "author": "Polyfork"
+      },
+      {
+        "files": "models/deer.gz",
         "license": "CC-BY-4.0",
         "author": "Polyfork"
       },

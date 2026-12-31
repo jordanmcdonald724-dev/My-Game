@@ -62,3 +62,7 @@
 | Buildings a player already had where a town grew are kept, and the town leaves out what is in their way | Nobody loses a home to an update | `yieldTo` in `src/places.js` |
 | All three towns are on the map from the start; the other places still have to be found | They are towns: everybody knows where they are | |
 | No fighting or building in the towns | Common ground, like the landing | `SAFE` in `server/proto.js` |
+| Towns gather at a fire in the evening, and passers-by have one line instead of a story | Life in the streets without fifty dialogues to write and read | `src/townlife.js`, `src/folk.js` |
+| Notice boards: three jobs a day from the day number, once for each player | A reason to come back tomorrow that needs no server | `orders` in `src/townlife.js` |
+| Light under street torches is painted on the ground | Thirty real lights would halve the frame rate | `pools` in `src/townlife.js` |
+| Models are packed as `.gz` and unpacked by the game, not by the host | Works the same on Patch, in Patch's local server and anywhere else | `loadGlb` in `src/util.js` |

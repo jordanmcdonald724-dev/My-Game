@@ -1,6 +1,6 @@
 # Version 2 brief, checked against the game
 
-Checked at version 0.5.0. **Done** means built and passing automated play tests; no person has accepted anything yet. **Part** means it works but falls short of the brief. **Not started** means nothing exists.
+Checked at version 0.13.0. **Done** means built and passing automated play tests; the owner has not signed anything off yet. **Part** means it works but falls short of the brief. **Not started** means nothing exists.
 
 ## The short version
 
@@ -14,36 +14,32 @@ Checked at version 0.5.0. **Done** means built and passing automated play tests;
 | Brief section | Status | What's there | What's missing |
 |---|---|---|---|
 | 1 Product identity | Done | Single-player, first-person on foot and at sea, 3.1 miles a side, handmade map; a browser game by the owner's choice | A Windows download, if wanted for selling |
-| 2 Gameplay loop | Part | Arrival, homestead, coastal travel and longship stages | Skilled craft, iron equipment and regional mastery stages |
+| 2 Gameplay loop | Done | Arrival, homestead, coastal travel, workshops and iron, the six regions, longship and departure |  |
 | 3 World geography | Done | Coast, fjord, bay, highlands, lake and islands; a longship fits every channel; docks; edge of the world turns you back | Owner's approval of the two widened channels |
 | 4 Sites | Part | All 24 placed with approach, identity, finite reward and journal entry; six records | Dressing of occupied and cleared camps |
-| 5 Start, teaching, journal | Part | Start, guaranteed supplies, knife, damaged boat, goals checked against the world, journal, help, map with your own markers | Discovered recipes in the journal |
-| 6 Movement and safety | Part | Walk, sprint, crouch, jump, ladders, swimming that tires and then drowns you, eight quick slots, death sack, stuck recovery, reboarding | Aim, block, dodge |
-| 7 Survival, time, weather | Part | Health, hunger, stamina, 48-minute day, shelter check, sleep that needs shelter and quiet, rest bonus, rain that puts out open fires | Cold, wetness, warmth from fires, named weather states |
-| 8 Resources | Done | Every material in the brief; 24 slots; regrowth rules | Mined-out rock and stumps that stay |
+| 5 Start, teaching, journal | Part | Start, guaranteed supplies, knife, damaged boat, goals checked against the world, journal in seven sections, help, map with towns and your own markers | Discovered recipes in the journal |
+| 6 Movement and safety | Part | Walk, sprint, crouch, jump, ladders, swimming that tires and then drowns you, eight quick slots, item wheel, aim and block, death sack, stuck recovery, reboarding | Dodge |
+| 7 Survival, time, weather | Done | Health, hunger, stamina, 48-minute day, shelter check, sleep that needs shelter and quiet, rest and well-fed bonuses, cold and wet, fires that warm, storms, fog, rain that puts out open fires |  |
+| 8 Resources | Done | Every material in the brief; 24 slots; regrowth rules; stumps stay. A test proves every item can be reached from an empty pack |  |
 | 9 Workstations | Done | Campfire, workbench, carpenter's bench, loom, tanning frame, kiln, forge; timed loads; unlocked by using or finding one | |
 | 10 Equipment and food | Done | All tools and weapons with wear and mending, shield, leather set, cloak, torch, bandages, food | |
-| 11 Construction | Part | All 18 structural and home pieces, plus a gable; support rule; 75% refund; keep-clear zones round sites | Four shore pieces, the new stations, structure damage and repair |
-| 12 Combat | Part | Wolves and both raiders with patrol, warning, chase and leash; block, bow, armour, camps | Boar, dodge |
-| 13 Vessels, wind, water | Part | Both boats: rowing, sail, steering, 12 and 48 slot cargo, grounding | Wind, mooring, cargo slowing the boat, hull condition |
-| 14 Vessel building and damage | Part | Repairing the hamlet boat for 16 wood and 4 rope; building both boats | Shipyard frame, full material costs, hull damage and recovery, berth and galley on the longship |
-| 15 Progression and completion | Part | Six records tracked | Old Harbour mooring, supply manifest, completion summary |
-| 16 Interface and access | Part | All main screens, rebinding, text size, view settings, controller, four sound sliders, three difficulties, named worlds, hold or toggle, separate shake control | Direction of damage, simplified fishing |
-| 17 Architecture | Part | Data-driven items, recipes, pieces, boats and sites; shared transactions | Station queues and world state as separate modules. Building, places and saving were split out of `src/game.js` in 0.4.0 |
-| 18 Saving | Done | Versioned, checked, one backup, tested migration from every earlier version, damaged saves kept, safe placement, three worlds, five rotating autosaves, removing a world | Station queues, once they exist |
-| 19 Performance and art | Part | Logic timings, triangle and draw counts, asset credits | **Frame rate on a real computer** |
-| 21 Acceptance walkthrough | Not started | | Needs the systems above |
+| 11 Construction | Done | All structural and home pieces, stations, docks and nets; support rule; 75% refund; keep-clear zones; structures that can be broken and mended in raids |  |
+| 12 Combat | Part | Wolves and both raiders with patrol, warning, chase and leash; block, bow, armour, camps; where a blow came from | Boar, dodge |
+| 13 Vessels, wind, water | Done | Both boats: rowing, sail, wind, steering, mooring, 12 and 48 slot cargo that slows them, grounding, hull condition |  |
+| 14 Vessel building and damage | Part | Repairing the hamlet boat, full material costs for both boats, hull damage and mending, berth and galley on the longship | Shipyard frame that shows the build |
+| 15 Progression and completion | Done | Six records, longship at Old Harbour, stores, departure and summary; play goes on afterwards |  |
+| 16 Interface and access | Part | All screens, rebinding, text size, view settings, controller, touch, four sound sliders, three difficulties, named worlds, hold or toggle, separate shake control, easy fishing, direction of damage | Pictures on save cards |
+| 17 Architecture | Done | Data-driven items, recipes, pieces, boats, sites, towns and people; one module for each system |  |
+| 18 Saving | Done | Versioned, checked, one backup, tested migration from every earlier version, damaged saves kept, safe placement, three worlds, five rotating autosaves, removing a world, workshop queues |  |
+| 19 Performance and art | Part | Logic timings, triangle and draw counts, asset credits, a long-session test for leaks, a lighter mode that switches itself on | **Frame rate on real computers.** The game reports it privately to the owner's Patch numbers from 0.13.0 |
+| 21 Acceptance walkthrough | Part | Each stage is played by the automatic tests, including the departure | One person playing it from beach to departure |
 
-## Order of work
+## What is left of the brief
 
-The brief's own order, with what each stage still needs:
-
-1. **P1 Survival and home:** built in 0.4.0.
-2. **P2 Travel:** wind, mooring, cargo handling, swimming stamina.
-3. **P3 Progression and threats:** stations with queues, materials, equipment condition, fishing, bow, shield, boar, raiders.
-4. **P4 Full world and longship:** cold and wetness, weather states, shipyard, hull damage, longship berth and galley. *The sites and records from this stage are already in.*
-5. **P5 Completion:** harbour, manifest, summary, difficulty, sound sliders.
-6. **P6 Release checks:** frame rate, the full walkthrough, packaging.
+1. Boar, and a dodge for the player.
+2. A shipyard frame that shows the longship growing.
+3. Recipes in the journal, pictures on save cards.
+4. Frame rate on real computers, and one person's playthrough from beach to departure.
 
 ## Beyond the brief
 

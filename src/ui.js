@@ -21,6 +21,8 @@ export class UI {
     this.g = g; this.in = input; this.set = set; this.panel = null; this.held = null; this.hud = {}; for (const k of ['hp', 'food', 'stam']) this.hud[k] = $(`#${k} i`); this.toasts = $('#toasts'); this.map = $('#map canvas'); this.img = new Image(); this.img.src = './data/map.jpg'; this.body = $('#panel .body');
     $('#panel').addEventListener('click', e => { if (e.target.id === 'panel') this.close(); }); addEventListener('mousemove', e => { this.cursor = [e.clientX, e.clientY]; if (this.held) this.ghost(); });
   }
+  // Which way a blow came from: an arc round the middle of the view
+  struck(a) { const e = $('#from'); e.style.transform = `rotate(${-a}rad)`; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
   say(who, t) { const e = $('#say'); e.innerHTML = ''; e.append(el('b', '', who), el('span', '', t)); e.classList.add('on'); clearTimeout(this.sayT); this.sayT = setTimeout(() => e.classList.remove('on'), 2200 + t.length * 55); }
   toast(t, kind = '') { const last = this.toasts.lastElementChild; if (last && last.dataset.t === t && performance.now() - last.at < 2500) { last.at = performance.now(); return; } const e = el('div', 'toast ' + kind, t); e.dataset.t = t; e.at = performance.now(); this.toasts.append(e); setTimeout(() => e.classList.add('out'), kind === 'big' ? 6500 : 3200); setTimeout(() => e.remove(), kind === 'big' ? 7200 : 3800); while (this.toasts.children.length > 5) this.toasts.firstChild.remove(); }
   banner(a, b) { const e = $('#banner'); e.innerHTML = `<b>${a}</b><span>${b || ''}</span>`; e.classList.remove('show'); void e.offsetWidth; e.classList.add('show'); }

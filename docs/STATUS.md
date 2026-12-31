@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.12.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.13.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -14,7 +14,7 @@ Build: version 0.12.0. The exact revision is the git commit this file is in. Sta
 | M3 Expedition: small boat, island ore, return, wolf | Tested | `play.cjs sea`, `play.cjs land` |
 | M4 Longship | Tested | `play.cjs sea` |
 
-"Tested" means automated play in a headless browser. **No person has played it yet**, so feel, pacing, difficulty and sound balance are unproven.
+"Tested" means automated play in a headless browser. People have played earlier versions: 43 of them in the first two days, for 5.8 minutes a play on average, and 8 plays in 54 went past five minutes. Nobody has reported back yet, so feel, pacing, difficulty and sound balance are unproven.
 
 ## The brief's twelve functional checks
 
@@ -80,3 +80,14 @@ All 24 major sites and six regional records are placed. Tests visit every site a
 2. Collect testers' reports and frame rates (see [PLAYTEST.md](PLAYTEST.md)), then tune.
 3. Owner decides: browser or Unreal, and the two widened channels.
 4. One more reason to visit each outer island.
+
+## Audit at 0.13.0
+
+| Found | What was done |
+|---|---|
+| 16 MB to download before the title, because the host sends files unpacked | About 11 MB: the land is packed better with nothing lost (`tools/pack.py`), models are packed and the game unpacks them |
+| No way to play on a phone or tablet | Touch controls (`src/touch.js`). Tried in an emulated phone only |
+| Raiders, wolves and other players left graphics memory behind each time they came and went | Fixed; `tests/soak.cjs` guards it |
+| Slow computers waited 18 seconds or more for help, and only got a lower resolution | A lighter mode within a few seconds, from the title screen on |
+| The notice board could not be closed with Esc | Fixed before release |
+| No proof that everything in the game can be reached, or that trade cannot be milked | A unit test checks both |
