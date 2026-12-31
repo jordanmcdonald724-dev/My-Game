@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.21.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.22.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -146,3 +146,9 @@ The owner met a step of about three metres in the river behind the landing: the 
 ## The armed woman, 0.21.0
 
 Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt knives can be left off, and hair and kit take a dye, so one model gives several people: two raider archers and Dalla the merchant so far. `alt` in a cast entry is the look used when the model is not in this copy of the game.
+
+## Horses, 0.22.0
+
+- `src/riding.js`: a `Steed` stands in the same list as the boats (`land: true`), so owning, sharing, saddlebags, saving and the network messages are the boats' own. `craft()` makes whichever a saved or received kind asks for. `game.afloat` is the boat when it is really a boat.
+- Three coats and prices in `HORSES` (`src/data.js`); saddlebag sizes in `MOUNTS` (`server/proto.js`). `tools/coats.py` paints the coats from the horse's own picture, by where each pixel lies on the horse.
+- A stable (`stable` in `src/architecture.js`) and a keeper in each of the three towns. Fetching a horse to a stable costs 3 silver.

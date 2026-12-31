@@ -1,6 +1,6 @@
 {
   "project": "nightcircutstudios/viking-survival",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "channel": "public",
   "files": "dist",
   "recipe": {
@@ -327,6 +327,21 @@
       },
       {
         "files": "models/bought/maiden.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Model supplied by the game's owner"
+      },
+      {
+        "files": "models/bought/horse_bay.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Model supplied by the game's owner"
+      },
+      {
+        "files": "models/bought/horse_grey.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Model supplied by the game's owner"
+      },
+      {
+        "files": "models/bought/horse_pied.webp",
         "license": "LicenseRef-Proprietary",
         "author": "Model supplied by the game's owner"
       }

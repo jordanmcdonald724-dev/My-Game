@@ -1,6 +1,6 @@
 import { FILLETS } from './folk.js'; import { TOWNS } from './cities.js';
 // Definitions and tuning. Change numbers here; ids are saved, so never rename an id.
-export const TUNE = {
+export const TUNE = { fetchHorse: 3,
   dodge: { speed: 8.8, time: .27, safe: .34, wait: .75, cost: 15 }, walk: 3.4, sprint: 6.2, swim: 2.1, jump: 5.4, gravity: 15, stepUp: .55, maxSlope: 1.25,
   hungerPerMin: 1.7, starveDamage: .5, hungerWarn: 25, regenPerSec: .55, regenAbove: 40, staminaUse: 4.5, staminaGain: 26, staminaDelay: .4, swingCost: 2.5, blockCost: 1.1, blockLeak: .15, drawTime: .85, netDays: .07, netFull: 8,
   carrySlots: 24, quick: 8, crouch: 1.7, swimDrain: 2.6, drownAfter: 6, drownDamage: 7, rainOut: 25, torchFuel: 900, restSeconds: 600, fedSeconds: 480, chestSlots: 24, bagSlots: 60, respawnHealth: 60, respawnFood: 50, dayMinutes: 34, nightMinutes: 14,
@@ -67,6 +67,11 @@ export const PIECES = { // building pieces: cost, solid boxes [x, z, half width,
   sailmaker: { name: 'Loom', cost: { wood: 14, rope: 3 }, d: 'Weaves fibre into cloth, and cloth into sailcloth.', free: 1.2, solid: [[0, 0, 1, .4, 0, 2]], needs: 'sails', why: 'use one at Old Harbour or the Fishing Hamlet first' },
   tanning: { name: 'Tanning frame', cost: { wood: 8, rope: 2 }, d: 'Turns hides into leather.', free: 1.15, solid: [[-1, 0, .12, .5, 0, 2], [1, 0, .12, .5, 0, 2]], needs: 'hides', why: 'use one at Old Harbour first' },
   bed: { name: 'Bed', cost: { wood: 8 }, d: 'Your home marker. Wake here if you fall. Sleeping needs a roof and walls.', free: 1.15, solid: [[0, 0, .55, 1.05, 0, .45]] } };
+// Horses for sale at the stables: speed at a gallop in metres a second, and how long they keep it up
+export const HORSES = {
+  horse_bay: { name: 'Bay', coat: 0, price: 90, fast: 11.2, stam: 100, d: 'Quiet and willing, dark in the legs and mane. Good for a first horse.' },
+  horse_grey: { name: 'Dapple grey', coat: 1, price: 140, fast: 11.2, stam: 170, d: 'Goes on all day, and carries 14 stacks where the others carry 8.' },
+  horse_pied: { name: 'Piebald', coat: 2, price: 180, fast: 13.4, stam: 110, d: 'White with great dark patches. Nothing on four legs is faster.' } };
 export const VESSELS = {
   rowboat: { name: 'Rowing boat', cost: { planks: 10, rope: 2 }, d: 'Two oars, no sail. Room for three and 6 stacks. For rivers, nets and short crossings.', cargo: 6 },
   faering: { name: 'Small boat', cost: { planks: 24, rope: 6, sailcloth: 2 }, d: 'Four oars and a small sail. Holds 12 stacks.', cargo: 12, needs: 'boat', why: 'look over the damaged boat at the Fishing Hamlet first' },
