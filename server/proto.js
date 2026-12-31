@@ -27,3 +27,4 @@ export const WORKS = { charcoal: { st: 'kiln', cost: { wood: 4 }, out: 'charcoal
 export const BATCH = 10, FIXED = /^[A-Z]{2}\d\d\.(kiln|forge|tanning|carpenter|sailmaker)\d$/; // a team has its own place at every old workshop
 // The other way round: seconds since the world began, from the day and the hour. Nights run faster than days
 export const seconds = (day, h) => (day - 1) * DAY - OFF + (h < 5.5 ? -DAY + 34 * 60 + (h + 4.5) * DARK : h < 19.5 ? (h - 5.5) * LIGHT : 34 * 60 + (h - 19.5) * DARK);
+export const MOB = 10; // bytes for one raider or animal, after three for its group
