@@ -66,3 +66,5 @@
 | Notice boards: three jobs a day from the day number, once for each player | A reason to come back tomorrow that needs no server | `orders` in `src/townlife.js` |
 | Light under street torches is painted on the ground | Thirty real lights would halve the frame rate | `pools` in `src/townlife.js` |
 | Models are packed as `.gz` and unpacked by the game, not by the host | Works the same on Patch, in Patch's local server and anywhere else | `loadGlb` in `src/util.js` |
+| Ships are built in the workshop queue at a shipyard | The timer, saving, refunds and the rules for teams were already there and tested | `src/shipyard.js`, `WORKS` in `server/proto.js` |
+| No two parts of the game may share a method name by accident | "Haul the ship" silently broke "haul the net" | `tests/names.test.js` |

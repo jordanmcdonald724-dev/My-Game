@@ -60,6 +60,7 @@ There are three worlds, kept in the browser's local storage. Each has a main sav
 | `src/cities.js`, `src/batch.js` | Plans of the three towns; drawing them in batches |
 | `src/stock.js`, `src/smoke.js` | Sheep, cattle, hens and dogs; hearth smoke |
 | `src/townlife.js` | Evening fires, torches, windows, greetings, notice boards, the bell |
+| `src/shipyard.js` | Shipyards, mooring posts, bringing a holed ship home |
 | `src/touch.js` | Playing on a phone or tablet |
 | `src/things.js` | A small model of every item, for its picture |
 | `src/wheel.js`, `src/pictures.js` | Item wheel, bandages and cold; pictures for the build menu |

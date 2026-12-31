@@ -1,6 +1,6 @@
 # Version 2 brief, checked against the game
 
-Checked at version 0.13.0. **Done** means built and passing automated play tests; the owner has not signed anything off yet. **Part** means it works but falls short of the brief. **Not started** means nothing exists.
+Checked line by line against the brief at version 0.14.0. **Done** means built and passing automated play tests; the owner has not signed anything off yet. **Part** means it works but falls short of the brief. **Not started** means nothing exists.
 
 ## The short version
 
@@ -17,29 +17,40 @@ Checked at version 0.13.0. **Done** means built and passing automated play tests
 | 2 Gameplay loop | Done | Arrival, homestead, coastal travel, workshops and iron, the six regions, longship and departure |  |
 | 3 World geography | Done | Coast, fjord, bay, highlands, lake and islands; a longship fits every channel; docks; edge of the world turns you back | Owner's approval of the two widened channels |
 | 4 Sites | Part | All 24 placed with approach, identity, finite reward and journal entry; six records | Dressing of occupied and cleared camps |
-| 5 Start, teaching, journal | Part | Start, guaranteed supplies, knife, damaged boat, goals checked against the world, journal in seven sections, help, map with towns and your own markers | Discovered recipes in the journal |
-| 6 Movement and safety | Part | Walk, sprint, crouch, jump, ladders, swimming that tires and then drowns you, eight quick slots, item wheel, aim and block, death sack, stuck recovery, reboarding | Dodge |
+| 5 Start, teaching, journal | Done | Start, guaranteed supplies, knife, damaged boat, goals checked against the world, journal in eight sections with recipes and what unlocks them, help, map with towns and your own markers |  |
+| 6 Movement and safety | Done | Walk, sprint, crouch, jump, dodge, ladders, swimming that tires (faster in cold water and at night) and then drowns you, eight quick slots, item wheel, aim and block, death sack, stuck recovery, reboarding |  |
 | 7 Survival, time, weather | Done | Health, hunger, stamina, 48-minute day, shelter check, sleep that needs shelter and quiet, rest and well-fed bonuses, cold and wet, fires that warm, storms, fog, rain that puts out open fires |  |
 | 8 Resources | Done | Every material in the brief; 24 slots; regrowth rules; stumps stay. A test proves every item can be reached from an empty pack |  |
 | 9 Workstations | Done | Campfire, workbench, carpenter's bench, loom, tanning frame, kiln, forge; timed loads; unlocked by using or finding one | |
 | 10 Equipment and food | Done | All tools and weapons with wear and mending, shield, leather set, cloak, torch, bandages, food | |
-| 11 Construction | Done | All structural and home pieces, stations, docks and nets; support rule; 75% refund; keep-clear zones; structures that can be broken and mended in raids |  |
-| 12 Combat | Part | Wolves and both raiders with patrol, warning, chase and leash; block, bow, armour, camps; where a blow came from | Boar, dodge |
+| 11 Construction | Done | All structural and home pieces, stations, and the shore pieces: dock, mooring post, shipyard; support rule; 75% refund; keep-clear zones; raiders break what stands between them and you, and pieces can be mended |  |
+| 12 Combat | Done | Deer, boar, wolf and both raiders; dodge, block, bow, armour that wears, camps; where a blow came from |  |
 | 13 Vessels, wind, water | Done | Both boats: rowing, sail, wind, steering, mooring, 12 and 48 slot cargo that slows them, grounding, hull condition |  |
-| 14 Vessel building and damage | Part | Repairing the hamlet boat, full material costs for both boats, hull damage and mending, berth and galley on the longship | Shipyard frame that shows the build |
-| 15 Progression and completion | Done | Six records, longship at Old Harbour, stores, departure and summary; play goes on afterwards |  |
-| 16 Interface and access | Part | All screens, rebinding, text size, view settings, controller, touch, four sound sliders, three difficulties, named worlds, hold or toggle, separate shake control, easy fishing, direction of damage | Pictures on save cards |
+| 14 Vessel building and damage | Done | Repairing the hamlet boat; shipyard where the hull rises in stages and is launched when ready; hull damage and mending, an emergency patch at sea, a holed ship hauled to her last mooring with her cargo; berth and galley on the longship |  |
+| 15 Progression and completion | Done | Six records, the harbour mooring to mend, longship at Old Harbour, stores, departure and a summary; play goes on afterwards |  |
+| 16 Interface and access | Done | All screens, rebinding, text size, view settings, controller, touch, four sound sliders, three difficulties, named worlds with a picture, hold or toggle, separate shake control, easy fishing, direction of damage, weather by name on the map |  |
 | 17 Architecture | Done | Data-driven items, recipes, pieces, boats, sites, towns and people; one module for each system |  |
 | 18 Saving | Done | Versioned, checked, one backup, tested migration from every earlier version, damaged saves kept, safe placement, three worlds, five rotating autosaves, removing a world, workshop queues |  |
 | 19 Performance and art | Part | Logic timings, triangle and draw counts, asset credits, a long-session test for leaks, a lighter mode that switches itself on | **Frame rate on real computers.** The game reports it privately to the owner's Patch numbers from 0.13.0 |
-| 21 Acceptance walkthrough | Part | Each stage is played by the automatic tests, including the departure | One person playing it from beach to departure |
+| 21 Acceptance walkthrough | Part | `node tests/play.cjs story` plays the brief's complete walkthrough in one world, from the beach to the departure, and reloads it afterwards | One person playing it |
 
 ## What is left of the brief
 
-1. Boar, and a dodge for the player.
-2. A shipyard frame that shows the longship growing.
-3. Recipes in the journal, pictures on save cards.
-4. Frame rate on real computers, and one person's playthrough from beach to departure.
+Nothing is left to build. Two things only people can do:
+
+1. Measure the frame rate on real computers. The game reports it privately to the owner's Patch numbers.
+2. Play the walkthrough from beach to departure, and say whether it is any good.
+
+## Where the game differs from the brief on purpose
+
+| The brief | The game | Why |
+|---|---|---|
+| Unreal, Windows, offline, no friendly settlements or dialogue | Browser, with optional multiplayer, towns and people | The owner's later decisions |
+| A worn-out tool cannot be used | It works at a third of its strength | Nobody is stranded far from home without an axe |
+| Stations unlock from inspected records | They unlock from records, and also from using the old workshops at Old Harbour | A new player finds a way on without searching |
+| Longship: 100 planks, 40 hardwood, 30 rope, 24 sailcloth, 80 nails | 80, 24, 16, 8 and 60 | Tuned down: the brief allows it |
+| Loose wood and stone return after three days | Pickups return after one | The owner asked for more of them |
+| Raiders can damage what you built | In worlds played alone. Together, only raids between teams break things | One set of rules for breaking things in shared worlds |
 
 ## Beyond the brief
 

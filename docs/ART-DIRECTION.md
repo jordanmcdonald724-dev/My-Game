@@ -44,7 +44,7 @@ Weathered grey boards with tarred feet, fieldstone footings, lashed timber, sod 
 | Build and crafting menus | In sections, each piece with a picture; item wheel on **Q** |
 | Drying rack, garden | Scenery only |
 | Trees, grass, rock, footpaths | Reworked towards the boards |
-| Boar, damage states of boats | Not started |
+| Boar, damage states of boats | **Done**: a boar shaped from the library pig, with tusks and bristles; scarred and low-lying hulls |
 
 ## Cost of the new look
 
