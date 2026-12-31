@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.20.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.21.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -141,4 +141,8 @@ The owner met a step of about three metres in the river behind the landing: the 
 
 - `tools/beasts.py` prepares the farm animals and the great cat; `tools/horse.py` gives the horse a skeleton and its clips (Idle, Eat, Walk, Run). The results live in `public/models/bought/`, which git ignores because the repository is public. Without them the older hen and dog stand in, and there are no goats, ducks, horses or great cats.
 - Six mountain cats live in the highlands: 150 health, 26 a bite, one at a time.
-- **Waiting on the owner.** The modular knight and the assassin have skeletons that fit the people of the game, but came without their texture pictures.
+- **Waiting on the owner.** The modular knight has a skeleton that fits the people of the game, but both files came without its texture pictures.
+
+## The armed woman, 0.21.0
+
+Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt knives can be left off, and hair and kit take a dye, so one model gives several people: two raider archers and Dalla the merchant so far. `alt` in a cast entry is the look used when the model is not in this copy of the game.
