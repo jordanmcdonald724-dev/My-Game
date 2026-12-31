@@ -99,7 +99,9 @@ export const LANDMARKS = [
   { id: 'OI02', r: 5, name: 'Watchtower Island', x: -960, z: 1652, kind: 'isle', record: 1, dock: 3, loot: [['iron_ore', 5], ['roast_meat', 3]], note: 'Offshore record. "Sails from the south, forty. Sails from the south, twelve. Sails from the south, none this year."' },
   { id: 'OI03', r: 5, name: 'Ruined Stronghold', x: 2212, z: 804, kind: 'keep', dock: 3, loot: [['iron_ore', 12], ['spear', 1], ['rope', 6]], note: 'The gate fell inwards. The hearth is cold, but the stores were never taken.' },
   { id: 'OI04', r: 5, name: 'Outer Anchorage', x: 1240, z: 1650, kind: 'anchorage', dock: 4, loot: [['rope', 6], ['wood', 20]], note: 'The last good holding ground. Past the headland there is only water.' },
-  { id: 'M01', r: 2, minor: 1, name: 'Lowland Ruin', x: -1220, z: -1228, kind: 'none', loot: [['iron_ore', 6], ['wood', 30]], note: 'A great hall once. The farms below paid it in barley.' }];
+  { id: 'M01', r: 2, minor: 1, name: 'Lowland Ruin', x: -1220, z: -1228, kind: 'none', loot: [['iron_ore', 6], ['wood', 30]], note: 'A great hall once. The farms below paid it in barley.' },
+  { id: 'CV01', r: 3, minor: 1, cave: 1, name: 'Forest Rock Refuge', kind: 'none', loot: [['hide', 4], ['resin', 3], ['roast_meat', 2]], note: 'A dry hollow under the rock, a crack that draws the smoke, and a bed rolled out for whoever comes next.' },
+  { id: 'CV02', r: 1, minor: 1, cave: 1, name: 'Fjord Sea Cave', kind: 'none', loot: [['sailcloth', 2], ['rope', 5], ['silver', 40]], note: 'A small boat can row right in. Someone kept goods here that they did not want counted at the harbour.' }];
 export const SITE_REGIONS = ['Southern Bay', 'Central Fjord', 'Western Lowlands', 'Eastern Forest', 'Northern Highlands', 'Offshore Islands'];
 // What stands at each kind of site: [model, metres right, metres ahead, turn, sunk by]
 export const LAYOUT = {
@@ -116,7 +118,7 @@ export const LAYOUT = {
   grove: [['resintree', -4.5, -5, 0], ['resintree', 6, -7, 1.2], ['resintree', 10, 3, 2.6], ['resintree', -11, 3, 4], ['logs', 0, -12, .4], ['baskets', 2, -3, .5]],
   burial: [['grave', -5, -13, .3], ['grave', 5, -14, -.2]],
   hideout: [['cottage', -3, -13, .1], ['tent', 9, -7, -.7], ['tent', -11, -6, .8], ['tent', 11, 1, -1.3], ['hearth', 0, -3.5, 0], ['tanning', -8, 1, .7], ['tanning', -5.2, 2.4, .4], ['yard', 3.5, -7, .3], ['palisade', -10, -16, .5], ['palisade', 5, -17, -.1], ['palisade', 10, -14, -.6], ['woodpile', 4.5, -11, .2], ['flag', 6, 3, 0]],
-  mine: [['mine', 0, -8, 0, .15], ['awning', -9, -3, .6], ['baskets', 5.5, -4.5, .3], ['cart', 6.5, 0, .4], ['fieldwall', -5.4, -5.5, .2], ['flag', 4, -7, 0]], uppermine: [['mine', 0, -8, 0, .15], ['hoist', 7, 3, .2], ['baskets', 5, -4, .3], ['shelter', -9, -4, .5], ['fieldwall', -3, 4.5, 0], ['fieldwall', 2.8, 4.6, 0], ['flag', -5, 1, 0]],
+  mine: [['mine', 0, -8, 0, .15], ['awning', -9, -3, .6], ['baskets', 5.5, -4.5, .3], ['cart', 6.5, 0, .4], ['fieldwall', -5.4, -5.5, .2], ['flag', 4, -7, 0]], uppermine: [['hoist', 7, 3, .2], ['baskets', 5, -4, .3], ['shelter', -9, -4, .5], ['fieldwall', -3, 4.5, 0], ['fieldwall', 2.8, 4.6, 0], ['flag', -5, 1, 0]],
   shelter: [['stonehut', 0, -8, 0, .1], ['fieldwall', -7, 0, .5], ['fieldwall', -9.5, -4.5, 1.4], ['tanning', -5, -3, .4], ['table', 4, -2, .3]],
   quarry: [['blocks', -10, -5, .2], ['blocks', 11, -6, -.5], ['blocks', 3, -13, 1.4], ['blocks', -16, 5, 1], ['crane', -2, -8, .2], ['sawshed', 14, 2, -1.2], ['awning', -13, -1, .8], ['cart', 6, -1, 2.4], ['yard', -6, 1, .2], ['face', 0, -20, 0, .5]],
   isle: [['tower', 0, -13, 0, .2], ['hallframe', 14, -4, 1.2, .1], ['fieldwall', 5, 4, .2], ['fieldwall', -6, 3, -.2], ['flag', 3, 8, 0], ['yard', -7, -4, .3]],

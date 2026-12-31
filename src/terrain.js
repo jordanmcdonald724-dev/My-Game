@@ -18,12 +18,11 @@ export async function createTerrain(scene, shared, low) {
   const r = [...Array(Q + 1).keys()]; skirt(r); skirt(r.map(i => Q * (Q + 1) + i)); skirt(r.map(i => i * (Q + 1))); skirt(r.map(i => i * (Q + 1) + Q));
   const geo = new THREE.InstancedBufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); geo.setIndex(idx);
   const MAX = 1400, inst = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3); inst.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aPatch', inst);
-  const mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
-  if (low) mat.defines = { ...mat.defines, LOWQ: 1 };
-  mat.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uHeight: { value: tex.height }, uNorm: { value: tex.normal }, uC1: { value: tex.cover1 }, uC2: { value: tex.cover2 }, uPath: { value: tex.path }, uAlb: { value: alb }, uNrm: { value: nrm }, uTime: shared.time, uSunDir: shared.sunDir, uWetness: shared.wet });
+  const none = new THREE.DataTexture(new Uint8Array([0]), 1, 1, THREE.RedFormat); none.needsUpdate = true;
+  const ground = lid => { const mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, side: lid ? THREE.DoubleSide : THREE.FrontSide }); if (low) mat.defines = { ...mat.defines, LOWQ: 1 }; if (lid) mat.customProgramCacheKey = () => 'lid'; mat.onBeforeCompile = s => {
+    Object.assign(s.uniforms, { uHeight: { value: tex.height }, uNorm: { value: tex.normal }, uC1: { value: tex.cover1 }, uC2: { value: tex.cover2 }, uPath: { value: lid ? none : tex.path }, uAlb: { value: alb }, uNrm: { value: nrm }, uTime: shared.time, uSunDir: shared.sunDir, uWetness: shared.wet });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec3 aPatch; varying vec3 vW;${groundGLSL}`)
-      .replace('#include <begin_vertex>', `vec2 wp=aPatch.xy+position.xz*aPatch.z; vec3 transformed=vec3(wp.x, groundH(wp)-position.y*aPatch.z*.07, wp.y); vW=transformed;`);
+      .replace('#include <begin_vertex>', `vec2 wp=aPatch.xy+position.xz*aPatch.z; vec3 transformed=vec3(wp.x, groundH(wp)-position.y*aPatch.z*.07, wp.y); vW=transformed;`); if (lid) s.vertexShader = s.vertexShader.replace('attribute vec3 aPatch;', '').replace(/vec2 wp=aPatch[^;]*; vec3 transformed=[^;]*;/, 'vec3 transformed=position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 precision highp sampler2DArray;
 varying vec3 vW; uniform sampler2D uNorm,uC1,uC2,uPath; uniform sampler2DArray uAlb,uNrm; uniform float uTime,uWetness; uniform vec3 uSunDir;
@@ -67,7 +66,7 @@ if(vW.y<.2){ float k=exp(vW.y*.16); col*=mix(vec3(.16,.5,.52),vec3(1.),k); float
 diffuseColor.rgb=col; gN=normalize(n+dn*.55); gRough=mix(.96,.45,wetS*.7); if(L[4]>.4) gRough=.8;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gRough;')
       .replace('#include <normal_fragment_maps>', 'normal=normalize((viewMatrix*vec4(gN,0.)).xyz);');
-  };
+  }; return mat; }, mat = ground(0);
   const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.receiveShadow = true; scene.add(mesh);
   // max height per 64 m leaf for culling
   const LV = 80, maxH = new Float32Array(LV * LV).fill(-70), S0 = -2560;
@@ -82,5 +81,5 @@ diffuseColor.rgb=col; gN=normalize(n+dn*.55); gRough=mix(.96,.45,wetS*.7); if(L[
     if (s > 64 && d < s * detail) { const h = s / 2; visit(x, z, h, c); visit(x + h, z, h, c); visit(x, z + h, h, c); visit(x + h, z + h, h, c); }
     else if (count < MAX) { inst.array[count * 3] = x; inst.array[count * 3 + 1] = z; inst.array[count * 3 + 2] = s; count++; }
   };
-  return { mesh, setDetail: v => detail = v, update(cam) { count = 0; fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); for (let z = S0; z < 2560; z += 512) for (let x = S0; x < 2560; x += 512) visit(x, z, 512, cam.position); geo.instanceCount = count; inst.needsUpdate = true; } };
+  return { mesh, ground, setDetail: v => detail = v, update(cam) { count = 0; fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); for (let z = S0; z < 2560; z += 512) for (let x = S0; x < 2560; x += 512) visit(x, z, 512, cam.position); geo.instanceCount = count; inst.needsUpdate = true; } };
 }

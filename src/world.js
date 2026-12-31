@@ -19,10 +19,10 @@ export async function loadWorld(onProgress) {
   onProgress?.(0.5);
   const t = (d, f, type, filter, mip, n = N) => { const x = new THREE.DataTexture(d, n, n, f, type); x.magFilter = filter; x.minFilter = mip ? THREE.LinearMipmapLinearFilter : filter; x.generateMipmaps = !!mip; x.anisotropy = mip ? 4 : 1; x.needsUpdate = true; return x; };
   tex.height = t(H, THREE.RedFormat, THREE.FloatType, THREE.NearestFilter);
-  const nm = new Uint8Array(n2 * 4);
+  const nm = new Uint8Array(n2 * 4), OLD = H.slice(); for (const c of CAVES) for (let j = 0; j < c.n; j++) for (let i = 0; i < c.n; i++) OLD[(j + c.j0) * N + i + c.i0] = c.old[j * c.n + i]; // light and shade as the hill was
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const i = y * N + x, l = H[y * N + Math.max(0, x - 1)], r = H[y * N + Math.min(N - 1, x + 1)], u = H[Math.max(0, y - 1) * N + x], d = H[Math.min(N - 1, y + 1) * N + x];
-    const nx = (l - r) / 4, nz = (u - d) / 4, q = 1 / Math.sqrt(nx * nx + nz * nz + 1), lap = (l + r + u + d) / 4 - H[i];
+    const i = y * N + x, l = OLD[y * N + Math.max(0, x - 1)], r = OLD[y * N + Math.min(N - 1, x + 1)], u = OLD[Math.max(0, y - 1) * N + x], d = OLD[Math.min(N - 1, y + 1) * N + x];
+    const nx = (l - r) / 4, nz = (u - d) / 4, q = 1 / Math.sqrt(nx * nx + nz * nz + 1), lap = (l + r + u + d) / 4 - OLD[i];
     nm[i * 4] = (nx * q * .5 + .5) * 255; nm[i * 4 + 1] = (nz * q * .5 + .5) * 255;
     nm[i * 4 + 2] = Math.sqrt(Math.min(25, Math.max(0, -H[i])) / 25) * 255; // sea depth, fine near the shore
     nm[i * 4 + 3] = Math.min(255, Math.max(0, 205 - lap * 110));             // hollows are darker
@@ -46,11 +46,24 @@ function refine(b) {
 export const PN = 4096, PATH = new Uint8Array(PN * PN), PC = NB * CB / PN;
 export function wear(x, z, r, v = 1) { const u = (x + HALF) / PC, w = (z + HALF) / PC, R = Math.ceil(r / PC) + 1; for (let j = Math.max(0, w - R | 0); j <= Math.min(PN - 1, w + R); j++) for (let i = Math.max(0, u - R | 0); i <= Math.min(PN - 1, u + R); i++) { const d = Math.hypot(i + .5 - u, j + .5 - w) * PC / r, a = v * 255 * Math.min(1, Math.max(0, (1.25 - d) / .6)); if (a > PATH[j * PN + i]) PATH[j * PN + i] = a; } }
 export const pathAt = (x, z) => { const i = (x + HALF) / PC | 0, j = (z + HALF) / PC | 0; return i < 0 || j < 0 || i >= PN || j >= PN ? 0 : PATH[j * PN + i] / 255; };
+// ---- caves. The land is a height map and can't hold a hollow, so each is cut as a trench, lined with a rock tunnel, and the old
+// hillside is laid back over it (src/caves.js). x, z is the mouth, a the way in, L how deep; w half the width, t the headroom, f the floor
+const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+export const CAVES = [
+  { id: 'NH04', x: 256, z: -1959, a: 2.618, L: 28, bend: 3, w: d => 1.5 + 2.6 * ease(15, 19.5, d) - 1.2 * ease(25, 28, d), t: d => 2.75 + 1.3 * ease(15, 20, d) },
+  { id: 'CV01', x: 866, z: -970, a: 5.498, L: 15, bend: -1.2, w: d => 2.1 + 1.7 * ease(2, 7, d) - 1.6 * ease(11, 15, d), t: d => 2.7 + .7 * ease(3, 8, d) },
+  { id: 'CV02', x: -56, z: -1308, a: 1.571, L: 27, bend: 2, sea: 1, w: d => 4 + 1.4 * ease(8, 15, d) - 2 * ease(22, 27, d), f: d => -2.3 + 3.5 * ease(10.5, 16.5, d), t: d => 6.6 - 2.6 * ease(10, 17, d) }];
+export const caveAt = (c, d, r) => { const o = c.bend * (d / c.L) ** 2 + r, s = Math.sin(c.a), k = Math.cos(c.a); return [c.x + s * d + k * o, c.z + k * d - s * o]; };
+export const inCave = (c, x, z) => { const s = Math.sin(c.a), k = Math.cos(c.a), dx = x - c.x, dz = z - c.z, d = dx * s + dz * k; return [d, dx * k - dz * s - c.bend * (d / c.L) ** 2]; };
+export const floorOf = (c, d) => c.f ? c.f(clamp(d, 0, c.L)) : c.y + clamp(d, 0, c.L) * .02;
+export function height0(x, z) { for (const c of CAVES) { const u = (x + HALF) / CELL - c.i0, v = (z + HALF) / CELL - c.j0, i = u | 0, j = v | 0, n = c.n; if (u < 0 || v < 0 || i >= n - 1 || j >= n - 1) continue; const a = u - i, b = v - j, k = j * n + i, O = c.old; return (O[k] * (1 - a) + O[k + 1] * a) * (1 - b) + (O[k + n] * (1 - a) + O[k + n + 1] * a) * b; } return height(x, z); }
+function dig() { for (const c of CAVES) { const m = caveAt(c, c.L / 2, 0), n = c.n = Math.ceil((c.L + 26) / CELL), i0 = c.i0 = Math.round((m[0] + HALF) / CELL) - (n >> 1), j0 = c.j0 = Math.round((m[1] + HALF) / CELL) - (n >> 1); c.y = height(c.x, c.z); c.old = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) c.old[j * n + i] = H[(j + j0) * N + i + i0]; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const [d, r] = inCave(c, (i + i0) * CELL - HALF, (j + j0) * CELL - HALF), e = Math.abs(r) - c.w(clamp(d, 0, c.L)) - (d < 3 ? .9 : 3.1); if (d < (c.sea ? -9 : -2.5) || d > c.L + 4 || e > 0) continue; const o = (j + j0) * N + i + i0; H[o] = Math.min(H[o], floorOf(c, d)); } // where the hill first stands high enough to walk under
+    for (c.d0 = 0; c.d0 < 12; c.d0 += .25) { const f = floorOf(c, c.d0) + c.t(c.d0) + .5; if ([-1, 0, 1].every(s => height0(...caveAt(c, c.d0, s * c.w(c.d0) * .8)) > f)) break; } } }
 function reshape() {
   const each = (x0, x1, z0, z1, f) => { const I = v => Math.round((v + HALF) / CELL); for (let j = I(z0); j <= I(z1); j++) for (let i = I(x0); i <= I(x1); i++) { const o = j * N + i; H[o] = f(i * CELL - HALF, j * CELL - HALF, H[o]); } };
   const L = INLET.line, [px, pz, pr] = INLET.pool; each(60, 290, -1300, -990, (x, z, h) => { let d = 1e9; for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], ux = b[0] - a[0], uz = b[1] - a[1], t = clamp(((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz)); d = Math.min(d, Math.hypot(x - a[0] - ux * t, z - a[1] - uz * t) - 13); } d = Math.min(d, Math.hypot(x - px, z - pz) - pr); const w = Math.sin(x * .21) * Math.sin(z * .17) * 1.6, e = d + w; if (e < 0) return Math.min(h, -5 + clamp(e / 6 + 1) * 1.5); const west = x < 172 && z > -1236 && z < -1164, k = z < -1262 ? 7 : 2.4, y = west ? (e < 3 ? -3.5 + e * 1.55 : 1.15 + (e - 3) * .34) : -3.5 + e * k; const r = west ? 1 : e < 30 ? 1 : 0; return r ? Math.min(h, y + (west ? smooth(20, 46, Math.abs(z + 1200)) * 9 : 0)) : h; });
   // a level yard by the mill stream, just above the water
-  const q = MILL; each(q.x - 34, q.x + 34, q.z - 34, q.z + 34, (x, z, h) => { let dr = 1e9; for (const p of riverPts) if (Math.abs(p.x - x) < 16 && Math.abs(p.z - z) < 16) dr = Math.min(dr, Math.hypot(p.x - x, p.z - z) - p.w / 2); if (dr < 1.2) return h; const d = Math.hypot(x - q.x, z - q.z), t = q.y + .55 + clamp((dr - 1.2) / 14) * .8; return lerp(t, h, smooth(17, 33, d)); });
+  const q = MILL; each(q.x - 34, q.x + 34, q.z - 34, q.z + 34, (x, z, h) => { let dr = 1e9; for (const p of riverPts) if (Math.abs(p.x - x) < 16 && Math.abs(p.z - z) < 16) dr = Math.min(dr, Math.hypot(p.x - x, p.z - z) - p.w / 2); if (dr < 1.2) return h; const d = Math.hypot(x - q.x, z - q.z), t = q.y + .55 + clamp((dr - 1.2) / 14) * .8; return lerp(t, h, smooth(17, 33, d)); }); dig();
 }
 export function height(x, z) {
   let u = (x + HALF) / CELL, v = (z + HALF) / CELL;

@@ -58,7 +58,7 @@ void main(){ vec3 d=normalize(vD); vec3 c=skyBase(d);
     scene.fog.color.copy(u.horizon.value); scene.fog.density = .00026 + st2 * .0006 + st.fog * .004 + nightness * .0001;
     const g = R * 2 / S; sun.target.position.set(Math.round(focus.x / g) * g, focus.y, Math.round(focus.z / g) * g); sun.position.copy(sun.target.position).addScaledVector(tmp, 200);
     dome.position.copy(cam.position);
-    st.rain = clamp((st2 - .45) * 2.4); st.snow = smooth(110, 150, alt); u.wet.value = damp(u.wet.value, st.rain, .15, dt); rain.visible = st.rain > .02; rainU.uAmt.value = st.rain * .45; rainU.uSnow.value = st.snow; rainU.uCam.value.copy(cam.position);
+    st.rain = clamp((st2 - .45) * 2.4); st.snow = smooth(110, 150, alt); u.wet.value = damp(u.wet.value, st.rain, .15, dt); rain.visible = st.rain > .02 && !(u.inside > .05); rainU.uAmt.value = st.rain * .45; rainU.uSnow.value = st.snow; rainU.uCam.value.copy(cam.position);
   }
   return { st, sun, hemi, uni, update, isNight: () => u.night.value > .5 };
 }
