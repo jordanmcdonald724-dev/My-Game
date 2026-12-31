@@ -1,6 +1,6 @@
 {
   "project": "nightcircutstudios/viking-survival",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "channel": "public",
   "files": "dist",
   "recipe": {
@@ -234,6 +234,96 @@
         "files": "models/fish/whitefish.gz",
         "license": "LicenseRef-Proprietary",
         "author": "Fish pack supplied by the game's owner"
+      },
+      {
+        "files": "models/bought/cat.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Model supplied by the game's owner"
+      },
+      {
+        "files": "models/bought/dog.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/dog_black.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/dog_black_and_tan.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/dog_white.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/duck.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/duck_black.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/duck_brown.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/duck_white.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/goat.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/goat_black.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/goat_brown.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/goat_white.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/hen.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/hen_black.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/hen_brown.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/hen_white.webp",
+        "license": "LicenseRef-Proprietary",
+        "author": "Animated Animals - Free, by Natan"
+      },
+      {
+        "files": "models/bought/horse.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Model supplied by the game's owner"
       }
     ]
   }

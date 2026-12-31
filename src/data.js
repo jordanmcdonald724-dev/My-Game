@@ -74,6 +74,9 @@ export const VESSELS = {
   warship: { name: 'Warship', cost: { planks: 160, hardwood: 48, nails: 120, rope: 30, sailcloth: 16 }, d: 'Thirty-four metres, shields along both sides. The fastest ship under sail, with room for a whole team of twelve and 72 stacks.', cargo: 72 } };
 export const WOLF = { hp: 60, dmg: 11, aware: 17, leash: 55, speed: 6.6, windup: .5, recover: 1.1, range: 1.9, meat: 2, respawnDays: 3 };
 // Stands its ground: a warning, then one straight charge at a time. Back off while it warns and it lets you go
+// The great cats of the highlands: rare, quiet, and worth going round
+export const CAT = { hp: 150, dmg: 26, aware: 21, leash: 62, speed: 7.9, windup: .42, recover: 1.25, range: 2.5, meat: 4 };
+export const CATS = [[-250, -1780, 1], [760, -1700, 1], [120, -2060, 1], [1180, -1960, 1], [-1000, -2040, 1], [1560, -1420, 1]];
 export const BOAR = { hp: 75, dmg: 19, aware: 12, leash: 34, speed: 8.6, warn: 1.7, windup: .65, run: 1.35, recover: 1.7, meat: 4 };
 export const SOUNDERS = [[-820, 330, 1], [330, 560, 2], [1130, -420, 2], [-1420, 430, 2], [-1500, -400, 1], [520, -760, 2], [1640, 260, 2], [-1980, 1130, 1]];
 // Hand-placed wolf encounters [x, z, how many]. None within 250 m of the first home site.

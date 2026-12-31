@@ -76,3 +76,7 @@ Terrain, sea, sky, trees, ships, buildings, item icons and all other sound are m
 ## Fish
 
 The fish models and their pictures come from a pack supplied by the game's owner. They are not part of the public repository.
+
+## Animals
+
+Goats, hens, ducks and dogs: Animated Animals - Free, by Natan. The horse and the mountain cat were supplied by the game's owner. The skeleton and movements of the horse were made for this game. None of these files are in the public repository.
