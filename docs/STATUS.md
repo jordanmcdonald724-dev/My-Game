@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.23.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.24.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -157,3 +157,9 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 - The knight came without pictures, so `tools/knight_paint.py` paints them. Steps: `knight_merge.py`, `knight_bake.py`, `knight_face.py`, `knight_paint.py` (top, low, skin), `knight.py`. The alpha of his colour pictures says how far a dye takes.
 - One model, many people: `wear` picks the pieces (coat, mail, plates, hood, helmet, mask, bag, hair), `dye` the coat, `plate` the steel. So far King Harald, his gate guards Ulf and Hakon, Tove, and a raider.
 - `src/beard.js` grows beards from any face: `long`, `tie` (1 a steel ring, 2 a gold one) and `shave` (stubble).
+
+## A face for everyone, 0.24.0
+
+- `src/face.js` pushes the space round each head gently, by a number made from the person's look (`face` overrides it): skin, hair, eyebrows and hood move together. Skin tone follows the same number. Other players get theirs from their id.
+- The knight gained civilian pieces, made in `tools/knight.py` from his own shapes: `shirt`, `hands`, `cowl`, and three more heads of hair (`crop`, `pony`, `shag`). Colours: `dye` coat, `shirt`, `cowl`, `legs`, `plate`.
+- Pieces that are not worn are removed and the rest share one skeleton. Faces, beards and villagers' ways are worked out during loading (`waysAhead`), so arriving in a town no longer stutters for them.
