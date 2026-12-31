@@ -16,6 +16,16 @@
         "author": "Polyfork"
       },
       {
+        "files": "models/sheep.glb",
+        "license": "CC-BY-4.0",
+        "author": "Polyfork"
+      },
+      {
+        "files": "models/cow.glb",
+        "license": "CC-BY-4.0",
+        "author": "Polyfork"
+      },
+      {
         "files": "models/deer.glb",
         "license": "CC-BY-4.0",
         "author": "Polyfork"

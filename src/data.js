@@ -1,4 +1,4 @@
-import { FILLETS } from './folk.js';
+import { FILLETS } from './folk.js'; import { TOWNS } from './cities.js';
 // Definitions and tuning. Change numbers here; ids are saved, so never rename an id.
 export const TUNE = {
   walk: 3.4, sprint: 6.2, swim: 2.1, jump: 5.4, gravity: 15, stepUp: .55, maxSlope: 1.25,
@@ -78,7 +78,7 @@ export const REPAIR = { wood: 16, rope: 4 }; // the damaged boat at the Fishing 
 export const LANDMARKS = [
   { id: 'SB01', r: 0, name: 'Landing Beach', x: -450, z: 612, kind: 'landing', loot: [['stone_knife', 1], ['berries', 6], ['fibre', 4]], note: 'The sea put you here, with whatever it did not want. Someone else came ashore once too: they left a knife.' },
   { id: 'SB02', r: 0, name: 'Fishing Hamlet', x: -640, z: 606, kind: 'hamlet', loot: [['rope', 2], ['berries', 6], ['wood', 8]], note: 'A dozen families fished from here once. Astrid never left. One boat was too broken to take, so it stayed too.' },
-  { id: 'SB03', r: 0, name: 'Old Harbour', x: -300, z: 604, kind: 'harbour', dock: 5, loot: [['wood', 30], ['rope', 3]], note: 'Forty ships wintered here. Now there are two stalls, a trader with a long memory, and the ribs of a longship on the slip.' },
+  { id: 'SB03', city: 78, dir: 0, r: 0, name: 'Old Harbour', x: -300, z: 604, kind: 'harbour', dock: 5, loot: [['wood', 30], ['rope', 3]], note: 'Forty ships wintered here. Now there are two stalls, a trader with a long memory, and the ribs of a longship on the slip.' },
   { id: 'SB04', r: 0, name: 'Coastal Marker', x: 256, z: 660, kind: 'record', beacon: 1, record: 1, note: 'Southern record. "Bay of nine boats. Sound sand, sweet water, pine to the hills. Keep the light when the fog comes."' },
   { id: 'CF01', r: 1, name: 'Waterfall Landing', x: 141, z: -1204, face: [172, -1240], kind: 'landingcamp', dock: 2, loot: [['roast_meat', 2], ['fibre', 10]], note: 'Crews rested here, where the falls drown every other sound. The water is cold and good.' },
   { id: 'CF02', r: 1, name: 'Ruined Ferry Dock', x: -48, z: -10, kind: 'ferry', dock: 3, loot: [['wood', 25], ['rope', 3]], note: 'The ferry crossed from here to the forest shore, twice a day, until there was nobody to pay for it.' },
@@ -101,6 +101,8 @@ export const LANDMARKS = [
   { id: 'OI03', r: 5, name: 'Ruined Stronghold', x: 2212, z: 804, kind: 'keep', dock: 3, loot: [['iron_ore', 12], ['spear', 1], ['rope', 6]], note: 'The gate fell inwards. The hearth is cold, but the stores were never taken.' },
   { id: 'OI04', r: 5, name: 'Outer Anchorage', x: 1240, z: 1650, kind: 'anchorage', dock: 4, loot: [['rope', 6], ['wood', 20]], note: 'The last good holding ground. Past the headland there is only water.' },
   { id: 'M01', r: 2, minor: 1, name: 'Lowland Ruin', x: -1220, z: -1228, kind: 'none', loot: [['iron_ore', 6], ['wood', 30]], note: 'A great hall once. The farms below paid it in barley.' },
+  { id: 'KS01', r: 1, minor: 1, city: 82, at: 'fixed', dir: 0, name: 'King\'s Seat', x: -140, z: -745, kind: 'kingseat', note: 'The seat of the last king on this coast. The gate stands open by day, the hall by night, and the guards have opinions.' },
+  { id: 'WT01', r: 2, minor: 1, city: 80, at: 'fixed', dir: 0, name: 'Western Town', x: -1000, z: -620, kind: 'westtown', note: 'Barley, sheep and arguments. Everything that matters here is settled on the green, by the bell.' },
   { id: 'CV01', r: 3, minor: 1, cave: 1, name: 'Forest Rock Refuge', kind: 'none', loot: [['hide', 4], ['resin', 3], ['roast_meat', 2]], note: 'A dry hollow under the rock, a crack that draws the smoke, and a bed rolled out for whoever comes next.' },
   { id: 'CV02', r: 1, minor: 1, cave: 1, name: 'Fjord Sea Cave', kind: 'none', loot: [['sailcloth', 2], ['rope', 5], ['silver', 40]], note: 'A small boat can row right in. Someone kept goods here that they did not want counted at the harbour.' }];
 export const SITE_REGIONS = ['Southern Bay', 'Central Fjord', 'Western Lowlands', 'Eastern Forest', 'Northern Highlands', 'Offshore Islands'];
@@ -108,7 +110,7 @@ export const SITE_REGIONS = ['Southern Bay', 'Central Fjord', 'Western Lowlands'
 export const LAYOUT = {
   none: [], landing: [['bentpine', -11, 1, .5], ['flag', -5.5, -3, .3], ['upturned', 7, 3, .6], ['logs', -4, 5, .5], ['table', 3.5, -5, .3], ['outcrop', -19, 6, .4, .3], ['outcrop', 21, 9, 2.1, .3], ['outcrop', 26, -4, 4, .5], ['outcrop', -24, -7, 1.2, .6]],
   hamlet: [['house', 11, -9, -1.2], ['cottage', -11, -8, .5], ['cottage', 3, -17, .1], ['cottage', -14, -21, .7], ['shed', 17, 2, -1.3], ['house', 20, -20, -1.4], ['rack', -6, 3, .2], ['rack', -10.5, 4.5, .3], ['rack', 5, 5, -.3], ['netrack', 10, 5, -.4], ['sailmaker', 14, 1, -.9], ['yard', 1, -8, .2], ['fieldwall', -4, -12, .3], ['woodpile', -5, -7, .5], ['flag', 6, -2, 0], ['bentpine', -25, -14, .9, .2], ['outcrop', -21, 7, 1, .4], ['outcrop', 23, 9, 2.2, .4]],
-  harbour: [['hall', -4, -24, -1.35], ['boathouse', 23, -8, -.1], ['boathouse', 30, -8.5, -.1], ['shipframe', 13, -2, .1, .15], ['store', -19, -9, .5], ['shed', -20, 3, .9], ['cottage', 14, -21, -.4], ['stall', -5, -3.6, 0], ['stall', 1.2, -4.4, -.15], ['sailmaker', -8, 1.5, .5], ['mooring', -7, 6, 0], ['hoist', 6.5, 4, .2], ['forge', -12, -13, .4], ['carpenter', 7.5, -7, .3], ['logs', 8, -11, .4], ['yard', -10, -5, .6], ['cart', 4, -12, 1], ['kiln', -14.5, 4, .3], ['tanning', -11.5, -1, .7], ['flag', -9, 7, 0], ['flag', 9, 8, 0]],
+  harbour: TOWNS.harbour.plan, kingseat: TOWNS.kingseat.plan, westtown: TOWNS.westtown.plan,
   record: [], landingcamp: [['shelter', 7, -4, -.3], ['hearth', 0, -5, .5], ['mooring', -4, 7, 0], ['flag', -8, -4, .2], ['fieldwall', 8, 4, .15], ['yard', -4, -8, .3], ['outcrop', -14, 4, 1, .4], ['bentpine', 15, -8, 2.4]],
   ferry: [['shelter', -7, -5, .3], ['sawshed', 8, -8, -.4], ['cart', 6, 0, .8], ['wreck', -14, 4, 1.4, .4], ['mooring', 3, 6, 0], ['fieldwall', -2, 3.5, .1], ['yard', 1, -9, .5], ['flag', 13, -3, 0]],
   store: [['store', 0, -8, 0], ['hoist', 6.5, 1.5, 0], ['awning', -9.5, -6, .5], ['hearth', -7, -1, 0], ['yard', 6.5, -5, .2], ['palisade', -4.8, -16, 0], ['palisade', 0, -16.4, 0], ['palisade', 4.8, -16, 0], ['fieldwall', -5, 4, .1], ['flag', -4, 2, 0], ['cart', 9, -9, 2]],
