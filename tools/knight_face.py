@@ -1,0 +1,4 @@
+"""Step 3: the townsman whose skin the knight borrows. python tools/knight_face.py <work folder>"""
+import bpy,sys
+import numpy as np
+S=sys.argv[1]; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath='/home/user/My-Game/public/models/folk/m3.glb'); o=next(o for o in bpy.data.objects if o.type=='MESH' and o.name.endswith('male_generic')); me=o.data; me.calc_loop_triangles(); V=np.array([o.matrix_world@v.co for v in me.vertices]); T=np.array([t.vertices for t in me.loop_triangles]); U=np.array([[me.uv_layers[0].data[l].uv for l in t.loops] for t in me.loop_triangles]); k=(V[T][:,:,2].min(1)>1.28)&(np.abs(V[T][:,:,0]).max(1)<.13); np.savez(S+'/m3head.npz',V=V,T=T[k],U=U[k]); i=bpy.data.images['middleage_lightskinned_male_diffuse']; i.filepath_raw=S+'/m3skin.png'; i.file_format='PNG'; i.save()

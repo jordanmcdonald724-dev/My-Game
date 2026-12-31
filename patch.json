@@ -1,6 +1,6 @@
 {
   "project": "nightcircutstudios/viking-survival",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "channel": "public",
   "files": "dist",
   "recipe": {
@@ -344,6 +344,11 @@
         "files": "models/bought/horse_pied.webp",
         "license": "LicenseRef-Proprietary",
         "author": "Model supplied by the game's owner"
+      },
+      {
+        "files": "models/bought/knight.gz",
+        "license": "LicenseRef-Proprietary",
+        "author": "Model supplied by the game's owner; painted for this game with CC0 materials from ambientCG and Poly Haven and CC0 skin from MakeHuman"
       }
     ]
   }

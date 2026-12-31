@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.22.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.23.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -141,7 +141,6 @@ The owner met a step of about three metres in the river behind the landing: the 
 
 - `tools/beasts.py` prepares the farm animals and the great cat; `tools/horse.py` gives the horse a skeleton and its clips (Idle, Eat, Walk, Run). The results live in `public/models/bought/`, which git ignores because the repository is public. Without them the older hen and dog stand in, and there are no goats, ducks, horses or great cats.
 - Six mountain cats live in the highlands: 150 health, 26 a bite, one at a time.
-- **Waiting on the owner.** The modular knight has a skeleton that fits the people of the game, but both files came without its texture pictures.
 
 ## The armed woman, 0.21.0
 
@@ -152,3 +151,9 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 - `src/riding.js`: a `Steed` stands in the same list as the boats (`land: true`), so owning, sharing, saddlebags, saving and the network messages are the boats' own. `craft()` makes whichever a saved or received kind asks for. `game.afloat` is the boat when it is really a boat.
 - Three coats and prices in `HORSES` (`src/data.js`); saddlebag sizes in `MOUNTS` (`server/proto.js`). `tools/coats.py` paints the coats from the horse's own picture, by where each pixel lies on the horse.
 - A stable (`stable` in `src/architecture.js`) and a keeper in each of the three towns. Fetching a horse to a stable costs 3 silver.
+
+## The knight, the king and the beards, 0.23.0
+
+- The knight came without pictures, so `tools/knight_paint.py` paints them. Steps: `knight_merge.py`, `knight_bake.py`, `knight_face.py`, `knight_paint.py` (top, low, skin), `knight.py`. The alpha of his colour pictures says how far a dye takes.
+- One model, many people: `wear` picks the pieces (coat, mail, plates, hood, helmet, mask, bag, hair), `dye` the coat, `plate` the steel. So far King Harald, his gate guards Ulf and Hakon, Tove, and a raider.
+- `src/beard.js` grows beards from any face: `long`, `tie` (1 a steel ring, 2 a gold one) and `shave` (stubble).

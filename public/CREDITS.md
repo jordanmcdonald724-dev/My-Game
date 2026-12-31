@@ -80,3 +80,7 @@ The fish models and their pictures come from a pack supplied by the game's owner
 ## Animals
 
 Goats, hens, ducks and dogs: Animated Animals - Free, by Natan. The horse, the mountain cat and the armed woman were supplied by the game's owner. The skeleton and movements of the horse were made for this game. None of these files are in the public repository.
+
+## The knight
+
+The shapes were supplied by the game's owner and are not in the public repository. His pictures were painted for this game from CC0 materials: Chainmail 004 and Metal 004 by ambientCG, Brown Leather and Caban by Poly Haven, and a skin by MakeHuman.

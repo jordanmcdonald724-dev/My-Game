@@ -1,6 +1,6 @@
 // How each person looks. model picks the body; the rest is dye, hair and clothes.
 export const CAST = {
-  harald: { model: 'm3', shirt: 0x6e2a24, tunic: 0x7a2e26, ref: .2, legs: 0x3a2f28, hair: 0x8f8778, beard: 0x9a9080, long: 1.8, wide: 1.13, cloak: 0x3a2a24, fur: 0x9a8a72, sash: 0xb08a3a },
+  harald: { model: 'knight', scale: .97, wear: ['coat', 'plates', 'hair'], dye: 0x74201e, plate: 0xdca04c, hair: 0x8a7a62, beard: 0x8f7f68, long: 1.75, tie: 2, crown: 1, cloak: 0x3a1416, fur: 0x9a8a72, broad: 1.42, alt: { model: 'm3', shirt: 0x6e2a24, tunic: 0x7a2e26, ref: .2, legs: 0x3a2f28, hair: 0x8f8778, beard: 0x9a9080, long: 1.8, wide: 1.13, cloak: 0x3a2a24, fur: 0x9a8a72, sash: 0xb08a3a } },
   signy: { model: 'w4', shirt: 0x7a2e26, skirt: 0x3c3a42, hair: 0x5a3422, cloak: 0x4a2a26, fur: 0x8a7a64, pose: 'hip' },
   gudrun: { model: 'w2', gown: 0x4c5a44, hair: 0xc0b8a8, apron: 0xa89a78, cloak: 0x5a4a34, pose: 'cross' },
   astrid: { model: 'w1', gown: 0x56686e, hair: 0x9a6a3a, apron: 0xb9a582, pose: 'hip' },
