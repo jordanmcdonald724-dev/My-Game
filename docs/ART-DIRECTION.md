@@ -80,3 +80,18 @@ Triangles drawn, before and after the change, before the last trim of the spruce
 | Fjord Sea Cave (new, proposed) | | A cave open to the water with a dry landing, mooring post, chest and inner pool. Needs a place on the map |
 
 The three interiors under rock need cave meshes laid into the hillside, because the land itself is a height map and can't have a hollow.
+
+## Fourth set of boards: boats, screens, home objects and records
+
+Status is kept up to date as each lands.
+
+| Board | What it asks for |
+|---|---|
+| Small coastal boat, player interactions | Board at the gunwale, safe and blocked landings, boat panel (speed, sail, wind, hull, cargo, mooring), fishing from the deck, hull states down to disabled, repair ashore |
+| Longship, expedition deck | Boarding plank, cargo, sleeping in the berth when moored, cooking in the fire box, mooring posts, hull repair with planks, resin and nails |
+| Inventory and production | Item detail beside the pack, wear on tools, quick row, transfer screen, recipe list with detail and output, queue with a paused state |
+| Exploration and construction | Status chips (wet, cold), icons on the bars, build screen with a detail column, "ready to place" and "needs support" panels |
+| Journal and discovery | Tabs with icons, records list with lore, map legend and options, capability goals, departure preparation |
+| Menus, saves and accessibility | Main menu, new game and save cards, settings in tabs, pause menu, feedback cards with one action |
+| Home fixtures and survival objects | Flat-lidded chest, wool and hide bed, resin torch in the hand, bandage, hanging pot between two posts |
+| Six regional records | A different object in each region, with plain cut marks |
