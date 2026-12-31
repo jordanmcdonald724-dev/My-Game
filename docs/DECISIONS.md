@@ -75,3 +75,5 @@
 | A struck tree or rock is swapped for a stand-in that can be cut or broken | The rest of the forest stays cheap to draw, and the cut is real | `src/harvest.js` |
 | Rivers are level with the sea for a third of their length, then rise no faster than 1 in 80; boats ride the river's own surface | A short steep rapid stopped every boat in the middle of the map | `tools/rivers.py`, `level` in `src/world.js`, `NAV` |
 | The two lowland lakes stand about 4 m above the sea, in valleys | Three rivers meet in the eastern lake, so a ship can cross from coast to coast | `tools/rivers.py` |
+| Mountain lakes are reached by long climbing rivers, not locks or portage | The owner wants longships on the upper lakes. The lakes were set at 40 m so the climb can be rowed | `tools/route.py`, `tools/rivers.py` |
+| A longship seats six, a warship twelve | The owner's numbers; a full team fits one hull | `SEATS` in `server/proto.js` |

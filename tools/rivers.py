@@ -11,7 +11,9 @@ lakes = [list(l) for l in W['lakes']]; lakes[0][2:] = [118, 62, HIGH]; lakes[1][
 rivers, nav = [], []
 def lay(name, pts, top, flat=.35, curve=1.4, base=0., draw=True):
     """pts from the head down to the mouth; the surface rises from `base` to `top`"""
-    p = np.array(pts, float)[:, :2]; q = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; s = q[-1] - q; lake = np.min([((p[:, 0] - l[0]) / l[2]) ** 2 + ((p[:, 1] - l[1]) / l[3]) ** 2 for l in lakes if abs(l[4] - top) < .01] or [np.full(len(p), 9.)], axis=0) < 1.5
+    p = np.array(pts, float)[:, :2]; q = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; w = np.linspace(0, q[-1], max(3, int(q[-1] / 11))); p = np.c_[np.interp(w, q, p[:, 0]), np.interp(w, q, p[:, 1])]
+    for _ in range(5): p[1:-1] = (p[:-2] + 2 * p[1:-1] + p[2:]) / 4             # no bend tighter than a long ship can take
+    q = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; s = q[-1] - q; lake = np.min([((p[:, 0] - l[0]) / l[2]) ** 2 + ((p[:, 1] - l[1]) / l[3]) ** 2 for l in lakes if abs(l[4] - top) < .01] or [np.full(len(p), 9.)], axis=0) < 1.5
     far = s[~lake].max(); t = np.clip((s / far - flat) / (1 - flat), 0, 1); y = base + (top - base) * t ** curve; grade = np.max(-np.diff(y) / np.maximum(np.diff(q), 1e-6)); line = [[round(a, 1), round(b, 1), round(c, 3)] for (a, b), c in zip(p, y)]
     nav.append(dict(name=name, w=WIDE, line=line)); print(name.ljust(28), int(q[-1]), 'm, up to', round(float(top), 1), 'm, steepest 1 in', int(1 / grade) if grade > 1e-6 else 'level')
     wet = [k for k in range(len(y)) if y[k] > 0]

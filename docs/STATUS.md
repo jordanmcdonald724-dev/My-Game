@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.17.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.18.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -121,3 +121,12 @@ The owner found houses in the air, stairs that ended short, houses without insid
 ## Rivers at 0.17.0
 
 The owner met a step of about three metres in the river behind the landing: the old lower reaches were sea level, then the water jumped to the upper river. All eight rivers were laid again. A test sails a longship up every one, from the sea to its lake, its fork or the waterfall at its head, and fails on any step over 15 cm, any shallows or any grounding.
+
+## The owner's map, 0.18.0
+
+- **Map.** `docs/reference/world-map.jpg` is the layout; `docs/reference/map-placement.json` came with it. Where the pins and the picture disagree, the picture was followed. Moved: 21 of the 28 places, both walled and farming towns, and the three caves.
+- **Rivers.** Twelve routes for ships, tested bend by bend with a longship and a warship. Two climb about 40 m to the mountain lakes, at 1 in 21 or gentler. The harbour river now runs over a low pass to the fjord.
+- **Towns.** King's Seat (89 buildings) stands above its own river landing; Western Town has 95. Both use the lane layout made for Old Harbour.
+- **Ships.** Rowing boat (3 aboard), small boat (3), longship (6), warship (12, shields and striped sail).
+- **Reach.** A test finds a walkable way from ship water to every place. The furthest is Western Town, about 390 m.
+- **Known gaps.** Masts pass through low bridges. King's Seat is smaller than drawn: the picture shows it about 900 m wide.
