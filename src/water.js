@@ -45,10 +45,10 @@ void main(){ vec3 V=cameraPosition-vW; float dist=length(V); V/=dist; float d=de
  body+=vec3(.03,.22,.18)*max(0.,vCrest)*.55*pow(max(dot(-V,uSunDir),0.),2.)*day;
  vec3 Hh=normalize(V+uSunDir); float sp=pow(max(dot(N,Hh),0.),mix(420.,120.,smoothstep(40.,900.,dist)))*uSunI*(1.-uCloud*.8);
  vec3 c=mix(body,refl,F)+uSunCol*sp*1.6;
- float lap=sin(uTime*.9+foamN*5.+w.x*.05+w.y*.04)*.35; float shore=smoothstep(1.5+lap,.1,d)*smoothstep(.32,.62,foamN+.25*smoothstep(.8,0.,d)+foamF*.12); shore=max(shore,smoothstep(.22,.02,d)*.8);
+ float lap=sin(uTime*.9+foamN*5.+w.x*.05+w.y*.04)*.35; float shore=smoothstep(1.5+lap,.1,d)*smoothstep(.32,.62,foamN+.25*smoothstep(.8,0.,d)+foamF*.12); float lace=smoothstep(.4,.62,foamF*.62+foamN*.45); shore=max(shore,smoothstep(.42,.08,d)*lace*.85); shore*=.35+.65*mix(lace,1.,smoothstep(.5,1.2,d));
  float caps=smoothstep(.62,1.15,vCrest*.75+(foamN-.5)*1.3)*smoothstep(.9,1.8,uSea)*.8;
  float foam=clamp(max(max(shore,caps),wake*smoothstep(.3,.6,foamN*.6+foamF*.5+wake*.2)),0.,1.); vec3 fc=(uHorizon*.55+uSunCol*.5*day+.05)*.95; c=mix(c,fc,foam);
- float al=max(1.-exp(-max(d,0.)*.42),F); al=mix(al,1.,foam)*smoothstep(-.4,.12,d); al=max(al,smoothstep(120.,600.,dist));
+ float al=max(1.-exp(-max(d,0.)*.42),F); al=mix(al,1.,foam*.92)*smoothstep(.0,.3,d+(foamF-.5)*.12); al=max(al,smoothstep(120.,600.,dist));
  float fg=1.-exp(-uFogD*uFogD*dist*dist); c=mix(c,uHorizon,fg);
  gl_FragColor=vec4(c,al);
  #include <tonemapping_fragment>
