@@ -61,7 +61,7 @@ export class Animal {
       case 'recover': this.sp = damp(this.sp, 0, 4, dt); if (this.t < 0) { if (!alive || home > BOAR.leash || this.runs > (this.mad ? 7 : 3) || d > BOAR.aware * 1.7) this.leave(); else { this.state = 'windup'; this.t = BOAR.windup; } } break;
       case 'leave': this.go(this.hx, this.hz, 3.4, dt); if (home < 6 || this.t < 0) { this.state = 'idle'; this.t = 2; this.hp = Math.max(this.hp, BOAR.hp * .7); } break; }
     else { const P = this.kind === 'cat' ? CAT : WOLF; switch (this.state) {
-      case 'idle': case 'walk': this.graze(dt); if (alive && d < P.aware * (p.crouch ? .55 : 1) && !this.cool && up) { this.state = 'warn'; this.t = .9; g.growl(this, d); } break;
+      case 'idle': case 'walk': this.graze(dt); if (alive && d < P.aware * (p.crouch ? .55 : 1) && !this.cool && (up || (P === CAT && Math.abs(p.y - this.y) < 8))) { this.state = 'warn'; this.t = .9; g.growl(this, d); } break;
       case 'warn': this.go(p.x, p.z, 0, dt); if (this.t < 0) this.state = d < P.aware * 1.3 ? 'chase' : 'idle'; break;
       case 'chase': if (!alive || home > P.leash || d > 42 || this.stuck > 3) { this.leave(); break; } if (d < P.range && up && !g.blocked(this.x, this.y + .6, this.z, p.x, p.y + .8, p.z)) { this.state = 'windup'; this.t = P.windup; g.growl(this, d); } else { this.go(p.x, p.z, d < P.range ? 0 : P.speed, dt); if (d < P.range) this.stuck += dt; } break;
       case 'windup': this.go(p.x, p.z, .4, dt); if (this.t < 0) { this.state = 'recover'; this.t = P.recover; this.lunge = 1; if (d < P.range + .5 && up && !g.blocked(this.x, this.y + .6, this.z, p.x, p.y + .8, p.z)) g.bite(p, P.dmg, this.kind === 'cat' ? 'A mountain cat' : 'A wolf', this); } break;
