@@ -74,10 +74,10 @@ export const VESSELS = {
 export const WOLF = { hp: 60, dmg: 11, aware: 17, leash: 55, speed: 6.6, windup: .5, recover: 1.1, range: 1.9, meat: 2, respawnDays: 3 };
 // Stands its ground: a warning, then one straight charge at a time. Back off while it warns and it lets you go
 export const BOAR = { hp: 75, dmg: 19, aware: 12, leash: 34, speed: 8.6, warn: 1.7, windup: .65, run: 1.35, recover: 1.7, meat: 4 };
-export const SOUNDERS = [[-820, 330, 1], [330, 560, 2], [1130, -420, 2], [-1420, 430, 2], [-1310, -760, 1], [520, -760, 2], [1640, 260, 2], [-1980, 1130, 1]];
+export const SOUNDERS = [[-820, 330, 1], [330, 560, 2], [1130, -420, 2], [-1420, 430, 2], [-1500, -400, 1], [520, -760, 2], [1640, 260, 2], [-1980, 1130, 1]];
 // Hand-placed wolf encounters [x, z, how many]. None within 250 m of the first home site.
 export const PACKS = [[-1640, 1180, 2], [-420, 180, 2], [900, 300, 3], [1900, -250, 2], [-1900, -900, 2], [-1200, -980, 2], [300, -1350, 2], [1550, 820, 1], [560, -260, 2]];
-export const HERDS = [[-420, 480, 3], [-900, -200, 4], [-1500, 100, 3], [700, -200, 3], [1400, -900, 3], [-800, -1000, 4]];
+export const HERDS = [[-520, 380, 3], [-900, -200, 4], [-1548, -1230, 3], [700, -200, 3], [1400, -900, 3], [-800, -1000, 4]];
 export const REGIONS = [['Southern Bay', -380, 720, 330], ['Western Lowlands', -1080, -780, 520], ['Eastern Forest', 1040, -440, 560], ['Northern Highlands', 60, -1800, 640], ['Central Fjord', 96, -480, 260], ['Quarry Isle', -1748, 1232, 380], ['Watchtower Isle', -988, 1652, 300], ['Stronghold Isle', 2212, 804, 320], ['Twin Skerries', 1240, 1700, 360], ['Heron Isle', -2132, 40, 220]];
 export const REPAIR = { wood: 16, rope: 4 }; // the damaged boat at the Fishing Hamlet
 // The 24 major sites of the production brief, four to a region, plus minor ruins. Ids are saved: never rename one.
