@@ -62,3 +62,19 @@ Triangles drawn, before and after the change, before the last trim of the spruce
 | Terrain and surfaces | Grey granite, soil paths | Pebble shores, wet dark rock, moss cushions, patchy snow |
 | Reusable ruin language | | Broken bays, fallen roofs, damaged doors, patched cloth |
 | Weather and visibility | Rain, fog and wind exist | Wet surfaces, flags that stream in the wind, stronger surf, chips and dust when working |
+
+## Third set of boards: places seen close, inside and from every side
+
+| Board | In the game already | Still to look after |
+|---|---|---|
+| OI02 Watchtower Island | Round tower, ruined hall frame, landing, path | Stone steps up the hill, a chamber you can enter with a chest, broken upper floor and window slits, banner by the door, view framed back to the jetty |
+| OI03 Ruined Stronghold | Walls, gate, tower, ruined hall, tents, store | Roofed gatehouse, raider lean-to with crates, steps to the lookout, a second path round the wall, shelves and rug in the store, camp that looks different once cleared |
+| EF04 Woodland Hideout | Hut, three tents, tanning frames, hearth, palisade | Hidden winding entry, hut you can enter (shelves, bedroll, shield), patched red and cream canvas, a second way out |
+| CF04 Cliff Storehouse | Storehouse with a floor you can walk on, hoist, awning | Stone terrace over the drop, cargo platform with rail and hoist beyond the edge, back door, sacks, chests and shelves inside, painted mark on the rock |
+| WL03 Mill Ruin | Mill, wheel in the water, bridge, saw shed | Water falling from the channel on to the wheel, stone-lined race, carpentry shelter with bench, saw and plank stacks |
+| EF03 Burial Clearing | Ship of stones, two mounds, path | Mounds inside the ship, low kerb stones between the uprights, record stone at the entrance with plain cut marks, path all the way round |
+| NH04 Upper Mine | Timber portal, ore, baskets, hoist | **A tunnel you can walk into**: braces, torch, ore chamber with a red seam, snow patches, railing |
+| Forest Rock Refuge (new, proposed) | | A shallow cave by a forest path: bedroll, cold hearth, chest, smoke crack. Needs a place on the map |
+| Fjord Sea Cave (new, proposed) | | A cave open to the water with a dry landing, mooring post, chest and inner pool. Needs a place on the map |
+
+The three interiors under rock need cave meshes laid into the hillside, because the land itself is a height map and can't have a hollow.
