@@ -20,6 +20,7 @@ Viking Survival by nightcircutstudios. World map, design brief and direction by 
 
 ## Textures
 
+- "Ganges River Pebbles" by Amal Kumar (Poly Haven, https://polyhaven.com/a/ganges_river_pebbles), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file. Changed again: recoloured and compressed.
 - "Leafy Grass" by Charlotte Baglioni (Poly Haven, https://polyhaven.com/a/leafy_grass), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file. Changed again: resized and recoloured.
 - "Forest Ground 04" by Rob Tuytel and Rico Cilliers (Poly Haven, https://polyhaven.com/a/forest_ground_04), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file. Changed again: resized and recoloured.
 - "Cliff Side" by James Ray Cock, Jenelle van Heerden and Dario Barresi (Poly Haven, https://polyhaven.com/a/cliff_side), licensed CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). Changed by Patch: 1K JPEG maps selected, credit added to each file. Changed again: resized and recoloured.
