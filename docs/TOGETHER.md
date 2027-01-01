@@ -1,6 +1,6 @@
 # Playing together
 
-Early test, 0.31.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
+Early test, 0.32.0. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
 
 ## What is shared
 
@@ -16,7 +16,14 @@ What a team builds is theirs: others can't open, take apart or bar it, except in
 
 ## Fighting and raids
 
-Teams can fight anywhere but common ground. To break into a home, a team declares a raid from the team screen (**T**).
+Teams can fight anywhere but common ground, if their levels are close enough.
+
+**Who can fight.** The lower of two players must have at least half the other's level, or be within 50 levels. Level 10 meets 1 to 60, 50 meets 1 to 100, 500 meets 250 to 1,000. It always holds both ways (`fair` in `server/proto.js`). A name in grey is somebody you can't fight. A raid goes by the strongest player here in each team; nobody too far off can join a raiding or raided team, break its walls or mend them. Small advantages between players who can fight stay: better-fitting armour, cheaper blocks and dodges, longer breath.
+
+**Where levels are kept.** Each page tells the server its level, and the server keeps the highest it ever heard (`lv.<player>` in the game's shared data, from level 25), so nobody can come back as a beginner. Somebody who alters their own page can still lie the first time they are ever seen.
+
+**Joining.** "Join a world" takes the fullest open world whose middle level is near yours, or else any with room, and puts you in a team near your level. Joining by code or link keeps friends together whatever their levels.
+ To break into a home, a team declares a raid from the team screen (**T**).
 
 | Step | |
 |---|---|
@@ -34,7 +41,7 @@ Teams can fight anywhere but common ground. To break into a home, a team declare
 
 | Check | Result |
 |---|---|
-| `npm test`: the server's rules | Teams, one winner for each tree, chests one at a time, boats, leaving, nonsense input |
+| `npm test`: the server's rules | Teams, one winner for each tree, chests one at a time, boats, leaving, nonsense input, levels and fair fights |
 | `tests/together.cjs`: three real browsers through Patch's test servers | Join by code, see each other, build, share a chest, one steers while two ride 59 m, helm handed over, coming back |
 | Raid between two real browsers on Patch's test servers, with short waiting times | Sword 32 damage, 5 through a shield; arrow hits; wall broken in 13 s; raid ends; wall rebuilt |
 | 64 test players in one spot on Patch's test servers | All joined in 8 s, eight teams of 8, 10 updates a second each, 154 ms worst gap, no errors |

@@ -61,6 +61,6 @@ export const Growth = Base => class extends Base {
   unlearn() { this.rec.attr = {}; this.rec.skill = {}; this.keepHero(1); }
   // ---- where attributes touch the body: what this moment cost in breath and food, less what you have trained away
   eased(stam, food) { const p = this.p; if (p.stam < stam) p.stam += (stam - p.stam) * this.attr('endurance') * .01; if (p.food < food) p.food += (food - p.food) * this.attr('hardiness') * .01; }
-  // more health is the same as every hurt being smaller, so the bar always shows how much of you is left. Between players everyone is equal
+  // more health is the same as every hurt being smaller, so the bar always shows how much of you is left. Between players it does not count. What does, a little: better-fitting armour, cheaper blocks and dodges, longer breath. Who may fight whom at all is settled by the server
   tough(from) { return from?.player ? 1 : 1 + this.attr('vigour') * .02; }
 };
