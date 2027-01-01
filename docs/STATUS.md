@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.43.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.44.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -325,6 +325,12 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 ## The boar and the deer, 0.43.0
 
 - **Boar:** the owner's sculpt with the owner's pictures (no licence or artist named in either), ignored by git like the other bought models. `tools/boar.py` makes the model, `tools/boar_coats.py` the pictures. Two coats: the grey of the set, and a brown one dyed from its white skin with its colour mask (red is fur, green the tips, blue the nose). In the model file the names BoarBody and BoarHairCards are the wrong way round.
-- **Deer:** the library's body in red-deer colours, under a repeating square of the boar's fur with its colour taken out (`fur.webp`, `loadDeer` in `src/actors.js`). It has no skin layout, so the fur is laid on from three sides. Without the file the old coat stays.
+- Deer borrowed the boar's fur in this version. Replaced in 0.44.0.
 - Wolves, boars and deer already about when these arrive change into them (`newCoats` in `src/stock.js`).
 - **Kept for later: the sea serpent.** The owner's `sea_dragon.glb`: 37 bones, 2,700 corners, one 1024 picture, movements fly, glide, attack (`flySpellPoisonBlast`) and death. Not in the game yet. Names inside it (ArcaneWyrm, BST_Beast, RiderPoint) look like they come from another game, so its licence needs checking first.
+
+## Stags and does, 0.44.0
+
+- The owner's deer (Unity package, "Forest Animals Pack"), ignored by git like the other bought models. Each herd has one stag, the rest are does. They graze, chew, look about, look up when someone comes near, flinch and fall (`live` in `src/actors.js`).
+- **Any animal from these packs goes the same way:** `tools/pack_animal.py` makes the model and bakes the chosen movements, `tools/pack_coat.py` the pictures, `packed()` in `src/actors.js` loads them. The speeds it is given are what the tool prints from the pack's `_RM` files.
+- A large farm pack is on its way from the owner, to replace cow, sheep and others.
