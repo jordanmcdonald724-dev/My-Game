@@ -322,10 +322,9 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - **Doors:** `back: 1` in `src/homes.js` and `archBack` in `src/architecture.js` give a house a second door. The Farmstead's hall and the Cliff Storehouse (`backstore`) have one.
 - **Dropped: the stream at Western Town.** The town stands at 9.8 m. The nearest river is 370 m off and at 3.4 m, so it cannot flow there.
 
-## The boar, 0.43.0
+## The boar and the deer, 0.43.0
 
-**Not published yet.** The owner wants the boar's own pictures, which were not in the file. When they come: keep the strips' own layout in `tools/boar.py` (it is replaced there now) and use the pictures in `loadBoar` instead of the painted coat.
-
-- The owner's sculpt (no name or licence in the file), ignored by git like the other bought models. It has a skeleton and movements but no pictures: `tools/boar.py` paints its coat by body part, with the length of the bristles in the colour's alpha, and lays the hair strips out root to tip. Bristles, strand picture and tusks are made in `loadBoar` (`src/actors.js`). In the file the names BoarBody and BoarHairCards are the wrong way round.
-- Wolves and boars already about when the finished models arrive change into them (`newCoats` in `src/stock.js`).
+- **Boar:** the owner's sculpt with the owner's pictures (no licence or artist named in either), ignored by git like the other bought models. `tools/boar.py` makes the model, `tools/boar_coats.py` the pictures. Two coats: the grey of the set, and a brown one dyed from its white skin with its colour mask (red is fur, green the tips, blue the nose). In the model file the names BoarBody and BoarHairCards are the wrong way round.
+- **Deer:** the library's body in red-deer colours, under a repeating square of the boar's fur with its colour taken out (`fur.webp`, `loadDeer` in `src/actors.js`). It has no skin layout, so the fur is laid on from three sides. Without the file the old coat stays.
+- Wolves, boars and deer already about when these arrive change into them (`newCoats` in `src/stock.js`).
 - **Kept for later: the sea serpent.** The owner's `sea_dragon.glb`: 37 bones, 2,700 corners, one 1024 picture, movements fly, glide, attack (`flySpellPoisonBlast`) and death. Not in the game yet. Names inside it (ArcaneWyrm, BST_Beast, RiderPoint) look like they come from another game, so its licence needs checking first.
