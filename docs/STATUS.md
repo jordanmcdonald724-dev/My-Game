@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.44.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.45.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -334,3 +334,9 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - The owner's deer (Unity package, "Forest Animals Pack"), ignored by git like the other bought models. Each herd has one stag, the rest are does. They graze, chew, look about, look up when someone comes near, flinch and fall (`live` in `src/actors.js`).
 - **Any animal from these packs goes the same way:** `tools/pack_animal.py` makes the model and bakes the chosen movements, `tools/pack_coat.py` the pictures, `packed()` in `src/actors.js` loads them. The speeds it is given are what the tool prints from the pack's `_RM` files.
 - A large farm pack is on its way from the owner, to replace cow, sheep and others.
+
+## Cattle, 0.45.0
+
+- From the owner's farm pack: 51 statues with good skins and no bones, ignored by git like the other bought models. `tools/statue_rig.py` gives one a skeleton (joints measured from the side, in `JOINTS`), fits the skin to it, and makes its movements: walking and breathing from the doe, grazing, looking about and chewing worked out. `tools/statue_coat.py` takes out the pictures; `red` turns black patches red-brown.
+- `FLOCKS` in `src/actors.js` says which bodies make up a herd. Those marked 1 lie down and stay.
+- Next from the same pack, when the owner sends them: sheep, pigs, donkeys, geese and others.
