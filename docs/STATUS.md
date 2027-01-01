@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.30.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.31.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -200,8 +200,15 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 
 ## Hidden chambers and levels, 0.30.0
 
-- **Levels.** `src/level.js`: ten levels worked out from what has been done (`DEEDS`), never stored, so old saves have the right one. Shown in the inventory and the journal.
-- **Chests.** Settled when opened, by level, in five bands (`BANDS`). The old chests at the sites give a newcomer less iron and silver, and someone past level 3 a little more. Each player has their own chests, playing together too.
+- **Levels.** Replaced in 0.31.0, below.
+- **Chests.** Settled when opened, by level, in five bands (`BANDS`, from the levels in `STARTS`). The old chests at the sites give a newcomer less iron and silver, and someone past level 3 a little more. Each player has their own chests, playing together too.
 - **Six hidden chambers** (`SECRETS`, `src/secrets.js`): behind false walls at the back of the Upper Mine, the Forest Rock Refuge and the Fjord Sea Cave, and three caves on no map, beside the great falls and in two northern cliffs. A cave's `L0` is where its open part ends; `hid` covers the mouth with fallen rock. They fill again after five days. Five people give hints.
 - **Treasure** to sell: amber, silver arm rings, gold brooches.
 - **Halibut.** The owner's own model, prepared by `tools/halibut.py`, ignored by git like the other fish. Fish pictures in the pack now come from the real models; the drawn ones used to overwrite them.
+
+## Levels to 1,000, attributes and skills, 0.31.0
+
+- **`src/growth.js`** holds all of it. 15,000,000 experience for level 1,000; each level costs about 30 more than the last. First times (`WORTH`, `SITE`) are paid once in a player's life, everyday things (`EVERYDAY`) every time: more in dangerous regions (`DANGER`), more as the level rises (`PACE`), less when repeated within 48 minutes. Jobs pay a share of a level. Simulated at about 146 hours to the top; nobody has played it yet.
+- **Attributes** (a point every 4 levels, 50 at most in each of six) and **skills** (a point every 10, 5 at most in each of 24). Nobody can fill them all. Vigour does not count between players.
+- **The record** belongs to the player, not the world: `viking-survival.hero` in the browser and `hero` in `patch.saves` when signed in. `join` merges two computers. An old world pays for everything already done the first time it is opened.
+- The server does not check levels yet, so they must not be used for a leaderboard until it does.
