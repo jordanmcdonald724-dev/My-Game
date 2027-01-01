@@ -1,6 +1,6 @@
 // Signposts where the roads meet. Nobody writes the arms by hand: each one follows the roads to the places they lead to, so a sign is right wherever a road goes
 import * as THREE from 'three'; import { height, freshWater, slopeAt } from './world.js'; import { LANDMARKS } from './data.js'; import ROADS from './roads.json';
-const GAP = 195, FARAWAY = 230, APART = 110, NOT = new Set(['none']), CW = 512, CH = 64, COLS = 2, ROWS = 32;
+const GAP = 195, FARAWAY = 230, APART = 110, NOT = new Set(['none', 'roadcamp']), CW = 512, CH = 64, COLS = 2, ROWS = 32;
 // The roads as a net. Roads that end across a bridge or a town from each other count as joined
 export function roadNet() {
   const N = [], E = new Map(), link = (a, b, d = Math.hypot(N[a][0] - N[b][0], N[a][1] - N[b][1])) => { if (a === b) return; (E.get(a) || E.set(a, new Map()).get(a)).set(b, d); (E.get(b) || E.set(b, new Map()).get(b)).set(a, d); }, ends = [];

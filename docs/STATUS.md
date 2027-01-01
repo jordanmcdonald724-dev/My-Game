@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.39.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.40.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -293,3 +293,13 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - Favours and goals a viking has done before are not asked again in another shared world (`catchUp` in `src/lobby.js`, from their own record). New solo games still start from the beginning.
 - A full pack no longer holds up a favour's reward: what does not fit goes in a sack.
 - Coming back before the old connection was cut used to end in "the world did not answer". The page now asks again, and the server sends it.
+
+## The small gaps, 0.40.0
+
+- **Cargo** slows a ship by up to a fifth (`laden` in `src/actors.js`). In a shared world the server says how full a hold is.
+- **Workshops** take five jobs, one after another (`stages`, `unload` in `server/proto.js`, used by the page and the server).
+- **Raider camps** (`src/camps.js`): fire, banner and weapons while held; cold ashes, a fallen banner and a broken crate once cleared. They come back with the raiders.
+- **Camp on the Road** (RC01), between Western Town and the Farmstead: four raiders. It replaces the fight version 2 wanted at Farmstead Hall, whose residents stay.
+- **Worked-out rock** leaves a spread of stones until it grows back.
+- **Site touches** (`src/touches.js`): 15 places. Left out on purpose: a back door for the Cliff Storehouse and a second door for the Farmstead's hall, because those houses are shared models; a stream at Western Town, which needs the river map rebuilt; and King's Seat, which is a step of its own.
+- `tools/solids.cjs` was run again for the new pieces. Nothing else changed.

@@ -121,6 +121,7 @@ export const LANDMARKS = [
   { id: 'M01', r: 2, minor: 1, name: 'Lowland Ruin', x: -1220, z: -1228, kind: 'none', loot: [['iron_ore', 6], ['wood', 30]], note: 'A great hall once. The farms below paid it in barley.' },
   { id: 'KS01', r: 1, minor: 1, city: 122, at: 'fixed', dir: Math.PI, name: 'King\'s Seat', x: 964, z: -1156, kind: 'kingseat', note: 'The seat of the last king on this coast. The gate stands open by day, the hall by night, and the guards have opinions.' },
   { id: 'WT01', r: 2, minor: 1, city: 122, at: 'fixed', dir: 0, name: 'Western Town', x: -1128, z: -688, kind: 'westtown', note: 'Barley, sheep and arguments. Everything that matters here is settled on the green, by the bell.' },
+  { id: 'RC01', r: 2, minor: 1, raid: 1, name: 'Camp on the Road', x: -985, z: -945, kind: 'roadcamp', loot: [['silver', 30], ['leather', 3], ['arrows', 10], ['roast_meat', 2]], note: 'Carts leave Western Town for the Farmstead, and not all of them arrive. Here is where they stop.' },
   { id: 'CV01', r: 3, minor: 1, cave: 1, name: 'Forest Rock Refuge', kind: 'none', loot: [['hide', 4], ['resin', 3], ['roast_meat', 2]], note: 'A dry hollow under the rock, a crack that draws the smoke, and a bed rolled out for whoever comes next.' },
   { id: 'CV02', r: 1, minor: 1, cave: 1, name: 'Fjord Sea Cave', kind: 'none', loot: [['sailcloth', 2], ['rope', 5], ['silver', 40]], note: 'A small boat can row right in. Someone kept goods here that they did not want counted at the harbour.' }];
 export const SITE_REGIONS = ['Southern Bay', 'Central Fjord', 'Western Lowlands', 'Eastern Forest', 'Northern Highlands', 'Offshore Islands'];
@@ -138,6 +139,7 @@ export const LAYOUT = {
   camp: [['cottage', -7, -7, .5], ['shed', 6.5, -8, -.3], ['hearth', 0, -3, 0], ['netrack', -8.5, 2, .5], ['yard', 2.5, -6, .4], ['upturned', 7, 4, .9], ['rack', 11, -2, 1], ['outcrop', -14, 3, .6, .4]],
   grove: [['resintree', -4.5, -5, 0], ['resintree', 6, -7, 1.2], ['resintree', 10, 3, 2.6], ['resintree', -11, 3, 4], ['logs', 0, -12, .4], ['baskets', 2, -3, .5]],
   burial: [['grave', -5, -13, .3], ['grave', 5, -14, -.2]],
+  roadcamp: [['tent', -5, -6, .5], ['tent', 4, -7, -.4], ['hearth', 0, -1.5, 0], ['cart', 6, 3, 1.9], ['baskets', 3.5, 5, .4], ['woodpile', -6, 1, .2], ['palisade', -2, -11, .05], ['palisade', 6, -11, -.15]],
   hideout: [['cottage', -3, -13, .1], ['tent', 9, -7, -.7], ['tent', -11, -6, .8], ['tent', 11, 1, -1.3], ['hearth', 0, -3.5, 0], ['tanning', -8, 1, .7], ['tanning', -5.2, 2.4, .4], ['yard', 3.5, -7, .3], ['palisade', -10, -16, .5], ['palisade', 5, -17, -.1], ['palisade', 10, -14, -.6], ['leanto', 7.5, -12.5, -.35], ['woodpile', 4.5, -11, .2], ['flag', 6, 3, 0]],
   mine: [['mine', 0, -8, 0, .15], ['awning', -9, -3, .6], ['baskets', 5.5, -4.5, .3], ['cart', 6.5, 0, .4], ['fieldwall', -5.4, -5.5, .2], ['flag', 4, -7, 0]], uppermine: [['hoist', 7, 3, .2], ['baskets', 5, -4, .3], ['shelter', -9, -4, .5], ['fieldwall', -3, 4.5, 0], ['fieldwall', 2.8, 4.6, 0], ['flag', -5, 1, 0]],
   shelter: [['stonehut', 0, -8, 0, .1], ['fieldwall', -7, 0, .5], ['fieldwall', -9.5, -4.5, 1.4], ['tanning', -5, -3, .4], ['table', 4, -2, .3]],
