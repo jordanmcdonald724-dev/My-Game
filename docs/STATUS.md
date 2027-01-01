@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.40.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.41.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -129,7 +129,7 @@ The owner met a step of about three metres in the river behind the landing: the 
 - **Towns.** King's Seat (89 buildings) stands above its own river landing; Western Town has 95. Both use the lane layout made for Old Harbour.
 - **Ships.** Rowing boat (3 aboard), small boat (3), longship (6), warship (12, shields and striped sail).
 - **Reach.** A test finds a walkable way from ship water to every place. The furthest is Western Town, about 390 m.
-- **Known gaps.** King's Seat is smaller than drawn: the picture shows it about 900 m wide.
+- **Known gaps.** King's Seat is about 290 m across, wall to wall. The picture shows it nearer 900 m, which its terrace cannot hold.
 
 ## Ground, fish and hands at 0.19.0
 
@@ -196,7 +196,7 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 - **Rivers.** `banks` in `src/world.js` builds the hill up wherever a river stood above the land beside it (four rivers, up to 20 m), and fills the bed behind a fall so the water comes over a lip. A test checks every river.
 - **Falls.** `src/falls.js`: strands in front of the sheet, a churn on the pool, spray. A drop counts as a fall when it is steeper than 1 in 2. The inlet under the great falls is deep water with broken cliffs and one shore to land on.
 - **Woods** on the bare slopes of the upper fjord (`SLOPES`). Moss, stones, driftwood and dune grass were made again. Cave mouths have no gaps.
-- **Next.** The settlements, one at a time. King's Seat is smaller than drawn.
+- **Next.** The settlements, one at a time. King's Seat was enlarged in 0.41.0.
 
 ## Hidden chambers and levels, 0.30.0
 
@@ -303,3 +303,13 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - **Worked-out rock** leaves a spread of stones until it grows back.
 - **Site touches** (`src/touches.js`): 15 places. Left out on purpose: a back door for the Cliff Storehouse and a second door for the Farmstead's hall, because those houses are shared models; a stream at Western Town, which needs the river map rebuilt; and King's Seat, which is a step of its own.
 - `tools/solids.cjs` was run again for the new pieces. Nothing else changed.
+
+## King's Seat, 0.41.0
+
+- Plan in `src/cities.js`, court and its models in `src/court.js`. Wall 292 by 212 m (was 200 by 184), about 180 buildings (was 89).
+- **The court** is raised ground (`COURT` in `src/world.js`) behind stone walls, with a ramp up from the market. The hall stands at the top of the king's street and faces the gate.
+- **New models:** `rampart`, `revet`, `gatefront`, `dragonpost`, `flagstones`, `kingwatch`. `stockade` and `lookout` were taken already: a model name must be new, because the last one wins without a word.
+- **Hall:** carved panel over the door, carved door posts, dragon heads.
+- **King's lookout** over the water, with a stair. Five more people live in the town.
+- Building is not allowed within 158 m of the middle (was 122). Older player buildings in that ring stay, and the town house in their place is left out (`yieldTo`). A player who loads inside a new wall wakes in the nearest street (`toStreet`).
+- After moving buildings run `tools/pads.mjs`; after new models run `tools/solids.cjs`.
