@@ -75,7 +75,7 @@ Terrain, sea, sky, trees, ships, buildings, item icons and all other sound are m
 
 ## Fish
 
-The fish models and their pictures come from a pack supplied by the game's owner. They are not part of the public repository.
+The fish models and their pictures come from a pack and a halibut model supplied by the game's owner. They are not part of the public repository.
 
 ## Animals
 
