@@ -2,7 +2,7 @@
 import * as THREE from 'three'; import { height, clamp } from './world.js'; import { TUNE } from './data.js'; import { archMeta } from './architecture.js'; import { BUMPS } from './bumps.js';
 const CELL = 12, REACH = 2.6, key = (i, j) => (i + 400) * 1000 + j + 400, NONE = [], UP = new THREE.Vector3(0, 1, 0), ray = new THREE.Raycaster();
 // how wide, and for the long ones how far before and behind
-const GIRTH = { deer: [.34, .3], boar: [.34, .25], wolf: [.28, .25], cat: [.34, .4], raider: [.3, 0], draugr: [.34, 0], fenrir: [.75, 1.2], horse: [.4, .75], cow: [.45, .65], sheep: [.34, .25], goat: [.3, .25] };
+const GIRTH = { deer: [.34, .3], boar: [.34, .42], wolf: [.28, .25], cat: [.34, .4], raider: [.3, 0], draugr: [.34, 0], fenrir: [.75, 1.2], horse: [.4, .75], cow: [.45, .65], sheep: [.34, .25], goat: [.3, .25] };
 export const Solid = Base => class extends Base {
   around(x, z) { const L = this.solids; if (this.gridOf !== L || this.gridN !== L.length) { const G = this.grid_ = new Map(); this.gridOf = L; this.gridN = L.length; for (const s of L) { const r = s.r + REACH, a = Math.floor((s.x - r) / CELL), b = Math.floor((s.x + r) / CELL), c = Math.floor((s.z - r) / CELL), d = Math.floor((s.z + r) / CELL); for (let i = a; i <= b; i++) for (let j = c; j <= d; j++) { const k = key(i, j), q = G.get(k); q ? q.push(s) : G.set(k, [s]); } } } return this.grid_.get(key(Math.floor(x / CELL), Math.floor(z / CELL))) || NONE; }
   // the small parts of a thing, kept aside until the whole coast has been laid out

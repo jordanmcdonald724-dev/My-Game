@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.42.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.43.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -321,3 +321,11 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - **The wolf model** is the owner's (Kasit Studio, no licence on file yet), so it is ignored by git like the other bought models. `tools/wolf.py` boils its 837 bones down to 45 and bakes 14 movements; `tools/wolf_coats.py` takes out the pictures. Fenrir is black, packs are brown, mostly white in the far north. A copy of the game without the files falls back to the library wolf, and to a Fenrir made from it.
 - **Doors:** `back: 1` in `src/homes.js` and `archBack` in `src/architecture.js` give a house a second door. The Farmstead's hall and the Cliff Storehouse (`backstore`) have one.
 - **Dropped: the stream at Western Town.** The town stands at 9.8 m. The nearest river is 370 m off and at 3.4 m, so it cannot flow there.
+
+## The boar, 0.43.0
+
+**Not published yet.** The owner wants the boar's own pictures, which were not in the file. When they come: keep the strips' own layout in `tools/boar.py` (it is replaced there now) and use the pictures in `loadBoar` instead of the painted coat.
+
+- The owner's sculpt (no name or licence in the file), ignored by git like the other bought models. It has a skeleton and movements but no pictures: `tools/boar.py` paints its coat by body part, with the length of the bristles in the colour's alpha, and lays the hair strips out root to tip. Bristles, strand picture and tusks are made in `loadBoar` (`src/actors.js`). In the file the names BoarBody and BoarHairCards are the wrong way round.
+- Wolves and boars already about when the finished models arrive change into them (`newCoats` in `src/stock.js`).
+- **Kept for later: the sea serpent.** The owner's `sea_dragon.glb`: 37 bones, 2,700 corners, one 1024 picture, movements fly, glide, attack (`flySpellPoisonBlast`) and death. Not in the game yet. Names inside it (ArcaneWyrm, BST_Beast, RiderPoint) look like they come from another game, so its licence needs checking first.
