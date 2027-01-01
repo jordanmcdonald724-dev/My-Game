@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.36.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.36.1. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -253,3 +253,7 @@ Who can fight whom goes by level, raids by the strongest in each team, and quick
 - **Wild animals** (`src/wilds.js`, made by `tools/wilds.cjs`): 57 became about 340, placed by habitat, back after one day instead of three. One wolf pack had been standing in the sea.
 - **Rain** no longer puts out fires under a roof, in your houses or the coast's, and does not fall on you indoors.
 - **Collisions** (`src/solid.js`, `src/bumps.js` made by `tools/solids.cjs`): about 4,400 small solid parts, and the player no longer walks through people, beasts, horses, ships or boulders. Other players can still be walked through, so nobody can be boxed in.
+
+## Ship speeds, 0.36.1
+
+Oars now go as fast as half sail did, and full sail is about 35% faster. Half sail stays at 60% of full. Running aground costs the same as it did before. Top speeds in m/s, oars / half / full, before wind and skills: small boat 4.3 / 5.8 / 9.7, longship 6.9 / 9.3 / 15.5, warship 7.6 / 10.2 / 17, rowing boat 3.8. Straight into the wind, oars beat half sail.
