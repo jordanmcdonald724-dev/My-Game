@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.41.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.42.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -301,7 +301,7 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - **Raider camps** (`src/camps.js`): fire, banner and weapons while held; cold ashes, a fallen banner and a broken crate once cleared. They come back with the raiders.
 - **Camp on the Road** (RC01), between Western Town and the Farmstead: four raiders. It replaces the fight version 2 wanted at Farmstead Hall, whose residents stay.
 - **Worked-out rock** leaves a spread of stones until it grows back.
-- **Site touches** (`src/touches.js`): 15 places. Left out on purpose: a back door for the Cliff Storehouse and a second door for the Farmstead's hall, because those houses are shared models; a stream at Western Town, which needs the river map rebuilt; and King's Seat, which is a step of its own.
+- **Site touches** (`src/touches.js`): 15 places. The two extra doors came in 0.42.0, King's Seat in 0.41.0. The stream at Western Town was dropped (see 0.42.0).
 - `tools/solids.cjs` was run again for the new pieces. Nothing else changed.
 
 ## King's Seat, 0.41.0
@@ -313,3 +313,11 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - **King's lookout** over the water, with a stair. Five more people live in the town.
 - Building is not allowed within 158 m of the middle (was 122). Older player buildings in that ring stay, and the town house in their place is left out (`yieldTo`). A player who loads inside a new wall wakes in the nearest street (`toStreet`).
 - After moving buildings run `tools/pads.mjs`; after new models run `tools/solids.cjs`.
+
+## Fenrir, the wolves and two doors, 0.42.0
+
+- **Fenrir** (`src/fenrir.js`): on a moor in the Highlands at The Broken Fetter (FW01, -850, -1835), day and night. 3.6 m to the ears. 1,200 health, 70% more for each further player near. Bite 32, paw 22, leap 38. He shows each attack first, turns slowly, rests after it, and is angrier below half. Back after four days. Out of reach on a rock: he leaves and heals.
+- **His pelt** (certain the first time, then 15%): warm, and wolves do not hunt whoever carries it. In a shared world that holds for the wolves your own page runs. Two teeth each time, sold for silver.
+- **The wolf model** is the owner's (Kasit Studio, no licence on file yet), so it is ignored by git like the other bought models. `tools/wolf.py` boils its 837 bones down to 45 and bakes 14 movements; `tools/wolf_coats.py` takes out the pictures. Fenrir is black, packs are brown, mostly white in the far north. A copy of the game without the files falls back to the library wolf, and to a Fenrir made from it.
+- **Doors:** `back: 1` in `src/homes.js` and `archBack` in `src/architecture.js` give a house a second door. The Farmstead's hall and the Cliff Storehouse (`backstore`) have one.
+- **Dropped: the stream at Western Town.** The town stands at 9.8 m. The nearest river is 370 m off and at 3.4 m, so it cannot flow there.
