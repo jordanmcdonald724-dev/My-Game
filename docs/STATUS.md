@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.28.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.29.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -183,7 +183,6 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 - **People.** Ids and names are unique, with a test. Five passers-by shared an id with a townsperson, so meeting one counted as meeting both.
 - **Bridges.** Ships taller than a bridge lay their masts back (`spans` in `src/places.js`, `down` in `Boat.update`), and both bridges have an open span without posts.
 - **Also:** a true flatfish for the halibut, flames that stay orange in daylight, axes and picks at one size in the hand, a spade and rake in the yards.
-- **Still open.** Waterfall Landing has steep edges.
 
 ## The landing, and a faster start, 0.28.0
 
@@ -191,3 +190,10 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 - **Hitches.** `Game.warm` prepares people and animals before they are met, and `Batch.ahead` sends one building shape a frame. All dyes share one program.
 - **The landing.** `src/landing.js`: your broken ship, her cargo and sail, and Hrolf's fire. Hrolf calls a new arrival over and is the first goal. `wooded` in `src/world.js` grew woods with glades on the plain behind, which had none.
 - **Seen by others.** Blows at trees and rocks, arrows as they really fly, and fishing lines: the `see` message, told only to people near.
+
+## Falls, banks and woods in the north, 0.29.0
+
+- **Rivers.** `banks` in `src/world.js` builds the hill up wherever a river stood above the land beside it (four rivers, up to 20 m), and fills the bed behind a fall so the water comes over a lip. A test checks every river.
+- **Falls.** `src/falls.js`: strands in front of the sheet, a churn on the pool, spray. A drop counts as a fall when it is steeper than 1 in 2. The inlet under the great falls is deep water with broken cliffs and one shore to land on.
+- **Woods** on the bare slopes of the upper fjord (`SLOPES`). Moss, stones, driftwood and dune grass were made again. Cave mouths have no gaps.
+- **Next.** The settlements, one at a time. King's Seat is smaller than drawn.

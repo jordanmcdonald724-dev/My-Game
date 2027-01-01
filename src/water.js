@@ -1,5 +1,6 @@
 // The sea (one wave function on GPU and CPU, so ships ride what you see), lakes, rivers and waterfalls.
 import * as THREE from 'three';
+import { dress } from './falls.js';
 import { tex, height, level, groundGLSL, lakes, rivers, clamp, N, CELL, HALF } from './world.js';
 import { skyGLSL } from './sky.js';
 export const WAVES = [[.9, .44, 46, .42], [.62, .78, 31, .3], [1, -.1, 21, .2], [.2, 1, 13.5, .13], [.75, -.66, 8.6, .08], [-.3, .95, 5.7, .05]].map(([x, z, L, a]) => { const l = Math.hypot(x, z), k = 2 * Math.PI / L; return { x: x / l, z: z / l, k, w: Math.sqrt(9.81 * k), a }; });
@@ -71,10 +72,8 @@ void main(){ vec3 V=cameraPosition-vW; float dist=length(V); V/=dist; float st=m
  #include <colorspace_fragment>
 }` })); fresh.frustumCulled = false; fresh.renderOrder = 3; scene.add(fresh);
   // spray where the falls land
-  const falls = []; for (const r of rivers) for (let i = 1; i < r.p.length; i++) { const a = r.p[i - 1], b = r.p[i]; if (a[2] - b[2] > 6) { const L = falls[falls.length - 1]; if (L && Math.hypot(L.x - b[0], L.z - b[1]) < 30) { L.x = b[0]; L.y = b[2]; L.z = b[1]; L.h += a[2] - b[2]; } else falls.push({ x: b[0], y: b[2], z: b[1], h: a[2] - b[2] }); } }
-  const n = 90, mp = [], ms = []; for (const f of falls) for (let i = 0; i < n; i++) { mp.push(f.x, f.y, f.z); ms.push(Math.random(), Math.random(), Math.random(), Math.min(f.h, 45)); }
-  const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.Float32BufferAttribute(mp, 3)); mg.setAttribute('aR', new THREE.Float32BufferAttribute(ms, 4));
-  const mist = new THREE.Points(mg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: uni, vertexShader: 'attribute vec4 aR; uniform float uTime; varying float vA; void main(){ float t=fract(uTime*.16+aR.x); float an=aR.y*6.28; vec3 p=position+vec3(cos(an),0.,sin(an))*(1.5+t*11.*aR.z)+vec3(0.,t*aR.w*.32*(.4+aR.z),0.); vA=(1.-t)*smoothstep(0.,.12,t); vec4 m=viewMatrix*vec4(p,1.); gl_Position=projectionMatrix*m; gl_PointSize=min(220.,(1400.+t*2600.)/-m.z); }', fragmentShader: 'uniform vec3 uHorizon; varying float vA; void main(){ float d=length(gl_PointCoord-.5); gl_FragColor=vec4(uHorizon*1.05,smoothstep(.5,.05,d)*vA*.2);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' })); mist.frustumCulled = false; mist.renderOrder = 5; scene.add(mist);
+  const falls = []; for (const r of rivers) for (let i = 1; i < r.p.length; i++) { const a = r.p[i - 1], b = r.p[i]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; if (a[2] - b[2] > 6 && a[2] - b[2] > l * .5) { const L = falls[falls.length - 1]; if (L && Math.hypot(L.x - b[0], L.z - b[1]) < 30) { Object.assign(L, { x: b[0], y: b[2], z: b[1], h: L.h + a[2] - b[2], run: L.run + l, d: [(b[0] - a[0]) / l, (b[1] - a[1]) / l] }); } else falls.push({ x: b[0], y: b[2], z: b[1], h: a[2] - b[2], w: r.w, run: l, d: [(b[0] - a[0]) / l, (b[1] - a[1]) / l] }); } }
+  dress(scene, uni, falls);
   let wi = 0;
   return { ocean, falls, uni, wake(x, z, r, s) { wakes[wi].set(x, z, r, s); wi = (wi + 1) % wakes.length; }, update(dt, cam) { ocean.position.set(0, 0, 0); uni.uFogD.value = scene.fog.density; uni.uSunI.value = sky.sun.intensity; for (const w of wakes) if (w.w > 0) { w.z += dt * 1.1; w.w = Math.max(0, w.w - dt * .16); } } };
 }
