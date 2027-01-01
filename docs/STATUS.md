@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.38.2. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.39.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -285,3 +285,11 @@ Both now keep to the 3 m grid the walls use. Posts stand on the joints where squ
 A gable is no longer one fixed triangle. `gableShape` in `src/build.js` reads the height of the roof over its own 3 m of wall and builds the piece to match, so a house two, three or four squares wide closes with one clean triangle. Before there is a roof it goes by the row of walls. Nothing about it is saved: every page works it out from the pieces, so old houses are put right when they load. Where two slopes meet, a cap covers the line.
 
 Collisions from the inside, also 0.38.2: the player moves through `passage` in `src/solid.js`, in steps of 12 cm, so no frame rate and no dodge jumps a wall. `groundAt` gives things tops to stand on (chests, beds, benches, boulders, roofs); roofs, ridges and stairs stop you from below, above and behind (`under_`); `headroom` stops a jump under a floor or roof. The remaining ways out of the coast's houses are their doors, the barn front and the open side of the smithy.
+
+## Teams by asking, and saves that cannot go back, 0.39.0
+
+- Teams: see docs/TOGETHER.md. Before this, a team counted as empty when its people were offline, and the next stranger could be given it, with its doors and chests. In worlds from before, whoever leads a team (the world's maker in theirs) stays and everybody else asks again.
+- A viking is kept under a new name (`v.<world>` on the account, `viking-survival.viking.<world>` in the browser). Of two copies the one that has been played longer wins, never the one written last, so an old page left open cannot put somebody back. If the account cannot be reached and the browser has no copy, the player is not let in to start over.
+- Favours and goals a viking has done before are not asked again in another shared world (`catchUp` in `src/lobby.js`, from their own record). New solo games still start from the beginning.
+- A full pack no longer holds up a favour's reward: what does not fit goes in a sack.
+- Coming back before the old connection was cut used to end in "the world did not answer". The page now asks again, and the server sends it.

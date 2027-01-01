@@ -1,6 +1,6 @@
 # Playing together
 
-Early test, 0.38.2. **Title screen, Play together**: your worlds, every open world with who is inside, a button to start one, and a box for a code. **T** opens teams and invites. **X** points something out to your team.
+Early test, 0.39.0. **Title screen, Play together**: your worlds, every open world with who is inside, a button to start one, and a box for a code. **T** opens teams and invites. **X** points something out to your team.
 
 ## What is shared
 
@@ -13,6 +13,10 @@ Early test, 0.38.2. **Title screen, Play together**: your worlds, every open wor
 | Time of day, weather, waves | |
 
 What a team builds is theirs: others can't open, take apart or bar it, except in a raid.
+
+## Teams
+
+A team is its people, not whoever is online (`server/teams.js`). Everybody starts with a team of their own and is never put in another. To be in one you ask, and its leader answers; while the leader is away, the others may. The leader can remove people, hand the lead on, or stop requests. A team keeps its home and its place while all of it sleeps. Somebody alone in a team takes what they built along when another team takes them in. Nobody builds within 12 m of another team's work, sets another team's bed as home, or wakes up inside another team's home.
 
 ## Fighting and raids
 

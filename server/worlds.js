@@ -6,7 +6,7 @@
 //   worlds         public   the list of open worlds, with who is inside
 //   wo.<player>             the worlds somebody has made
 export const STALE = 80000, BEAT = 30000, OWN = 5, LISTED = 120, PIECE = 100000;
-const KEPT = ['seed', 'n', 'pc', 'gone', 'boats', 'bags', 'box', 'hp', 'ruin', 'shield', 'rest', 'home', 'wk', 'dead', 'peace', 'lock'];
+const KEPT = ['seed', 'n', 'pc', 'gone', 'boats', 'bags', 'box', 'hp', 'ruin', 'shield', 'rest', 'home', 'wk', 'dead', 'peace', 'lock', 'T'];
 export const tidyName = (s, by) => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24) || `${String(by || 'Viking').slice(0, 15)}'s world`;
 export const isId = s => typeof s === 'string' && /^[A-Z0-9]{6}$/.test(s);
 const on = m => Object.entries(m.P).filter(([, p]) => p.on), sec = (room, m) => Math.round((room.now() - m.t0) / 1000);

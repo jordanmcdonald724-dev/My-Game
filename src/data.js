@@ -5,7 +5,7 @@ export const TUNE = { fetchHorse: 3,
   hungerPerMin: 1.7, starveDamage: .5, hungerWarn: 25, regenPerSec: .55, regenAbove: 40, staminaUse: 4.5, staminaGain: 26, staminaDelay: .4, swingCost: 2.5, blockCost: 1.1, blockLeak: .15, drawTime: .85, netDays: .07, netFull: 8,
   carrySlots: 24, quick: 8, crouch: 1.7, swimDrain: 2.6, drownAfter: 6, drownDamage: 7, rainOut: 25, torchFuel: 900, restSeconds: 600, fedSeconds: 480, chestSlots: 24, bagSlots: 60, respawnHealth: 60, wakeAfter: 45, respawnFood: 50, dayMinutes: 34, nightMinutes: 14,
   reach: 3.1, refund: .75, fuelPerWood: 70, startFuel: 120, fuelMax: 900, cookSeconds: 1.2,
-  regrowDays: { tree: 1e9, boulder: 1e9, ore: 1e9, young: 3, pick: 1, food: 1 }, autosaveSeconds: 300, benchRange: 9, shipBenchRange: 120 };
+  regrowDays: { tree: 1e9, boulder: 1e9, ore: 1e9, young: 3, pick: 1, food: 1 }, autosaveSeconds: 90, benchRange: 9, shipBenchRange: 120 };
 export const ITEMS = { // stable id: name, category, stack limit
   wood: { name: 'Wood', cat: 'resource', stack: 40, col: '#a9784a' }, stone: { name: 'Stone', cat: 'resource', stack: 40, col: '#a3a6a8' }, iron_ore: { name: 'Iron ore', cat: 'resource', stack: 20, col: '#c4774f' },
   fibre: { name: 'Plant fibre', cat: 'resource', stack: 40, col: '#a9b76a' }, rope: { name: 'Rope', cat: 'resource', stack: 20, col: '#cbb27c' },
