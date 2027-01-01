@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.37.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.37.1. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -263,3 +263,9 @@ Oars now go as fast as half sail did, and full sail is about 35% faster. Half sa
 - Shared worlds are permanent, with a name, a maker and a lasting code. See docs/TOGETHER.md. Worlds from before 0.37 lived only in their rooms and could not be brought over; what a player carried comes along to the first lasting world they enter.
 - The list of worlds shows who is inside each open one and their levels.
 - Silver and gold are in a purse, not in pack slots, so a full pack no longer turns money away. One gold is 100 silver; a purse holds 1,000,000 silver's worth in all. Gold comes from hidden chests from level 120, one piece from the strongest of the dead, and the money changer at the scales in Old Harbour. Paying with gold gives change.
+
+## The first favours, 0.37.1
+
+Hrolf gives the torch for the five sticks and a bow with twenty arrows for the six stones, so his next wish, two hides, can be done. Whoever was already past the stones gets the bow when they next speak to him. He sells arrows. While somebody waits for hides, meat or dead wolves, the map and compass mark the nearest places to find them. 26 more groups of boar, four of them 300 to 500 m from the landing.
+
+Finding people, also 0.37.1: `src/guide.js` decides who you have a reason to see (the goal's person, whoever is waiting to pay you, and anybody whose name you heard in talk and have not met). They show on the map, the compass and as pointers on screen (Settings, Accessibility). Traders and stables are on the map from the start, with names over their heads close by. `src/signs.js` puts 16 signposts where roads meet; each arm follows the road net, so a changed road changes its signs.
