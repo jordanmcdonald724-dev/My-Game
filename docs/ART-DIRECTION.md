@@ -14,7 +14,7 @@ Weathered grey boards with tarred feet, fieldstone footings, lashed timber, sod 
 |---|---|---|
 | SB01 Landing Beach | Laid out | |
 | SB02 Fishing Hamlet | Laid out; cottages can be entered, with a lit hearth | Hauling logs, tar pot and planks beside the boat |
-| SB03 Old Harbour | Laid out | Close-up sheet: paved lane, working slipway and winch, shelves and scales in the hall still to do |
+| SB03 Old Harbour | **Done** | Paved market lanes and squares, a slip with a working capstan, shelves and scales in the hall, the strand in use |
 | SB04 Coastal Marker, CF03 Branch Lookout | Laid out | Marker stands beside a lookout platform at both |
 | CF01 Waterfall Landing | Laid out | The river valley below the falls was cut down into an inlet a longship can enter |
 | CF02 Ruined Ferry Dock | Laid out | Pier is whole, not broken |

@@ -1,6 +1,6 @@
 // The player's own growth: experience, levels to 1,000, six attributes and twenty-four skills. It belongs to the person, not to a world: it goes with them
 // into every world they play, alone or together. Kept in the browser, and on their Patch account when they are signed in.
-import { LANDMARKS, GOALS, ITEMS } from './data.js'; import { FOLK } from './folk.js'; import { SECRETS } from './level.js';
+import { LANDMARKS, GOALS, ITEMS, PIECES, VESSELS } from './data.js'; import { FOLK } from './folk.js'; import { SECRETS } from './level.js';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const TOP = 1000, TOTAL = 15e6, STEP = (TOTAL - 100 * (TOP - 1)) / (TOP * (TOP - 1) / 2);
 // Experience to have reached level n. Each level costs about 30 more than the one before it
@@ -12,7 +12,7 @@ const SITE = l => l.city || l.id === 'OI03' ? 1500 : l.cave ? 750 : /^(NH|OI)/.t
 export const WORTH = { record: 750, hidden: 1500, goal: 300, task: 400, made: 100, built: 100, fish: 150, depart: 5000, ground: 12 };
 export function firstsOf(g) { const L = []; for (const id of g.found) { const l = LANDMARKS.find(l => l.id === id); if (l) L.push(['site:' + id, SITE(l), l.name]); } for (const r of g.records()) L.push(['rec:' + (r.id || r), WORTH.record, 'A carved record']); for (const s of SECRETS) if (g.flags['found.' + s.id]) L.push(['hid:' + s.id, WORTH.hidden, s.name]);
   for (let i = 0; i < g.goal && i < GOALS.length; i++) L.push(['goal:' + GOALS[i].t, WORTH.goal, 'Goal: ' + GOALS[i].t]); for (const f of FOLK) for (let i = 0; i < (g.folk[f.id]?.task || 0) && i < f.tasks.length; i++) L.push(['task:' + f.tasks[i].id, WORTH.task, 'A favour for ' + f.name]);
-  for (const k in g.made) if (ITEMS[k]) L.push(['made:' + k, WORTH.made, 'First ' + ITEMS[k].name.toLowerCase()]); for (const k in g.built) L.push(['built:' + k, WORTH.built, 'First built']); for (const k in g.best) L.push(['fish:' + k, WORTH.fish, 'First ' + (ITEMS[k]?.name.toLowerCase() || 'fish')]); if (g.flags.departed) L.push(['depart', WORTH.depart, 'Ready for the open sea']); return L; }
+  for (const k in g.made) if (ITEMS[k]) L.push(['made:' + k, WORTH.made, 'First ' + ITEMS[k].name.toLowerCase()]); for (const k in g.built) L.push(['built:' + k, WORTH.built, 'First ' + ((PIECES[k] || VESSELS[k])?.name.toLowerCase() || 'building')]); for (const k in g.best) L.push(['fish:' + k, WORTH.fish, 'First ' + (ITEMS[k]?.name.toLowerCase() || 'fish')]); if (g.flags.departed) L.push(['depart', WORTH.depart, 'Ready for the open sea']); return L; }
 // ---- every time: [experience at level 1, how many in 48 minutes before it pays less, what it is called]
 export const EVERYDAY = { pick: [10, 60, 'Gathered'], tree: [80, 25, 'Tree felled'], rock: [60, 25, 'Rock broken'], ore: [100, 20, 'Ore mined'], fish: [120, 25, 'Fish caught'], craft: [40, 30, 'Crafted'], cook: [40, 30, 'Cooked'], work: [30, 40, 'Workshop'], trade: [2, 400, 'Traded'], deer: [100, 20, 'Deer'], boar: [150, 20, 'Boar'], wolf: [160, 20, 'Wolf'], cat: [500, 10, 'Mountain cat'], raider: [260, 30, 'Raider'], camp: [1000, 5, 'Camp cleared'], sail: [40, 40, 'Sailing'], ride: [25, 40, 'Riding'] };
 export const DANGER = [1, 1.15, 1.1, 1.3, 1.5, 1.35]; // by region, as in SITE_REGIONS

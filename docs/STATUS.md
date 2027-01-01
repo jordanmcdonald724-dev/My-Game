@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.32.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.33.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -216,3 +216,11 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 ## Fair fights, 0.32.0
 
 Who can fight whom goes by level, raids by the strongest in each team, and quick joining looks for players near your level. Rules in `docs/TOGETHER.md`. Worlds are not split by level, since there are too few players at once for that.
+
+## Old Harbour finished, 0.33.0
+
+- **`src/harbour.js`.** Flagstones (`pave`, about 2,000, shaped to the ground, drawn within 130 m) on the market street, the two lanes to the square and the quay, the square itself and the hall's yard.
+- **The slip** (`WAYS`, `slip`). Ships launched there glide down into the sea (`glide`, `glideTick`); the boat is already in the water for the game, only its picture moves. At the capstan, a damaged ship of your team within 55 m is hauled out and mended whole for half the materials (`haulOut`).
+- The town's long pier crossed in front of the stocks. It is now the first pier of the cove, at 233 degrees.
+- **The scales** in the trading hall show who pays most for what you carry (`weigh`), among people you have met, and where somebody unmet pays more.
+- The server accepts a hull report from 45 m instead of 20, the distance from the capstan to the foot of the slip.
