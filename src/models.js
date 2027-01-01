@@ -94,7 +94,7 @@ export const builders = {
   halfwall(k) { planks(k, -1.5, 1.5, 0, 1.22); for (const x of [-1.42, 1.42]) k.box('dark', .15, 1.3, .19, x, .65, 0); k.box('dark', 3, .12, .22, 0, 1.25, 0); },
   ridge(k) { const L = Math.hypot(1.5, 1.5) + .55; for (const s of [-1, 1]) { k.box('thatch', 3.04, .24, L, 0, .66, s * .93, s * Math.PI / 4); for (const x of [-1.35, 0, 1.35]) k.beam('dark', .055, [x, -.3, s * 1.8], [x, 1.42, 0]); } k.beam('log', .1, [-1.6, 1.62, 0], [1.6, 1.62, 0]); },
   post(k) { k.cyl('log', .1, .12, 3.1, 0, 1.05, 0); k.box('dark', .3, .12, .3, 0, 2.54, 0); },
-  beam(k) { k.box('dark', 3.2, .2, .2, 0, -.1, 0); },
+  beam(k) { k.box('dark', 3, .2, .2, 0, -.1, 0); },
   ladder(k) { for (const s of [-1, 1]) k.beam('log', .045, [s * .27, -.05, .22], [s * .27, 3.2, -.05]); for (let i = 0; i < 9; i++) k.beam('log', .032, [-.3, .3 + i * .33, .2 - i * .027], [.3, .3 + i * .33, .2 - i * .027]); },
   paling(k) { for (const x of [-1.45, 0, 1.45]) k.beam('log', .07, [x, -.7, 0], [x, 1.12, 0]); for (const y of [.35, .8]) k.beam('log', .045, [-1.55, y, .07], [1.55, y, .07]); for (let i = 0; i < 9; i++) k.box('planks', .13, .95, .035, -1.25 + i * .31, .55, .13, 0, 0, (i % 3 - 1) * .03); },
   stockade(k) { for (let i = 0; i < 10; i++) { const h = 2.62 + (i * 7 % 5) * .09, x = -1.36 + i * .302, z = (i % 2) * .05; k.cyl('log', .145, .165, h + 1.1, x, h / 2 - .55, z); k.add('log', new THREE.ConeGeometry(.145, .36, 8), x, h + .18, z); } for (const y of [.75, 1.95]) k.beam('dark', .07, [-1.5, y, -.19], [1.5, y, -.19]); for (const x of [-.9, .9]) k.beam('log', .08, [x, 1.5, -.2], [x, -.1, -1.15]); },

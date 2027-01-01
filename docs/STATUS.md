@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.38.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.38.1. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -275,3 +275,7 @@ Finding people, also 0.37.1: `src/guide.js` decides who you have a reason to see
 The death screen fills the window, says what happened and where your things are, and offers your own bed, else a team bed, and the landing beach. It wakes you by itself after 45 seconds. `deathWatch` puts it back if any other window covers it: a chest opening late in a shared world used to hide it for good.
 
 `src/rescue.js`, with `down`, `lift` and `raise` in `server/room.js`. In a shared world, somebody who runs out of health with a team mate still standing goes down instead of dying: 90 seconds, 45 if another player did it. A team mate beside them holds the use key for four seconds with a bandage, their own or the fallen one's. They get up with 35 health and everything they carried. The clock stops while somebody is binding. Beasts and blows leave the fallen alone. Alone, in deep water, aboard a ship, or with nobody in the team standing, death is as before. Leaving the world or closing the page while down counts as dying. Hrolf gives two bandages with the bow and sells them.
+
+## Posts and beams, 0.38.1
+
+Both now keep to the 3 m grid the walls use. Posts stand on the joints where squares meet, on top of wall ends, and under beam ends where there is ground. Beams are 3 m, joint to joint, and start from a post, a wall or another beam, straight on or square off; R goes through the ways one can run. They were 3.2 m long in steps of 2.8 m, from posts 10 cm inside the corner. Posts placed before this count as standing on their corner (`joint` in `src/build.js`); beams placed before stay where they are.
