@@ -35,7 +35,7 @@
 | The server on Patch decides everything shared, not one player's computer | Nothing can be copied by accident, and the world survives anyone leaving | `server/room.js` |
 | Together, the clock and weather can't be skipped; sleeping rests you but the night goes on | Others are awake | `src/online.js` |
 | Wolves, deer, trading, favours and the old chests at sites are each player's own for now | Next stage | `src/online.js` |
-| A shared world closes a day after the last player leaves | The longest Patch keeps an empty room | `KEEP` in `server/proto.js` |
+| A shared world is kept in the game's shared data, and a room is only its doorway | Rooms end a day after they empty and with every release, which wiped people's worlds |
 | Raids are allowed, but declared: 3 minutes' warning, 20 minutes long, only while a defender is in the world, never more than about two to one | The owner chose raiding. Losing a home while asleep is what makes people quit games like this | `RAID` and `raid` in `server/` |
 | Raiders carry off at most half of each stack, broken pieces go back up free, then two hours' peace | A raid should hurt, not end someone's game | `share`, `rebuild` |
 | Newcomers have 20 minutes' protection; the landing, market and people's homes are common ground | A place to start and to trade | `SAFE` |

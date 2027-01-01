@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.36.1. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.37.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -257,3 +257,9 @@ Who can fight whom goes by level, raids by the strongest in each team, and quick
 ## Ship speeds, 0.36.1
 
 Oars now go as fast as half sail did, and full sail is about 35% faster. Half sail stays at 60% of full. Running aground costs the same as it did before. Top speeds in m/s, oars / half / full, before wind and skills: small boat 4.3 / 5.8 / 9.7, longship 6.9 / 9.3 / 15.5, warship 7.6 / 10.2 / 17, rowing boat 3.8. Straight into the wind, oars beat half sail.
+
+## Worlds that last, and the purse, 0.37.0
+
+- Shared worlds are permanent, with a name, a maker and a lasting code. See docs/TOGETHER.md. Worlds from before 0.37 lived only in their rooms and could not be brought over; what a player carried comes along to the first lasting world they enter.
+- The list of worlds shows who is inside each open one and their levels.
+- Silver and gold are in a purse, not in pack slots, so a full pack no longer turns money away. One gold is 100 silver; a purse holds 1,000,000 silver's worth in all. Gold comes from hidden chests from level 120, one piece from the strongest of the dead, and the money changer at the scales in Old Harbour. Paying with gold gives change.

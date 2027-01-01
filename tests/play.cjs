@@ -3,13 +3,13 @@ const { chromium } = require('playwright'); const part = process.argv[2], url = 
 const H = `window.T={};{const g=vs.game;T.g=g;T.I=g.input;T.step=vs.step;
 T.tap=(a,s=.1)=>{T.I.hit[a]=1;vs.step(s)};
 T.hold=(o,s)=>{const d=T.I.down;for(const k of o)d[k]=1;vs.step(s);for(const k of o)d[k]=0};
-T.n=id=>g.inv.slots.reduce((a,x)=>a+(x&&x.id===id?x.n:0),0);
+T.n=id=>vs.Inv.count(g.inv,id);
 T.at=(x,y,z)=>{const p=g.p,dx=x-p.x,dy=y-(p.y+1.62),dz=z-p.z;g.yaw=Math.atan2(dx,dz);g.pitch=Math.atan2(dy,Math.hypot(dx,dz))};
 T.near=(t,R=400,f=()=>true)=>{let b=null,bd=1e9;g.flora.query(g.p.x,g.p.z,R,(o,d)=>{if(o.t===t&&!o.gone&&d<bd&&f(o)){bd=d;b=o}});return b};
 T.put=(x,z)=>{const p=g.p;p.x=x;p.z=z;p.y=g.floorAt(x,z,900);p.vx=p.vy=p.vz=0;vs.step(.1)};
 T.to=(o,d=1.7)=>{for(let i=0;i<12;i++){const a=i/12*6.283,x=o.x+Math.sin(a)*(d+(o.t<5&&o.t>2?o.s:0)),z=o.z+Math.cos(a)*(d+(o.t<5&&o.t>2?o.s:0)),h=g.floorAt(x,z,900);if(Math.abs(h-o.y)<1.2){const q=g.push(x,z,.34,h,1.75);if(Math.hypot(q.x-x,q.z-z)<.02){T.put(x,z);T.at(o.x,o.y+(o.t<3?1.4:.3),o.z);vs.step(.1);return}}}T.put(o.x+d,o.z);T.at(o.x,o.y+.3,o.z);vs.step(.1)};
 T.ok=(c,m)=>{if(!c)throw new Error('FAILED: '+m)};T.quiet=()=>{g.animals.forEach(a=>a.remove());g.animals=[];g.spawn=()=>{}};
-T.total=id=>[g.inv,...[...g.pieces.values(),...g.boats.values(),...g.bags.values()].map(x=>x.inv).filter(Boolean),...g.caches.values()].reduce((a,v)=>a+v.slots.reduce((b,s)=>b+(s&&s.id===id?s.n:0),0),0);
+T.total=id=>[g.inv,...[...g.pieces.values(),...g.boats.values(),...g.bags.values()].map(x=>x.inv).filter(Boolean),...g.caches.values()].reduce((a,v)=>a+vs.Inv.count(v,id),0);
 T.place=(k,x,y,z,turn=0)=>{g.startBuild(k);T.at(x,y,z);g.build.turn=turn;vs.step(.4);T.why=g.build?JSON.stringify([g.plan().why,T.n('wood'),g.p.x-x,g.p.z-z]):'none';const r=g.build&&g.confirm();g.stopBuild();vs.step(.4);return r};
 T.flat=()=>{const p=g.p;for(let r=0;r<260;r+=6)for(let i=0;i<20;i++){const a=i/20*6.283,x=p.x+Math.sin(a)*r,z=p.z+Math.cos(a)*r;const q={x,z,y:g.floorAt(x,z,900)+.25,yaw:0};if(g.floorAt(x,z,900)>1.8&&!g.footing(q)&&!g.footing({...q,z:z+3})){T.put(x,z-4.2);return q}}throw new Error('no flat ground')};
 T.house=()=>{g.inv.slots.fill(null);for(const[i,n]of[['wood',40],['wood',40],['stone',30],['wood',40]])g.give(i,n,1);const q=T.flat();const f=T.place('foundation',q.x,q.y-.2,q.z);T.ok(f,'foundation');const R=(a,b)=>{const s=Math.sin(f.yaw),c=Math.cos(f.yaw);return[f.x+a*c+b*s,f.z-a*s+b*c]};T.R=R;const W=[];

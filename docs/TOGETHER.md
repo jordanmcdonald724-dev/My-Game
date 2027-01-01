@@ -1,6 +1,6 @@
 # Playing together
 
-Early test, 0.36.1. **Title screen, Play together**: join a world, start a private one, or type a code. **T** opens teams and invites. **X** points something out to your team.
+Early test, 0.37.0. **Title screen, Play together**: your worlds, every open world with who is inside, a button to start one, and a box for a code. **T** opens teams and invites. **X** points something out to your team.
 
 ## What is shared
 
@@ -22,7 +22,7 @@ Teams can fight anywhere but common ground, if their levels are close enough.
 
 **Where levels are kept.** Each page tells the server its level, and the server keeps the highest it ever heard (`lv.<player>` in the game's shared data, from level 25), so nobody can come back as a beginner. Somebody who alters their own page can still lie the first time they are ever seen.
 
-**Joining.** "Join a world" takes the fullest open world whose middle level is near yours, or else any with room, and puts you in a team near your level. Joining by code or link keeps friends together whatever their levels.
+**Joining.** The list shows every open world, whatever the levels inside. "Find me a world" takes the fullest one near your level, then any with people, then one that is resting, and only then makes a new one. A private world is off the list; its code still works.
  To break into a home, a team declares a raid from the team screen (**T**).
 
 | Step | |
@@ -35,7 +35,11 @@ Teams can fight anywhere but common ground, if their levels are close enough.
 
 ## Limits
 
-64 players, 12 in a team. 330 building pieces, 20 chests and 14 boats for a team; 2,600 pieces in a world. A world stays a day after the last player leaves, then it is gone.
+64 players, 12 in a team. 330 building pieces, 20 chests and 14 boats for a team; 2,600 pieces in a world. A world has no end: it stays until its maker removes it. A player can make five.
+
+## Worlds that last
+
+A Patch room closes soon after it empties, and a new version of the game cannot enter an old room. So a room is only a doorway. `server/worlds.js` keeps the world itself in the game's shared data, under a code that never changes: saved every 30 seconds and when the last player leaves, in two copies that take turns. One room holds a world at a time; a second is sent to the first, and takes over only after 80 seconds of silence. Time stands still while a world is empty. Each player's pack and place are kept in their browser and, signed in, with their Patch account (`src/lobby.js`).
 
 ## Checked
 
@@ -52,4 +56,3 @@ Teams can fight anywhere but common ground, if their levels are close enough.
 ## Next
 
 2. Trading and favours that work for a team.
-3. Worlds that last longer than a day.
