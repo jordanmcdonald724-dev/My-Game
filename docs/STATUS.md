@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.34.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.35.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -234,3 +234,12 @@ Who can fight whom goes by level, raids by the strongest in each team, and quick
 - **Map**: zoom with the wheel, pinch, buttons or triggers; drag or right stick to move. `public/data/map-big.webp` is baked by `tools/map.cjs` and loaded when the map is first opened.
 - **Horse** (`tools/horse.py`, `public/models/horse.glb`): the body and legs are now the CC0 horse of Patch's library, because the owner's model was one still shape in mid-gallop with legs of unequal length, and its front legs never bent well. Saddle, bridle, tail, three coats, grazing and the gallop were made here. Walk, trot and gallop all run off one stride, so gaits blend and hoof sounds land with the feet. Loose horses wear no saddle. The files are free to share, so they are in git.
 - **Aboard**: riders and sailors are placed after their horse or ship has moved (`seated` in `src/game.js`). Before, they were drawn a frame behind it.
+
+## Draugr, 0.35.0
+
+- The first mythical creature (`src/draugr.js`). This ends the old rule that nothing in the game goes beyond the possible. They are still kept plain: a body, old iron, no spells.
+- **Sleepers** lie in the four dry hidden chambers (H1, H2, H5, H6) and get up when somebody comes within about five metres, half that if crouching. 150 health, 24 a blow. They stay in their chamber and go back to bed. Once laid to rest they are gone for five days, like the chest beside them.
+- **The Eighth** gets up at the blank stone in the Burial Clearing after dark and goes back under at dawn. 520 health against one, 60% more for each further player near when he rises. He rests three nights.
+- **The fight**: slow, long wind-up, a rush now and then. Iron bites in full, stone and wood half, arrows a third. A torch held towards him slows his attacks; a blow with one burns him. He falls and gets up at half health, twice, unless his head is taken or he is burnt.
+- **Rewards are different, not stronger**: grave iron makes a barrow blade (an iron sword's damage and reach, almost three times the wear, and half as much again against the dead only). The Ring of the Eighth lets its owner see in the dark. Neither changes a blow between players.
+- Shared worlds use the same rules as raiders: one page runs him, the server passes blows on and remembers who is at rest. `play.cjs dead`, `together.cjs` with `PART=dead`.
