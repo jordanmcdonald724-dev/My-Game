@@ -20,7 +20,7 @@ export async function loadWorld(onProgress) {
   for (let c = 0; c < 8; c++) { const C = c < 4 ? C1 : C2, o = c & 3, w = NB * 4; for (let j = 0, k = 8 + nb * (2 + c), i = o; j < NB; j++) for (let x = 0; x < NB; x++, i += 4, k++) C[i] = B[k] + (x && j ? C[i - w] + C[i - 4] - C[i - w - 4] : x ? C[i - 4] : j ? C[i - w] : 0); }
   H = refine(h16); reshape(); wooded(); const n2 = N * N; await new Promise(r => setTimeout(r));
   onProgress?.(0.5);
-  const t = (d, f, type, filter, mip, n = N) => { const x = new THREE.DataTexture(d, n, n, f, type); x.magFilter = filter; x.minFilter = mip ? THREE.LinearMipmapLinearFilter : filter; x.generateMipmaps = !!mip; x.anisotropy = mip ? 4 : 1; x.needsUpdate = true; return x; };
+  const t = (d, f, type, filter, mip, n = N) => { const x = new THREE.DataTexture(d, n, n, f, type); x.magFilter = filter; x.minFilter = mip ? THREE.LinearMipmapLinearFilter : filter; x.generateMipmaps = !!mip; x.anisotropy = 1; x.needsUpdate = true; return x; };
   tex.height = t(H, THREE.RedFormat, THREE.FloatType, THREE.NearestFilter);
   const nm = new Uint8Array(n2 * 4), OLD = H.slice(); for (const c of CAVES) for (let j = 0; j < c.n; j++) for (let i = 0; i < c.n; i++) OLD[(j + c.j0) * N + i + c.i0] = c.old[j * c.n + i]; // light and shade as the hill was
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {

@@ -1,4 +1,4 @@
-import { FILLETS } from './folk.js'; import { TOWNS } from './cities.js';
+import { MORE } from './wilds.js'; import { FILLETS } from './folk.js'; import { TOWNS } from './cities.js';
 // Definitions and tuning. Change numbers here; ids are saved, so never rename an id.
 export const TUNE = { fetchHorse: 3,
   dodge: { speed: 8.8, time: .27, safe: .34, wait: .75, cost: 15 }, walk: 3.4, sprint: 6.2, swim: 2.1, jump: 5.4, gravity: 15, stepUp: .55, maxSlope: 1.25,
@@ -79,16 +79,16 @@ export const VESSELS = {
   faering: { name: 'Small boat', cost: { planks: 24, rope: 6, sailcloth: 2 }, d: 'Four oars and a small sail. Holds 12 stacks.', cargo: 12, needs: 'boat', why: 'look over the damaged boat at the Fishing Hamlet' },
   longship: { name: 'Longship', cost: { planks: 80, hardwood: 24, nails: 60, rope: 16, sailcloth: 8 }, d: 'Twenty-three metres. Fast, steady, room for six, and holds 48 stacks.', cargo: 48 },
   warship: { name: 'Warship', cost: { planks: 160, hardwood: 48, nails: 120, rope: 30, sailcloth: 16 }, d: 'Thirty-four metres, shields along both sides. The fastest ship under sail, with room for a whole team of twelve and 72 stacks.', cargo: 72 } };
-export const WOLF = { hp: 60, dmg: 11, aware: 17, leash: 55, speed: 6.6, windup: .5, recover: 1.1, range: 1.9, meat: 2, respawnDays: 3 };
+export const WOLF = { hp: 60, dmg: 11, aware: 17, leash: 55, speed: 6.6, windup: .5, recover: 1.1, range: 1.9, meat: 2, respawnDays: 1 };
 // Stands its ground: a warning, then one straight charge at a time. Back off while it warns and it lets you go
 // The great cats of the highlands: rare, quiet, and worth going round
 export const CAT = { hp: 150, dmg: 26, aware: 21, leash: 62, speed: 7.9, windup: .42, recover: 1.25, range: 2.5, meat: 4 };
-export const CATS = [[-250, -1780, 1], [760, -1700, 1], [120, -2060, 1], [1180, -1960, 1], [-1000, -2040, 1], [1560, -1420, 1]];
+export const CATS = [[-250, -1780, 1], [760, -1700, 1], [120, -2060, 1], [1180, -1960, 1], [-1000, -2040, 1], [1560, -1420, 1], ...MORE.cat];
 export const BOAR = { hp: 75, dmg: 19, aware: 12, leash: 34, speed: 8.6, warn: 1.7, windup: .65, run: 1.35, recover: 1.7, meat: 4 };
-export const SOUNDERS = [[-820, 330, 1], [330, 560, 2], [1130, -420, 2], [-1420, 430, 2], [-1500, -400, 1], [520, -760, 2], [1640, 260, 2], [-1980, 1130, 1]];
+export const SOUNDERS = [[-820, 330, 1], [330, 560, 2], [1130, -420, 2], [-1420, 430, 2], [-1500, -400, 1], [520, -760, 2], [1640, 260, 2], [-1980, 1130, 1], ...MORE.boar];
 // Hand-placed wolf encounters [x, z, how many]. None within 250 m of the first home site.
-export const PACKS = [[-1640, 1180, 2], [-420, 180, 2], [900, 300, 3], [1900, -250, 2], [-1900, -900, 2], [-1200, -980, 2], [300, -1350, 2], [1550, 820, 1], [560, -260, 2]];
-export const HERDS = [[-520, 380, 3], [-900, -200, 4], [-1548, -1230, 3], [700, -200, 3], [1400, -900, 3], [-800, -1000, 4]];
+export const PACKS = [[-1640, 1180, 2], [-420, 180, 2], [900, 300, 3], [1900, -250, 2], [-1900, -900, 2], [-1200, -980, 2], [300, -1350, 2], [1799, 923, 2], [560, -260, 2], ...MORE.wolf];
+export const HERDS = [[-520, 380, 3], [-900, -200, 4], [-1548, -1230, 3], [700, -200, 3], [1400, -900, 3], [-800, -1000, 4], ...MORE.deer];
 export const REGIONS = [['Southern Bay', -380, 720, 330], ['Western Lowlands', -1080, -780, 520], ['Eastern Forest', 1040, -440, 560], ['Northern Highlands', 60, -1800, 640], ['Central Fjord', 96, -480, 260], ['Quarry Isle', -1748, 1232, 380], ['Watchtower Isle', -988, 1652, 300], ['Stronghold Isle', 2212, 804, 320], ['Twin Skerries', 1240, 1700, 360], ['Heron Isle', -2132, 40, 220]];
 export const REPAIR = { wood: 16, rope: 4 }; // the damaged boat at the Fishing Hamlet
 // The 24 major sites of the production brief, four to a region, plus minor ruins. Ids are saved: never rename one.

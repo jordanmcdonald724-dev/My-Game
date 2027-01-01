@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.35.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.36.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -243,3 +243,13 @@ Who can fight whom goes by level, raids by the strongest in each team, and quick
 - **The fight**: slow, long wind-up, a rush now and then. Iron bites in full, stone and wood half, arrows a third. A torch held towards him slows his attacks; a blow with one burns him. He falls and gets up at half health, twice, unless his head is taken or he is burnt.
 - **Rewards are different, not stronger**: grave iron makes a barrow blade (an iron sword's damage and reach, almost three times the wear, and half as much again against the dead only). The Ring of the Eighth lets its owner see in the dark. Neither changes a blow between players.
 - Shared worlds use the same rules as raiders: one page runs him, the server passes blows on and remembers who is at rest. `play.cjs dead`, `together.cjs` with `PART=dead`.
+
+## Speed, staff, menus, animals, rain and collisions, 0.36.0
+
+- **Speed.** The cause was the weight of the world, not one release. Everything that stands still is now drawn by material (`src/batch.js`): Old Harbour went from about 1,870 draws a picture to about 530, a forest from 950 to 250, and processor time fell by about 40%. Grass, trees and cave insides out of sight are not worked out. Shadows take only what is near (`src/shade.js`) and are redrawn every second picture. People and beasts get simpler shapes from 17 m (`src/thin.js`). The ground's shader reads its noise from one small picture and is drawn last.
+- **Graphics setting** (`src/perf.js`): low, medium, high, or automatic. Automatic knows shared-memory laptop chips and starts them on low. Each level has a budget of pixels. While playing, pixels and detail go down when the frame rate drops below 48 and come back when there is room. Measured in software drawing only, never on a real laptop.
+- **Staff** (`src/staff.js`, `staff` in `server/room.js`). The development tools show only to the owner, admins and moderators. The owner claims once with a code kept in the game's private shared data (`claim`), by clicking the word Credits five times. The server checks Patch's own player id. `?dev` works on localhost only. This hides the tools; it cannot stop somebody who rewrites the page on their own computer, because packs are still trusted to the page.
+- **Menus.** Back returns to the page you came from, nothing in the main menu closes onto nothing, a page that fails falls back to the menu, and joining a world can be cancelled. A test walks every page and leaves it by button, Esc and controller.
+- **Wild animals** (`src/wilds.js`, made by `tools/wilds.cjs`): 57 became about 340, placed by habitat, back after one day instead of three. One wolf pack had been standing in the sea.
+- **Rain** no longer puts out fires under a roof, in your houses or the coast's, and does not fall on you indoors.
+- **Collisions** (`src/solid.js`, `src/bumps.js` made by `tools/solids.cjs`): about 4,400 small solid parts, and the player no longer walks through people, beasts, horses, ships or boulders. Other players can still be walked through, so nobody can be boxed in.

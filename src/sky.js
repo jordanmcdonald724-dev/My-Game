@@ -8,7 +8,7 @@ const C = (h) => new THREE.Color(h);
 const K = [ // sun elevation, zenith, horizon, sun light, sun strength, ambient
   [-.3, C(0x070d1e), C(0x16233a), C(0x8fb0e8), .55, .55], [-.06, C(0x18264a), C(0x55506a), C(0xa08cb0), .4, .75], [.04, C(0x2f5188), C(0xe8976a), C(0xff9a55), 1.5, 1.0], [.2, C(0x3a74b8), C(0xd9cdb8), C(0xffd2a0), 2.9, 1.35], [.55, C(0x2f6fbe), C(0xb4cfe2), C(0xfff0dc), 3.7, 1.6], [1, C(0x2a68ba), C(0xaccbe2), C(0xfff5e8), 3.9, 1.65]];
 export function createSky(scene, shared, low) {
-  const u = Object.assign(shared, { zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, sunCol: { value: new THREE.Color() }, night: { value: 0 }, cloud: { value: .3 } });
+  const u = Object.assign(shared, { roof: { value: 0 }, zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, sunCol: { value: new THREE.Color() }, night: { value: 0 }, cloud: { value: .3 } });
   const uni = { uZenith: u.zenith, uHorizon: u.horizon, uSunCol: u.sunCol, uSunDir: u.sunDir, uNight: u.night, uCloud: u.cloud, uTime: u.time };
   const dome = new THREE.Mesh(new THREE.SphereGeometry(5500, 40, 24), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, uniforms: uni, vertexShader: 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position=p.xyww; }',
@@ -28,15 +28,15 @@ void main(){ vec3 d=normalize(vD); vec3 c=skyBase(d);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }` }));
-  dome.frustumCulled = false; dome.renderOrder = -10; scene.add(dome);
+  dome.frustumCulled = false; dome.renderOrder = 9; /* behind everything, so last of what is solid: only where nothing else is */ scene.add(dome);
   const sun = new THREE.DirectionalLight(0xffffff, 3); sun.castShadow = true; const S = low ? 1024 : 2048; sun.shadow.mapSize.set(S, S); const R = low ? 45 : 62; Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 420 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .12; scene.add(sun, sun.target);
   const hemi = new THREE.HemisphereLight(0xffffff, 0x554433, 1.5); scene.add(hemi);
   scene.fog = new THREE.FogExp2(0xaaccee, .0005);
   // rain / snow streaks round the camera
   const RN = 1600, rp = new Float32Array(RN * 6); for (let i = 0; i < RN; i++) { const x = Math.random() * 40 - 20, y = Math.random() * 24, z = Math.random() * 40 - 20; rp.set([x, y, z, x, y + .5, z], i * 6); }
   const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(rp, 3)); rg.setAttribute('aEnd', new THREE.BufferAttribute(new Float32Array(RN * 2).map((_, i) => i % 2), 1));
-  const rainU = { uTime: u.time, uAmt: { value: 0 }, uCam: { value: new THREE.Vector3() }, uCol: { value: new THREE.Color(0xbfd0e0) }, uSnow: { value: 0 }, uWind: u.wind };
-  const rain = new THREE.LineSegments(rg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: rainU, vertexShader: `attribute float aEnd; uniform float uTime,uSnow; uniform vec3 uCam; uniform vec2 uWind; varying float vA; void main(){ vec3 p=position; float sp=mix(19.,2.6,uSnow); float len=mix(1.,.09,uSnow); p.y-=aEnd*.5*(1.-len); vec2 w=uWind*mix(.35,.8,uSnow); p.y-=uTime*sp; p.xz+=w*uTime; p.xz+=vec2(sin(uTime+position.x*3.),cos(uTime*.8+position.z*3.))*.4*uSnow; vec3 b=vec3(40.,24.,40.); vec3 base=position; base.y-=aEnd*.5; vec3 rel=vec3(p.x,p.y-aEnd*.5*len,p.z)-uCam; vec3 m=mod(rel+b*.5,b)-b*.5; p=uCam+m; p.y+=aEnd*.5*len; p.xz-=w/sp*aEnd*.5*len; vA=1.-length(m)/22.; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`, fragmentShader: 'uniform vec3 uCol; uniform float uAmt; varying float vA; void main(){ gl_FragColor=vec4(uCol,clamp(vA,0.,1.)*uAmt); }' })); rain.frustumCulled = false; rain.visible = false; rain.renderOrder = 6; scene.add(rain);
+  const rainU = { uTime: u.time, uAmt: { value: 0 }, uCam: { value: new THREE.Vector3() }, uCol: { value: new THREE.Color(0xbfd0e0) }, uSnow: { value: 0 }, uWind: u.wind, uRoof: u.roof };
+  const rain = new THREE.LineSegments(rg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: rainU, vertexShader: `attribute float aEnd; uniform float uTime,uSnow,uRoof; uniform vec3 uCam; uniform vec2 uWind; varying float vA; void main(){ vec3 p=position; float sp=mix(19.,2.6,uSnow); float len=mix(1.,.09,uSnow); p.y-=aEnd*.5*(1.-len); vec2 w=uWind*mix(.35,.8,uSnow); p.y-=uTime*sp; p.xz+=w*uTime; p.xz+=vec2(sin(uTime+position.x*3.),cos(uTime*.8+position.z*3.))*.4*uSnow; vec3 b=vec3(40.,24.,40.); vec3 base=position; base.y-=aEnd*.5; vec3 rel=vec3(p.x,p.y-aEnd*.5*len,p.z)-uCam; vec3 m=mod(rel+b*.5,b)-b*.5; p=uCam+m; p.y+=aEnd*.5*len; p.xz-=w/sp*aEnd*.5*len; vA=1.-length(m)/22.; vA*=mix(1.,smoothstep(3.6,4.6,length(m.xz)),uRoof); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`, fragmentShader: 'uniform vec3 uCol; uniform float uAmt; varying float vA; void main(){ gl_FragColor=vec4(uCol,clamp(vA,0.,1.)*uAmt); }' })); rain.frustumCulled = false; rain.visible = false; rain.renderOrder = 6; scene.add(rain);
   const st = { time: 8.2, day: 1, storm: 0, stormT: 0, fogT: 0, fog: 0, next: 140, windA: .7, windT: .7, windS: 7, windST: 7, rain: 0, snow: 0 }, tmp = new THREE.Vector3(), a = C(0), grey = C(0);
   function update(dt, focus, cam, alt) {
     st.time += dt / (st.time > 5.5 && st.time < 19.5 ? 34 * 60 / 14 : 14 * 60 / 10); if (st.time >= 24) { st.time -= 24; st.day++; } // 34 minutes of light, 14 of dark
