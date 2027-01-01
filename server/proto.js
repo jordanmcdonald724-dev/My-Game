@@ -1,5 +1,7 @@
 // Shared by the game's pages and its server on Patch: limits, teams and the small binary updates.
 export const MAX = 64, TEAM_FULL = 12, TEAM_GOAL = 8, NEAR = 420, KEEP = 5; // minutes an empty room waits. The world itself is kept for good (worlds.js)
+// A fallen team mate: seconds to reach them, fewer when another player did it, seconds of holding, and the health they get up with
+export const RESCUE = { time: 90, foe: 45, hold: 4, hp: 35 };
 export const TEAMS = [['Raven', 0x3a4a63], ['Bear', 0x7a3b26], ['Elk', 0x4f6138], ['Wolf', 0x7c7f86], ['Boar', 0x8a6a2c], ['Seal', 0x2f6a6e], ['Eagle', 0xa89a7a], ['Fox', 0xa8552a]];
 export const LIMIT = { pieces: 2600, teamPieces: 330, teamChests: 20, gone: 3500, bags: 250, boats: 120, teamBoats: 14, teamHorses: 12 }, MOUNTS = { horse_bay: 8, horse_grey: 14, horse_pied: 8 }; // horses, and the stacks their saddlebags hold
 export const KINDS = ['foundation', 'floor', 'stairs', 'wall', 'halfwall', 'window', 'doorway', 'door', 'roof', 'ridge', 'post', 'beam', 'ladder', 'paling', 'gate', 'torch', 'net', 'gable', 'campfire', 'chest', 'workbench', 'bed', 'stockade', 'stockgate', 'kiln', 'forge', 'tanning', 'carpenter', 'sailmaker', 'dock', 'moorpost', 'shipyard'], BOATS = { faering: 12, longship: 48, rowboat: 6, warship: 72 }, SEATS = { faering: 3, longship: 6, rowboat: 3, warship: 12 };

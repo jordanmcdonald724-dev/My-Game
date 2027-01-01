@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.37.1. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.38.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -269,3 +269,9 @@ Oars now go as fast as half sail did, and full sail is about 35% faster. Half sa
 Hrolf gives the torch for the five sticks and a bow with twenty arrows for the six stones, so his next wish, two hides, can be done. Whoever was already past the stones gets the bow when they next speak to him. He sells arrows. While somebody waits for hides, meat or dead wolves, the map and compass mark the nearest places to find them. 26 more groups of boar, four of them 300 to 500 m from the landing.
 
 Finding people, also 0.37.1: `src/guide.js` decides who you have a reason to see (the goal's person, whoever is waiting to pay you, and anybody whose name you heard in talk and have not met). They show on the map, the compass and as pointers on screen (Settings, Accessibility). Traders and stables are on the map from the start, with names over their heads close by. `src/signs.js` puts 16 signposts where roads meet; each arm follows the road net, so a changed road changes its signs.
+
+## Getting a team mate back up, 0.38.0
+
+The death screen fills the window, says what happened and where your things are, and offers your own bed, else a team bed, and the landing beach. It wakes you by itself after 45 seconds. `deathWatch` puts it back if any other window covers it: a chest opening late in a shared world used to hide it for good.
+
+`src/rescue.js`, with `down`, `lift` and `raise` in `server/room.js`. In a shared world, somebody who runs out of health with a team mate still standing goes down instead of dying: 90 seconds, 45 if another player did it. A team mate beside them holds the use key for four seconds with a bandage, their own or the fallen one's. They get up with 35 health and everything they carried. The clock stops while somebody is binding. Beasts and blows leave the fallen alone. Alone, in deep water, aboard a ship, or with nobody in the team standing, death is as before. Leaving the world or closing the page while down counts as dying. Hrolf gives two bandages with the bow and sells them.

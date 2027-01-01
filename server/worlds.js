@@ -13,7 +13,7 @@ const on = m => Object.entries(m.P).filter(([, p]) => p.on), sec = (room, m) => 
 const mid = m => { const L = on(m).map(([, p]) => p.lv || 1).sort((a, b) => a - b); return L[L.length >> 1] || 0; };
 
 // Everything worth keeping, with nobody in it
-export function packWorld(room, m) { const o = { sec: sec(room, m), own: m.w.own }; for (const k of KEPT) if (m[k] !== undefined) o[k] = m[k]; o.P = {}; for (const id in m.P) { const { on: _, told, ...p } = m.P[id]; o.P[id] = p; } o.boats = {}; for (const b in m.boats) o.boats[b] = { ...m.boats[b], h: null, r: [] }; o.box = {}; for (const c in m.box) if (m.box[c].s?.some(Boolean)) o.box[c] = { s: m.box[c].s, by: null }; return JSON.stringify(o); }
+export function packWorld(room, m) { const o = { sec: sec(room, m), own: m.w.own }; for (const k of KEPT) if (m[k] !== undefined) o[k] = m[k]; o.P = {}; for (const id in m.P) { const { on: _, told, fell, lift, ...p } = m.P[id]; o.P[id] = p; } o.boats = {}; for (const b in m.boats) o.boats[b] = { ...m.boats[b], h: null, r: [] }; o.box = {}; for (const c in m.box) if (m.box[c].s?.some(Boolean)) o.box[c] = { s: m.box[c].s, by: null }; return JSON.stringify(o); }
 // Time stands still in an empty world: nothing burns down or wears off while nobody is there
 export function unpackWorld(room, m, text) { const o = JSON.parse(text); for (const k of KEPT) if (o[k] !== undefined) m[k] = o[k]; m.raids = []; m.vh = {}; m.P = o.P || {}; for (const id in m.P) m.P[id].on = 0; m.t0 = room.now() - (o.sec || 0) * 1000; m.w.own = o.own; }
 
