@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.47.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.48.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -353,3 +353,14 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - Pay for everyday things now follows the level of the land, from 1 to 1.6 times (it was 1 to 1.5 by region). Raiders and draugr carry up to three times the silver. Nothing is locked, and beasts notice you from no further away than before.
 - All six hidden chambers have a guardian now. H3 and H4 are `late` in `BARROWS`, so that groups in saved shared worlds keep their numbers.
 - Fenrir and the Eighth keep their own strength. A wounded animal no longer changes health when another player's game takes it over (`part` in `src/mobs.js`). Test: `PART=danger`.
+
+## Weapons with a history, 0.48.0
+
+- **`src/gear.js`** holds the rules: five qualities, levels 1 to 250, marks, odds, and what the forge asks. A slot carries `g: [quality, level, look, marks, name]`, saved as the fourth item of a packed slot. Lists only ever grow, because saves hold letters and numbers out of them.
+- **`src/arms.js`** puts a weapon together from `public/models/bought/arms.glb` (88 parts, made by `tools/arms.py` from the owner's kit, with Norse guards and pommels added) and finishes it by quality with `public/arms/*.webp` (drawn by `tools/arms_skin.py`). Without the parts the older tools stand in.
+- **`src/armoury.js`** ties it in: finding, forging, Improve weapons at any forge, what others see in your hands (`hold`). New kinds: war axe, iron mace, iron dagger.
+- Raiders hold the weapon they drop (about one in three). Draugr 60%. The Eighth leaves Nameless and Fenrir leaves Fetterbreaker the first time. Hidden chests always hold one, old chests three in ten.
+- Anything without `g` becomes good quality at its owner's level the moment it is in a pack. Between players quality and level add no harm: the server goes by the kind of weapon only.
+- A raid used to strip a stolen stack down to name and number; `share` now keeps the rest.
+- Tests: `weapons:` in the folk part, `gear:` in core, `PART=gear` together.
+- Still to come from the same plan: armour qualities and places to wear things, taking a weapon apart for its own parts, selling weapons, weapon training.

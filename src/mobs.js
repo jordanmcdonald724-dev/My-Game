@@ -21,7 +21,7 @@ export const SharedMobs = Base => class extends Base {
   bite(p, n, who, from) { if (p.mate) this.net.send({ k: 'bite', to: p.id, n, w: who === 'A wolf' ? 1 : who === 'A boar' ? 2 : who === 'A mountain cat' ? 3 : who === 'A draugr' ? 4 : who === 'The Eighth' ? 5 : who === 'Fenrir' ? 6 : 0, x: from.x, z: from.z }); else super.bite(p, n, who, from); }
   spawn(day) { const N = this.net; if (N) { const p = this.p, t = this.clock; GROUPS.forEach((g, i) => { const d = Math.hypot(g.x - p.x, g.z - p.z), o = N.own[i]; if (o === N.me) { if (d > 235) { N.send({ k: 'mob', g: i, on: 0 }); N.own[i] = null; } } else if (d < 168 && t > (N.ask[i] || 0) && (!o || t - (N.heard[i] ?? (N.heard[i] = t)) > 4)) { N.ask[i] = t + 2; N.send({ k: 'mob', g: i, on: 1 }); } }); } super.spawn(day); }
   slain(a) { const N = this.net; if (!N) return super.slain(a); const [g, j] = BYKEY.get(a.key) || []; if (g === undefined) return super.slain(a); N.dead.set(a.key, this.sec() + 60); N.send({ k: 'mobdead', g, j, by: a.by || N.me, r: GROUPS[g].days * 2880 }); a.by = null; }
-  strikeMob(a, n, from, f = 0) { const [g, j] = BYKEY.get(a.key); this.net.send({ k: 'mobhit', g, j, n: Math.min(60, Math.round(n)), x: from.x, z: from.z, f }); }
+  strikeMob(a, n, from, f = 0) { const [g, j] = BYKEY.get(a.key); this.net.send({ k: 'mobhit', g, j, n: Math.min(260, Math.round(n)), x: from.x, z: from.z, f }); }
   shotMob(at, v, dmg) { if (this.net) this.net.send({ k: 'shot', a: at.map(e => Math.round(e * 100) / 100), v: v.map(e => Math.round(e * 100) / 100), n: dmg }); }
   bodyOf(g, j) { const key = GROUPS[g].tag + '.' + j; return this.animals.find(a => a.key === key); }
   hearMob(m) { const N = this.net; switch (m.k) {

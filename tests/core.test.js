@@ -83,3 +83,19 @@ test('danger by area: every old place has a level, regions get harder in order, 
   assert.equal(D.levelOf(-724, 692), 1); for (const T of [WOLF, BOAR, CAT]) { const a = D.grown(T, 1), b = D.grown(T, D.MOST); assert.equal(a.hp, T.hp); assert.equal(a.dmg, T.dmg); assert.ok(b.hp > T.hp * 1.8 && b.dmg <= 40, b.dmg); }
   for (const [x, z] of [...PACKS, ...SOUNDERS, ...CATS]) { const d = Math.hypot(x + 724, z - 692); if (d < 420) assert.ok(D.levelOf(x, z) <= 12, `${x},${z}`); }
   assert.equal(D.against(6, 1), 0); assert.equal(D.against(15, 1), 1); assert.equal(D.against(50, 1), 2); assert.equal(D.against(250, 200), 1); assert.ok(D.pays(1) === 1 && D.pays(250) === 1.6); });
+
+test('gear: quality, level and marks stay with a weapon wherever it goes, and the least of several is the one that is used up', async () => {
+  const G = await import('../src/gear.js'), I = await import('../src/inventory.js'), { ITEMS } = await import('../src/data.js'), { share } = await import('../server/proto.js');
+  const a = I.makeInv(6), b = I.makeInv(6), best = G.forgeGear('iron_sword', 4, 200, Math.random, 2), poor = G.forgeGear('iron_sword', 0, 5);
+  a.slots[0] = { id: 'iron_sword', n: 1, g: best, w: 700 }; a.slots[1] = { id: 'iron_sword', n: 1, g: poor };
+  const back = I.restore(JSON.parse(JSON.stringify(I.pack(a))), 6, ITEMS); assert.deepEqual(back.slots, a.slots);
+  assert.ok(I.place(a, 0, a, 1, ITEMS)); assert.deepEqual(a.slots[1].g, best); assert.deepEqual(a.slots[0].g, poor); assert.ok(I.transfer(a, 1, b, undefined, ITEMS)); assert.deepEqual(b.slots[0].g, best); assert.equal(b.slots[0].w, 700); assert.ok(I.transfer(b, 0, a, undefined, ITEMS));
+  assert.ok(I.remove(a, 'iron_sword', 1)); assert.deepEqual(a.slots.find(Boolean).g, best, 'the poor one went'); const t = I.takeSlot(a, a.slots.findIndex(Boolean)); assert.deepEqual(t.g, best); assert.ok(I.put(b, t, ITEMS)); assert.deepEqual(b.slots.find(Boolean).g, best);
+  assert.deepEqual(share([['iron_sword', 1, 30, best], ['wood', 9]])[0], [['iron_sword', 1, 30, best], ['wood', 5]], 'spoils keep what they are');
+  assert.equal(G.soundGear('wood', best), null); assert.equal(G.soundGear('iron_sword', [9, 1]), null); assert.equal(G.soundGear('iron_sword', [1, 9999]), null); assert.equal(G.soundGear('iron_sword', [1, 20, '167', 'kgb'])[3], ''); assert.equal(I.restore([['iron_sword', 1, 0, [7, 7]]], 2, ITEMS).slots[0].g, undefined); });
+test('gear: what it is worth never runs away from the land, and nobody gets ahead on a borrowed sword', async () => {
+  const G = await import('../src/gear.js'), { tougher, LEVELS } = await import('../src/danger.js'), { ITEMS } = await import('../src/data.js');
+  assert.ok(Math.abs(G.strength([4, 250], 250) - tougher(250)) < .03); assert.equal(G.strength([0, 1], 1), 1); assert.equal(G.strength([2, 250], 1), G.strength([2, 26], 1)); assert.equal(G.strength([2, 250], 225), G.strength([2, 250], 1000));
+  for (const id in G.KIND) for (let q = 0; q < 5; q++) { const g = G.forgeGear(id, q, 300); assert.equal(g[1], 250); assert.equal(g[3].length, G.MARKN[q], id + q); assert.deepEqual(G.soundGear(id, g), g); if (q < 3) { const n = G.refined(id, g); assert.equal(n[0], q + 1); assert.ok(n[3].startsWith(g[3]) && n[3].length === G.MARKN[q + 1]); } for (const c of [G.raiseCost(id, [q, 1, '---', ''], 250), G.refineCost(id, g), G.scrapOf(id, g)]) for (const k in c) assert.ok(ITEMS[k] && c[k] > 0, k); }
+  let top = 0, dry = 0, worst = 0; for (let i = 0; i < 40000; i++) { const q = G.findQuality(40, dry); if (q > 2) { worst = Math.max(worst, dry); dry = 0; top++; } else dry++; } assert.ok(worst < 90, 'longest wait ' + worst); assert.ok(top > 1200, top);
+  let hi = 0; for (let i = 0; i < 5000; i++) { assert.ok(G.madeQuality(9) < 3); if (G.madeQuality(20) === 3) hi++; if (G.findQuality(LEVELS.SB01) > 2) assert.fail('a master piece on the first beach'); } assert.ok(hi > 900); });

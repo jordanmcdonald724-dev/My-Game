@@ -30,7 +30,7 @@ const POSES = { ...MOVES,
 const KEYED = ['lean', 'l', 'lf', 'r', 'rf', 'tool', 'edge'];
 function keyed(M, t) { const K = M.keys; let i = 1; while (i < K.length - 1 && K[i][0] < t) i++; const [a, p] = K[i - 1], [b, q] = K[i], A = typeof p === 'string' ? POSES[p] : p, B = typeof q === 'string' ? POSES[q] : q, x = clamp((t - a) / (b - a)), hit = b > .44 && b < .5, e = hit ? x * x : ease(x), o = { low: (A.low || 0) * (1 - e) + (B.low || 0) * e }; for (const k of KEYED) if (A[k] && B[k]) o[k] = A[k].map((v, j) => v * (1 - e) + B[k][j] * e); else if (B[k]) o[k] = B[k]; return o; }
 // How a thing is carried: [fore-arm, where its head points]
-const CARRY = { spear: [[.0, -.15, .98], [.03, .99, .1]], ironspear: [[.0, -.15, .98], [.03, .99, .1]], torch: [[.05, .1, 1], [-.08, .97, .25]], rod: [[.05, -.1, 1], [.1, .75, .65]], ...Object.fromEntries(['axe', 'ironaxe', 'pick', 'ironpick', 'mallet', 'club'].map(k => [k, [[.14, .74, .64], [-.14, .5, -.85], [0, .8, .5]]])) }, CARRIED = [[.02, -.84, .55], [.05, -.35, .93]]; // long tools ride on the shoulder
+const CARRY = { spear: [[.0, -.15, .98], [.03, .99, .1]], ironspear: [[.0, -.15, .98], [.03, .99, .1]], torch: [[.05, .1, 1], [-.08, .97, .25]], rod: [[.05, -.1, 1], [.1, .75, .65]], ...Object.fromEntries(['axe', 'ironaxe', 'waraxe', 'pick', 'ironpick', 'mallet', 'club'].map(k => [k, [[.14, .74, .64], [-.14, .5, -.85], [0, .8, .5]]])) }, CARRIED = [[.02, -.84, .55], [.05, -.35, .93]]; // long tools ride on the shoulder
 const Y = V3(0, 1, 0), X = V3(1, 0, 0), ZA = V3(0, 0, 1), a1 = V3(), b1 = V3(), c1 = V3(), q1 = qn(), q2 = qn(), q3 = qn(), m4 = new THREE.Matrix4();
 export class Mover {
   constructor(p) { // what each bone looks like at rest, seen from the feet

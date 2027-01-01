@@ -1,5 +1,5 @@
 // The player's own person: a short list of numbers, chosen on the character screen, kept with the settings and sent to the others in a shared world.
-import * as THREE from 'three'; import { Person, loadPeople, spare, wool } from './person.js'; import { lendArms } from './hands.js'; import { toolMesh } from './viking.js'; import { AVATAR } from '../server/proto.js';
+import * as THREE from 'three'; import { Person, loadPeople, spare, wool } from './person.js'; import { lendArms } from './hands.js'; import { toolMesh } from './viking.js'; import { heldMesh } from './arms.js'; import { AVATAR } from '../server/proto.js';
 const C = L => L.map(([n, c]) => ({ n, c }));
 export const SKINS = C([['Pale', 0xffffff], ['Fair', 0xf6e0d2], ['Rosy', 0xf2cdbb], ['Warm', 0xe4b99c], ['Sunburnt', 0xd6a088], ['Tanned', 0xc79878], ['Brown', 0x9a7058], ['Dark', 0x6e4c3c]]);
 export const HAIRS = C([['Black', 0x211a17], ['Dark brown', 0x3a281c], ['Brown', 0x5a3a24], ['Chestnut', 0x7a4426], ['Red', 0x94451f], ['Copper', 0xa8622e], ['Sandy', 0x9a7848], ['Blond', 0xb89458], ['Fair', 0xc8b07e], ['Ash', 0x8a8074], ['Grey', 0x9a948a], ['White', 0xc4beb4]]);
@@ -26,7 +26,7 @@ export const anyone = () => tidy(AVATAR.map((n, i) => i === 10 && Math.random() 
 export class Hero {
   constructor(a) { this.p = new Person(castOf(a)); this.root = this.p.root; this.hand = new THREE.Group(); this.shield = toolMesh('shield'); this.shield.visible = false; this.root.add(this.hand, this.shield); this.kind = null; }
   get act() { return this.p.act; } play(a) { this.p.play(a === 'slash' ? 'chop' : a); }
-  hold(kind) { if (kind === this.kind) return; this.kind = kind; this.hand.clear(); if (kind) this.hand.add(toolMesh(kind)); }
+  hold(kind, s, b) { const k = (kind || '') + (s?.g ? s.id + s.g[0] + s.g[2] : ''), q = b?.g ? b.g[0] + b.g[2] : ''; if (k !== this.was) { this.was = k; this.kind = kind; this.hand.clear(); if (kind) this.hand.add(heldMesh(kind, s?.id, s?.g)); } if (q !== this.face && (q || this.face)) { this.face = q; const v = this.shield.visible; this.shield.clear(); this.shield.add(heldMesh('shield', 'shield', b?.g)); this.shield.visible = v; } }
   update(dt, s) { this.p.update(dt, { speed: s.speed || 0, side: s.side || 0, drawn: s.drawn, air: s.air, swim: s.swim, dead: s.dead, crouch: s.crouch, block: s.block, fish: s.fish, ride: s.ride, tool: this.kind || '', hand: this.hand, shield: this.shield, carry: s.carry }); }
   dispose() { this.root.removeFromParent(); this.p.dispose(); }
 }
