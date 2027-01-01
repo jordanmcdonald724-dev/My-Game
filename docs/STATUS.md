@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.33.1. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.34.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -139,7 +139,7 @@ The owner met a step of about three metres in the river behind the landing: the 
 
 ## The owner's animals at 0.20.0
 
-- `tools/beasts.py` prepares the farm animals and the great cat; `tools/horse.py` gives the horse a skeleton and its clips (Idle, Eat, Walk, Run). The results live in `public/models/bought/`, which git ignores because the repository is public. Without them the older hen and dog stand in, and there are no goats, ducks, horses or great cats.
+- `tools/beasts.py` prepares the farm animals and the great cat; the horse has been replaced since, see 0.34.0. The results live in `public/models/bought/`, which git ignores because the repository is public. Without them the older hen and dog stand in, and there are no goats, ducks or great cats.
 - Six mountain cats live in the highlands: 150 health, 26 a bite, one at a time.
 
 ## The armed woman, 0.21.0
@@ -149,7 +149,7 @@ Prepared by `tools/maiden.py` (34,000 triangles, 2.5 MB). Hood, mask and belt kn
 ## Horses, 0.22.0
 
 - `src/riding.js`: a `Steed` stands in the same list as the boats (`land: true`), so owning, sharing, saddlebags, saving and the network messages are the boats' own. `craft()` makes whichever a saved or received kind asks for. `game.afloat` is the boat when it is really a boat.
-- Three coats and prices in `HORSES` (`src/data.js`); saddlebag sizes in `MOUNTS` (`server/proto.js`). `tools/coats.py` paints the coats from the horse's own picture, by where each pixel lies on the horse.
+- Three coats and prices in `HORSES` (`src/data.js`); saddlebag sizes in `MOUNTS` (`server/proto.js`).
 - A stable (`stable` in `src/architecture.js`) and a keeper in each of the three towns. Fetching a horse to a stable costs 3 silver.
 
 ## The knight, the king and the beards, 0.23.0
@@ -226,3 +226,11 @@ Who can fight whom goes by level, raids by the strongest in each team, and quick
 - The server accepts a hull report from 45 m instead of 20, the distance from the capstan to the foot of the slip.
 
 0.33.1: the bridge to Old Harbour ran 12 m too far and ended half a metre in the air. It now stops at each bank, with a sloping way down to the road (`gangway` in `src/places.js`).
+
+## Movement, controls, the map and the horses, 0.34.0
+
+- **People** (`src/motion.js`, `src/motion-data.json`): recorded standing, walking and running, blended by speed, with the feet on the ground and the hips turned for walking sideways and backwards. Work and weapon moves go over the top. First person has sway, a landing dip and alternating fists. Twenty people cost under 0.2 ms a frame on the test machine.
+- **Controls** (`src/panels.js`): a keyboard tab and a controller tab. The controller drawing lights up as buttons are pressed, every button can be changed, and names follow the kind of controller (Xbox, PlayStation, Nintendo).
+- **Map**: zoom with the wheel, pinch, buttons or triggers; drag or right stick to move. `public/data/map-big.webp` is baked by `tools/map.cjs` and loaded when the map is first opened.
+- **Horse** (`tools/horse.py`, `public/models/horse.glb`): the body and legs are now the CC0 horse of Patch's library, because the owner's model was one still shape in mid-gallop with legs of unequal length, and its front legs never bent well. Saddle, bridle, tail, three coats, grazing and the gallop were made here. Walk, trot and gallop all run off one stride, so gaits blend and hoof sounds land with the feet. Loose horses wear no saddle. The files are free to share, so they are in git.
+- **Aboard**: riders and sailors are placed after their horse or ship has moved (`seated` in `src/game.js`). Before, they were drawn a frame behind it.

@@ -79,8 +79,14 @@ The fish models and their pictures come from a pack and a halibut model supplied
 
 ## Animals
 
-Goats, hens, ducks and dogs: Animated Animals - Free, by Natan. The horse, the mountain cat, the armed woman, the ranger, the men's harness and the women's plate armour were supplied by the game's owner. The skeleton and movements of the horse were made for this game. None of these files are in the public repository.
+Goats, hens, ducks and dogs: Animated Animals - Free, by Natan. The mountain cat, the armed woman, the ranger, the men's harness and the women's plate armour were supplied by the game's owner. None of these files are in the public repository.
 
 ## The knight
 
 The shapes were supplied by the game's owner and are not in the public repository. His pictures were painted for this game from CC0 materials: Chainmail 004 and Metal 004 by ambientCG, Brown Leather and Caban by Poly Haven, and a skin by MakeHuman.
+
+## Movement, and the horses
+
+- Animated knight in plate armour with 7 clips by Patch, made with anymove (mesh and motion generated with AI), CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). https://github.com/patch-gg/anymove (the movement only)
+- Animated woman in sportswear with 4 clips by Patch, made with anymove (mesh and motion generated with AI), CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). https://github.com/patch-gg/anymove (the movement only)
+- Animated horse with 5 clips by Patch, made with anymove (mesh and motion generated with AI), CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/). https://github.com/patch-gg/anymove (the horse and its walk and trot; the saddle, bridle, tail, coats, grazing and gallop were made for this game)

@@ -27,7 +27,7 @@ export class Hero {
   constructor(a) { this.p = new Person(castOf(a)); this.root = this.p.root; this.hand = new THREE.Group(); this.shield = toolMesh('shield'); this.shield.visible = false; this.root.add(this.hand, this.shield); this.kind = null; }
   get act() { return this.p.act; } play(a) { this.p.play(a === 'slash' ? 'chop' : a); }
   hold(kind) { if (kind === this.kind) return; this.kind = kind; this.hand.clear(); if (kind) this.hand.add(toolMesh(kind)); }
-  update(dt, s) { this.p.update(dt, { speed: s.speed || 0, air: s.air, swim: s.swim, dead: s.dead, crouch: s.crouch, block: s.block, fish: s.fish, ride: s.ride, tool: this.kind || '', hand: this.hand, shield: this.shield, carry: s.carry }); }
+  update(dt, s) { this.p.update(dt, { speed: s.speed || 0, side: s.side || 0, drawn: s.drawn, air: s.air, swim: s.swim, dead: s.dead, crouch: s.crouch, block: s.block, fish: s.fish, ride: s.ride, tool: this.kind || '', hand: this.hand, shield: this.shield, carry: s.carry }); }
   dispose() { this.root.removeFromParent(); this.p.dispose(); }
 }
 export const Avatars = Base => class extends Base {

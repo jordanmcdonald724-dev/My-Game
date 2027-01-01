@@ -72,7 +72,7 @@ export const PIECES = { // building pieces: cost, solid boxes [x, z, half width,
 export const HORSES = {
   horse_bay: { name: 'Bay', coat: 0, price: 90, fast: 11.2, stam: 100, d: 'Quiet and willing, dark in the legs and mane. Good for a first horse.' },
   horse_grey: { name: 'Dapple grey', coat: 1, price: 140, fast: 11.2, stam: 170, d: 'Goes on all day, and carries 14 stacks where the others carry 8.' },
-  horse_pied: { name: 'Piebald', coat: 2, price: 180, fast: 13.4, stam: 110, d: 'White with great dark patches. Nothing on four legs is faster.' } };
+  horse_pied: { name: 'Dun', coat: 2, price: 180, fast: 13.4, stam: 110, d: 'The colour of wet sand, dark at the mane and the legs. Nothing on four legs in these parts will catch this one' } };
 export const VESSELS = {
   rowboat: { name: 'Rowing boat', cost: { planks: 10, rope: 2 }, d: 'Two oars, no sail. Room for three and 6 stacks. For rivers, nets and short crossings.', cargo: 6 },
   faering: { name: 'Small boat', cost: { planks: 24, rope: 6, sailcloth: 2 }, d: 'Four oars and a small sail. Holds 12 stacks.', cargo: 12, needs: 'boat', why: 'look over the damaged boat at the Fishing Hamlet' },
