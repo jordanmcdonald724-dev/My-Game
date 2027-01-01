@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.38.1. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.38.2. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -279,3 +279,9 @@ The death screen fills the window, says what happened and where your things are,
 ## Posts and beams, 0.38.1
 
 Both now keep to the 3 m grid the walls use. Posts stand on the joints where squares meet, on top of wall ends, and under beam ends where there is ground. Beams are 3 m, joint to joint, and start from a post, a wall or another beam, straight on or square off; R goes through the ways one can run. They were 3.2 m long in steps of 2.8 m, from posts 10 cm inside the corner. Posts placed before this count as standing on their corner (`joint` in `src/build.js`); beams placed before stay where they are.
+
+## Gables, 0.38.2
+
+A gable is no longer one fixed triangle. `gableShape` in `src/build.js` reads the height of the roof over its own 3 m of wall and builds the piece to match, so a house two, three or four squares wide closes with one clean triangle. Before there is a roof it goes by the row of walls. Nothing about it is saved: every page works it out from the pieces, so old houses are put right when they load. Where two slopes meet, a cap covers the line.
+
+Collisions from the inside, also 0.38.2: the player moves through `passage` in `src/solid.js`, in steps of 12 cm, so no frame rate and no dodge jumps a wall. `groundAt` gives things tops to stand on (chests, beds, benches, boulders, roofs); roofs, ridges and stairs stop you from below, above and behind (`under_`); `headroom` stops a jump under a floor or roof. The remaining ways out of the coast's houses are their doors, the barn front and the open side of the smithy.
