@@ -75,3 +75,11 @@ test('the purse: never needs a slot, pays with gold, holds a million in all, and
   assert.equal(I.space(v, 'silver', D), 1000000 - 1690); assert.equal(I.space(v, 'gold', D), 9983); assert(!I.add(v, 'gold', 9984, D)); assert(I.add(v, 'gold', 9983, D)); assert(!I.add(v, 'silver', 1000, D));
   const b2 = I.makeInv(2); assert.equal(I.stow(v, 'gold', 50, b2, D), 50); assert.equal(b2.slots[0].n, 50); const p = I.pack(v), w = I.restore(p, 2, D, [], true); assert.deepEqual(w.purse, v.purse); assert.equal(w.slots.filter(Boolean).length, 2); const old = I.restore([['silver', 150], ['wood', 3], ['silver', 999]], 3, D, [], true); assert.equal(old.purse.silver, 1149); assert.equal(I.used(old), 1);
   assert(!I.exchange(v, { silver: 5 }, { rope: 1 }, D), 'a full pack buys nothing'); const before = I.worth(v); assert.equal(I.worth(v), before); });
+
+test('danger by area: every old place has a level, regions get harder in order, and nobody is hit harder than a shared world allows', async () => {
+  const D = await import('../src/danger.js'), { LANDMARKS, WOLF, BOAR, CAT, PACKS, SOUNDERS, CATS } = await import('../src/data.js');
+  for (const l of LANDMARKS) if (!l.cave) assert.ok(D.LEVELS[l.id] >= 1 && D.LEVELS[l.id] <= D.MOST, l.name);
+  const mean = r => { const L = LANDMARKS.filter(l => l.r === r && !l.minor).map(l => D.LEVELS[l.id]); return L.reduce((a, b) => a + b, 0) / L.length; }, M = [0, 2, 1, 5, 3, 4].map(mean); M.reduce((a, b) => { assert.ok(b > a, M.join(' ')); return b; });
+  assert.equal(D.levelOf(-724, 692), 1); for (const T of [WOLF, BOAR, CAT]) { const a = D.grown(T, 1), b = D.grown(T, D.MOST); assert.equal(a.hp, T.hp); assert.equal(a.dmg, T.dmg); assert.ok(b.hp > T.hp * 1.8 && b.dmg <= 40, b.dmg); }
+  for (const [x, z] of [...PACKS, ...SOUNDERS, ...CATS]) { const d = Math.hypot(x + 724, z - 692); if (d < 420) assert.ok(D.levelOf(x, z) <= 12, `${x},${z}`); }
+  assert.equal(D.against(6, 1), 0); assert.equal(D.against(15, 1), 1); assert.equal(D.against(50, 1), 2); assert.equal(D.against(250, 200), 1); assert.ok(D.pays(1) === 1 && D.pays(250) === 1.6); });

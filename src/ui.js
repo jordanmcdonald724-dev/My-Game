@@ -30,7 +30,7 @@ export class UI {
   }
   // Which way a blow came from: an arc round the middle of the view
   // Somebody worth a name: who, and how much of him is left
-  foe(f) { const e = $('#foe'), k = f ? `${f.name}|${Math.ceil(f.k * 100)}|${f.down}` : ''; if (k === this.foeK) return; this.foeK = k; e.hidden = !f; if (f) { e.querySelector('b').textContent = f.name + (f.down ? ' is down' : ''); e.querySelector('i').style.width = f.k * 100 + '%'; } }
+  foe(f) { const e = $('#foe'), k = f ? `${f.name}|${Math.ceil(f.k * 100)}|${f.down}|${f.lv}|${f.hard}` : ''; if (k === this.foeK) return; this.foeK = k; e.hidden = !f; if (f) { e.className = f.lv ? 'common h' + f.hard : ''; e.querySelector('b').innerHTML = f.name + (f.lv ? ` <small>level ${f.lv}</small>` : '') + (f.down ? ' is down' : ''); e.querySelector('i').style.width = f.k * 100 + '%'; } }
   struck(a) { const e = $('#from'); e.style.transform = `rotate(${-a}rad)`; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
   say(who, t) { const e = $('#say'); e.innerHTML = ''; e.append(el('b', '', who), el('span', '', t)); e.classList.add('on'); clearTimeout(this.sayT); this.sayT = setTimeout(() => e.classList.remove('on'), 2200 + t.length * 55); }
   toast(t, kind = '') { const last = this.toasts.lastElementChild; if (last && last.dataset.t === t && performance.now() - last.at < 2500) { last.at = performance.now(); return; } const e = el('div', 'toast ' + kind, t); e.dataset.t = t; e.at = performance.now(); this.toasts.append(e); setTimeout(() => e.classList.add('out'), kind === 'big' ? 6500 : 3200); setTimeout(() => e.remove(), kind === 'big' ? 7200 : 3800); while (this.toasts.children.length > 5) this.toasts.firstChild.remove(); }

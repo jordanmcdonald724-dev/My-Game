@@ -1,6 +1,6 @@
 // The player's own growth: experience, levels to 1,000, six attributes and twenty-four skills. It belongs to the person, not to a world: it goes with them
 // into every world they play, alone or together. Kept in the browser, and on their Patch account when they are signed in.
-import { LANDMARKS, GOALS, ITEMS, PIECES, VESSELS } from './data.js'; import { FOLK } from './folk.js'; import { SECRETS } from './level.js';
+import { LANDMARKS, GOALS, ITEMS, PIECES, VESSELS } from './data.js'; import { FOLK } from './folk.js'; import { SECRETS } from './level.js'; import { levelOf, pays } from './danger.js';
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const TOP = 1000, TOTAL = 15e6, STEP = (TOTAL - 100 * (TOP - 1)) / (TOP * (TOP - 1) / 2);
 // Experience to have reached level n. Each level costs about 30 more than the one before it
@@ -15,7 +15,6 @@ export function firstsOf(g) { const L = []; for (const id of g.found) { const l 
   for (const k in g.made) if (ITEMS[k]) L.push(['made:' + k, WORTH.made, 'First ' + ITEMS[k].name.toLowerCase()]); for (const k in g.built) L.push(['built:' + k, WORTH.built, 'First ' + ((PIECES[k] || VESSELS[k])?.name.toLowerCase() || 'building')]); for (const k in g.best) L.push(['fish:' + k, WORTH.fish, 'First ' + (ITEMS[k]?.name.toLowerCase() || 'fish')]); if (g.stat.draugr) L.push(['foe:draugr', 1500, 'First draugr laid to rest']); if (g.flags.eighth) L.push(['foe:eighth', 5000, 'The Eighth']); if (g.flags.fenrir) L.push(['foe:fenrir', 7500, 'Fenrir']); if (g.flags.departed) L.push(['depart', WORTH.depart, 'Ready for the open sea']); return L; }
 // ---- every time: [experience at level 1, how many in 48 minutes before it pays less, what it is called]
 export const EVERYDAY = { pick: [10, 60, 'Gathered'], tree: [80, 25, 'Tree felled'], rock: [60, 25, 'Rock broken'], ore: [100, 20, 'Ore mined'], fish: [120, 25, 'Fish caught'], craft: [40, 30, 'Crafted'], cook: [40, 30, 'Cooked'], work: [30, 40, 'Workshop'], trade: [2, 400, 'Traded'], deer: [100, 20, 'Deer'], boar: [150, 20, 'Boar'], wolf: [160, 20, 'Wolf'], cat: [500, 10, 'Mountain cat'], raider: [260, 30, 'Raider'], draugr: [700, 8, 'Draugr'], eighth: [5000, 1, 'The Eighth'], fenrir: [6000, 1, 'Fenrir'], camp: [1000, 5, 'Camp cleared'], sail: [40, 40, 'Sailing'], ride: [25, 40, 'Riding'] };
-export const DANGER = [1, 1.15, 1.1, 1.3, 1.5, 1.35]; // by region, as in SITE_REGIONS
 export const PACE = 40, WINDOW = 2880e3; // everyday things are worth twice as much at level 40, three times at 80, and so on
 export const fresh = (before, n, lim) => { let s = 0; for (let i = 0; i < n; i++) { const k = before + i; s += k < lim ? 1 : k < lim * 2 ? .5 : .25; } return s; };
 // ---- attributes: a point every 4 levels, up to 50 in each. Skills: a point every 10 levels, up to 5 in each
@@ -39,7 +38,7 @@ export function join(a, b) { const [x, y] = a.xp >= b.xp ? [a, b] : [b, a], g = 
 export const Growth = Base => class extends Base {
   get rec() { if (!this.rec_) { let h = null; try { h = JSON.parse(this.store.getItem(KEY)); } catch { /* unreadable: begin again */ } this.rec_ = tidy(h); this.map_ = bits(this.rec_.ground); } return this.rec_; }
   get lv() { return this.lvAt === this.rec.xp ? this.lv_ : (this.lvAt = this.rec.xp, this.lv_ = levelAt(this.rec.xp)); }
-  get danger() { const p = this.p; let b = null, bd = 1e9; for (const l of LANDMARKS) { if (l.minor) continue; const d = Math.hypot(l.px - p.x, l.pz - p.z); if (d < bd) { bd = d; b = l; } } return DANGER[b?.r ?? 0] || 1; }
+  get danger() { return pays(levelOf(this.p.x, this.p.z)); } // the harder the land, the better it pays
   attr(k) { return this.rec.attr[k] || 0; }
   skill(k) { return this.rec.skill[k] || 0; }
   free() { return [attrPoints(this.lv) - spent(this.rec.attr), skillPoints(this.lv) - spent(this.rec.skill)]; }

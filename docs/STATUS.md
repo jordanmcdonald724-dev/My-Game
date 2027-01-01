@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.46.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.47.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -345,3 +345,11 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - Sheep, lambs, goats, kids, pigs, piglets, donkeys, hens, a rooster, chicks, ducks, geese and rabbits from the same pack. Four-legged ones go through `tools/statue_rig.py`, birds and rabbits through `tools/bird_rig.py` (pecking, glancing, paddling, hopping). `tint=` and `pale=` in `tools/statue_coat.py` make the brown sheep, rust pigs, dark goats and hens, and grey geese.
 - `FLOCKS` in `src/actors.js` is the make-up of each flock; `stride` there works out how fast each walk carries its animal, so feet don't slide. `PASTURES` in `src/stock.js` is where they live outside the towns.
 - **Not used from the pack:** the two horses (ours is rideable), buffalo and zebu bull (not northern animals), and the walking and grazing poses, since ours walk and graze by themselves. The normal picture of Sheep_3 is damaged in the owner's file.
+
+## Danger by area, 0.47.0
+
+- **`src/danger.js`** is the sums: `LEVELS` gives each of 29 old places a level from 1 (Landing Beach) to 250 (Upper Mine). Land belongs to the nearest one (`areaAt`). At 250 a beast has 90% more health and hits 35% harder; at 1 nothing changed. It depends on where a beast lives, never on who looks, so every page in a shared world agrees. Blows stay under the server's limit of 40.
+- **`src/borders.js`** is what the player sees: the tint and levels on the map (Map options, Show danger), a word when stepping onto harder land, and name, level and health of whoever is after you.
+- Pay for everyday things now follows the level of the land, from 1 to 1.6 times (it was 1 to 1.5 by region). Raiders and draugr carry up to three times the silver. Nothing is locked, and beasts notice you from no further away than before.
+- All six hidden chambers have a guardian now. H3 and H4 are `late` in `BARROWS`, so that groups in saved shared worlds keep their numbers.
+- Fenrir and the Eighth keep their own strength. A wounded animal no longer changes health when another player's game takes it over (`part` in `src/mobs.js`). Test: `PART=danger`.
