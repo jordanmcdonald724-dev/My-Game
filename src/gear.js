@@ -47,5 +47,16 @@ export function refineCost(id, g) { const m = base(id), c = [{ leather: 1 }, { l
 // The look stays, as far as the better quality allows; the marks it has stay, and it gains what it lacks
 export const refined = (id, g, r = Math.random) => { const q = g[0] + 1, L = LOOKS[KIND[id]][q], look = [...g[2]].map((c, i) => L[i] && !L[i].includes(c) ? pick(L[i], r) : c).join(''); return [q, g[1], look, marksFor(id, MARKN[q], g[3], r)]; };
 export const scrapOf = (id, g) => { const o = {}; plus(o, base(id) === 'hardwood' ? 'wood' : base(id), [1, 2, 3, 5, 8][g[0]]); plus(o, 'leather', g[0] ? 1 : 0); plus(o, 'amber', g[0] === 2 ? 1 : 0); plus(o, 'arm_ring', g[0] > 2 ? 1 : 0); return o; };
+// ---- what it will fetch in silver: what it is, how well made, for what land, and how worn (1 is whole)
+const WORTH = { iron_sword: 22, barrow_blade: 90, war_axe: 22, iron_mace: 18, iron_dagger: 10, iron_spear: 14, bow: 8, shield: 7, leather_set: 12, mail_shirt: 34, lamellar: 44, plate_armour: 52, war_harness: 70, helmet: 20, fur_cloak: 24 }, FINER = [.6, 1, 1.8, 3.5, 8];
+export const worthOf = (id, g, whole = 1) => Math.max(1, Math.round((WORTH[id] || 8) * FINER[g[0]] * (1 + 2 * (g[1] - 1) / (MOST - 1)) * (.4 + .6 * Math.max(0, Math.min(1, whole)))));
+// ---- shapes: every letter a part can have, what each part is called, and what anybody can make without having seen it
+export const PARTS = { sword: ['Blade', 'Guard', 'Grip'], axe: ['Head', 'Haft', 'Band'], mace: ['Head', '', 'Ring'], dagger: ['Blade', 'Guard', 'Grip'], spear: ['Head', 'Shaft', 'Collar'], bow: ['Bow', '', ''], shield: ['Pattern', 'Colours', ''] };
+export const SHAPES = Object.fromEntries(Object.keys(PARTS).map(k => [k, [0, 1, 2].map(i => [...new Set(LOOKS[k].map(L => L[i]).join(''))].sort().join(''))])), PLAINLY = Object.fromEntries(Object.keys(PARTS).map(k => [k, LOOKS[k][0]]));
+// What a smith asks to change that many parts of it
+export const reshapeCost = (id, n) => n < 1 ? null : BASE[KIND[id]] === 'hardwood' ? { wood: 2 * n, leather: n } : { iron_ingot: n, leather: n, charcoal: 2 * n };
+// A mark goes over from one piece to another of its kind, if the work is fine enough to hold it. out: which to give up when there is no room
+export const MOVING = { leather: 2, charcoal: 4, amber: 1 };
+export function takes(g, m, out) { if (!MARKS[m] || g[3].includes(m) || !MARKN[g[0]]) return null; let had = g[3]; if (had.length >= MARKN[g[0]]) { if (!out || !had.includes(out)) return null; had = had.replace(out, ''); } return [g[0], g[1], g[2], had + m, ...g.slice(4)]; }
 // Whatever was read from a file or sent by somebody else, only what makes sense is kept
 export function soundGear(id, g) { if (!isGear(id) || !Array.isArray(g)) return null; const q = g[0], lv = g[1]; if (!Number.isInteger(q) || q < 0 || q > 4 || !Number.isInteger(lv) || lv < 1 || lv > MOST) return null; const look = typeof g[2] === 'string' && /^[\w-]{3}$/.test(g[2]) ? g[2] : lookOf(id, q), m = typeof g[3] === 'string' ? [...new Set(g[3])].filter(k => MARKS[k]).slice(0, MARKN[q]).join('') : ''; return [q, lv, look, m, ...(q === 4 ? [Number.isInteger(g[4]) && NAMES[KIND[id]][g[4]] ? g[4] : 1] : [])]; }

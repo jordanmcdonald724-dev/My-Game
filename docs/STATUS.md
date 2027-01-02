@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.52.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.53.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -411,3 +411,13 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - Still to come from the plan: selling weapons, reusing parts of weapons, a weekly job, corner towers and shutters, siege engines.
 - Test: `training:` in the folk part; `PART=danger` checks a stagger across two players and that training rests near a rival.
 - **A pale patch in the sea** off some beaches was the sky showing through: seabed deeper than 20 m was never drawn. It is now, out to 1,100 m (`src/terrain.js`).
+
+## Selling and reusing weapons, 0.53.0
+
+- **`src/dealing.js`**: Egil (Western Town, land up to level 70), Bjorn (Old Harbour, 140) and Kolbein (King's Seat, 250) buy and sell weapons and armour. Their wares follow the day and your level in steps of five, so they are the same for everybody alike and need nothing from the server.
+- **`worthOf` in `src/gear.js`** sets the silver: kind, quality, level and wear. Each piece a smith takes in a day brings 7% less, down to a fifth. What they sell costs three times its worth, so nothing bought can be sold on at a gain; the traders' sword, mail, helmet and shield were checked against the best haggler too.
+- **Shapes**: taking a weapon or shield apart teaches the letters of its look (`rec.parts`, kept with the character). `reshapeGear` puts known ones on another. Old weapons with an `r` look (Fetterbreaker) keep theirs.
+- **Marks** move between pieces of the same kind with `moveMark`, which uses up the first. Masterly work holds two, heirlooms three.
+- The scales show what weapons would fetch, and the smiths are on the map with the traders.
+- Still to come from the plan: a weekly job, corner towers and shutters, siege engines.
+- Test: `dealing:` in the folk part.

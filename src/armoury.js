@@ -41,7 +41,7 @@ export const Armoury = Base => class extends Base {
   // ---- at the forge
   raiseGear(s) { const c = raiseCost(s.id, s.g, this.lv); if (!c || !Inv.pay(this.inv, c)) return false; s.g = [s.g[0], raiseTo(s.g, this.lv), ...s.g.slice(2)]; this.worked(`${title(ITEMS[s.id], s)} is now level ${s.g[1]}`); return true; }
   refineGear(s) { const c = refineCost(s.id, s.g), q = s.g[0] + 1; if (!c || (q === 3 && this.smithing() < 10) || !Inv.pay(this.inv, c)) return false; s.g = refined(s.id, s.g); delete s.w; this.worked(''); this.announce(s, 'Worked up'); return true; }
-  scrapGear(s) { const v = this.inv.slots.includes(s) ? this.inv : this.on, i = v.slots.indexOf(s); if (i < 0) return; v.slots[i] = null; this.kitN = this.kitCount(); const o = scrapOf(s.id, s.g); for (const k in o) this.give(k, o[k]); this.worked(''); }
+  scrapGear(s) { const v = this.inv.slots.includes(s) ? this.inv : this.on, i = v.slots.indexOf(s); if (i < 0) return; v.slots[i] = null; this.kitN = this.kitCount(); const o = scrapOf(s.id, s.g), n = this.learnShapes(s); for (const k in o) this.give(k, o[k]); this.worked(n ? `${n} new shape${n > 1 ? 's' : ''} learned. Put ${n > 1 ? 'them' : 'it'} on another at any forge` : ''); }
   worked(t) { this.audio.play('metal', .7); this.shake = .05; this.earn('craft'); this.changed(); if (t) this.ui.toast(t, 'big'); this.holdNews(); }
   // ---- what the others see in your hands
   holdNews() { const N = this.net; if (!N?.ready) return; const L = this.wornLook(), h = `${key(this.held()?.slot)}|${key(this.shieldNow())}${Object.entries(L).map(([k, v]) => `|${k}:${v.id}.${v.q}`).join('')}`; if (h === N.held) return; N.held = h; N.send({ k: 'hold', h }); }
