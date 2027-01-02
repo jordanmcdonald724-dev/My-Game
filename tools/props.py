@@ -4,7 +4,7 @@ Every loose part gets one of the game's own materials by name (M in src/util.js)
 import bpy, bmesh, sys, math, os
 import numpy as np
 from mathutils import Matrix, Vector
-SRC, OUT = sys.argv[1:3]; K = 4.1
+SRC, OUT = sys.argv[1:3]; WORLD = 'world' in os.path.basename(OUT); K = 4.1
 # name: file, prop, height in metres (or a size), faces, quarter turns, and what each part is made of: (verts, size x, y, z, middle height 0..1) -> material, or None to leave it out
 big = lambda s, m: max(s) > m
 IR = lambda wood, test: (lambda n, s, h: 'iron' if test(n, s, h) else wood)
@@ -25,6 +25,16 @@ LIST = {
     'grindstone': ('nec2', 7, 1.02, 2400, 1, lambda n, s, h: 'pale' if n > 5000 else 'iron' if n in (262, 230) else 'dark'),
     'sacks': ('nec2', 4, None, 1700, 0, lambda n, s, h: 'sacking' if n == 2760 else None),
     'spikes': ('war', 10, 1.35, 1900, 0, lambda n, s, h: 'rope' if n > 2000 and max(s) < .5 else 'log')}
+# For the camps, towns and shores. Round timber is log, flat timber boards
+def W(n, s, h):
+    a = sorted(s); return 'floor' if a[0] / max(a[1], 1e-6) < .5 else 'log'
+def CART(n, s, h): a = sorted(s); return 'dark' if a[0] / max(a[1], 1e-6) < .5 and a[1] / max(a[2], 1e-6) > .8 else W(n, s, h)
+if WORLD: LIST = {
+    'tower_low': ('con2', 5, 6.2, 3400, 0, W), 'tower_high': ('con2', 1, 9.6, 4200, 0, W),
+    'waggon': ('wag', 1, 1.75, 4200, 1, CART), 'cart_a': ('wag', 2, 1.3, 2600, 1, CART), 'cart_b': ('wag', 3, 1.15, 2400, 1, CART), 'cart_c': ('wag', 4, 1.55, 3200, 1, CART), 'barrow': ('wag', 5, .78, 1300, 1, CART),
+    'scaffold_a': ('con1', 3, 3.7, 3000, 0, W), 'scaffold_b': ('con1', 5, 3.1, 1000, 0, W),
+    'jetty_a': ('pier', 0, 2.9, 1900, 0, W), 'jetty_b': ('pier', 4, 2.75, 1900, 0, W),
+    'stakes': ('war', 13, 1.25, 1500, 0, lambda n, s, h: 'rope' if n > 2000 and max(s) < .6 else 'log'), 'manger': ('house', 2, 1.1, 800, 0, W), 'sawbuck': ('house', 3, .95, 500, 0, W), 'timber': ('house', 14, .32, 900, 1, lambda n, s, h: 'floor') }
 def islands(b):
     seen, L = set(), []
     for v in b.verts:

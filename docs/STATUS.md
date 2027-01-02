@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.50.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.51.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -387,3 +387,14 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - Six different things near the bed double a night's rest. The grindstone gives 60 blows of 10% more against beasts and raiders. Cooked food eaten by a lit cauldron lasts half as long again.
 - Left for later: corner towers, shutters, balconies, the watchtowers and carts from the same pack.
 - Tests: `stone:`, `the mason`, `furniture:` in works; `PART=stone` together.
+
+## The world dressed, 0.51.0
+
+- **`src/dressing.js`** sets down about 570 things after the game has loaded: towers, stakes and stores at the four raider holds; barrels, crates, barrows, pots, timber, carts and scaffolds in the towns; waggons and mangers at old farms; a cart here and there beside the roads; rough jetties on two isles. Nothing is placed by hand: `clearSpot` keeps them off walls, doors, streets, animal pens and villagers' ways (`src/dressed.js`), the same for everybody. They are in a batch of their own (`batch2`), about ten more draws in a town.
+- Old `cart` models in the towns are hidden and real ones stand in their place.
+- **Each hold has its own colours** on a tall pole (`COLOURS`, `src/banners.js`), gone once it has been cleared. Their towers can be climbed.
+- **New to build:** a watchtower with a ladder and a deck at five metres, and a banner in the team's colours (alone: those of your clothes).
+- Props come from `tools/props.py`, which writes `world.glb` when the output is called that. The mill keeps its own wheel: it turns and has water on it, which the one in the pack does not.
+- If a player's house already stands where something would go, that thing is left out (`yieldTo`).
+- Tests: `the coast is dressed`, `a watchtower to climb` in works; `PART=stone` checks that two players get the same coast.
+- **Villagers' ways:** `way` in `src/villagers.js` used to look only 9 m around and then walk straight through walls if it found nothing (13 evening ways at King's Seat). It now looks up to 50 m around, and they are all found again once the dressing is down.
