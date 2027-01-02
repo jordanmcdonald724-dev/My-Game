@@ -80,8 +80,8 @@ diffuseColor.rgb=col; gN=normalize(n+dn*.55); gRough=mix(.96,.45,wetS*.7); if(L[
   const fr = new THREE.Frustum(), pm = new THREE.Matrix4(), box = new THREE.Box3(); let detail = low ? 1.15 : 1.7;
   let count = 0;
   const visit = (x, z, s, c) => {
-    const t = nodes.get(x + ',' + z + ',' + s); box.min.set(x, -75, z); box.max.set(x + s, t + 2, z + s); if (!fr.intersectsBox(box) || t < -20) return;
-    const dx = Math.max(x - c.x, 0, c.x - x - s), dz = Math.max(z - c.z, 0, c.z - z - s), d = Math.hypot(dx, dz, Math.max(0, c.y - t));
+    const t = nodes.get(x + ',' + z + ',' + s); box.min.set(x, -75, z); box.max.set(x + s, t + 2, z + s); if (!fr.intersectsBox(box)) return;
+    const dx = Math.max(x - c.x, 0, c.x - x - s), dz = Math.max(z - c.z, 0, c.z - z - s), d = Math.hypot(dx, dz, Math.max(0, c.y - t)); if (t < -20 && Math.hypot(dx, dz) > 1100) return; /* the deep bed shows through clear water, seen along it from a beach, a good way out */
     if (s > 64 && d < s * detail) { const h = s / 2; visit(x, z, h, c); visit(x + h, z, h, c); visit(x, z + h, h, c); visit(x + h, z + h, h, c); }
     else if (count < MAX) { inst.array[count * 3] = x; inst.array[count * 3 + 1] = z; inst.array[count * 3 + 2] = s; count++; }
   };

@@ -410,3 +410,4 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - The developer tab can train every weapon a step, and forget it all.
 - Still to come from the plan: selling weapons, reusing parts of weapons, a weekly job, corner towers and shutters, siege engines.
 - Test: `training:` in the folk part; `PART=danger` checks a stagger across two players and that training rests near a rival.
+- **A pale patch in the sea** off some beaches was the sky showing through: seabed deeper than 20 m was never drawn. It is now, out to 1,100 m (`src/terrain.js`).
