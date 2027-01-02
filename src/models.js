@@ -126,7 +126,7 @@ SOLIDS.ruin = [[0, -7, 9, .5], [-9, 0, .5, 7], [9, 0, .5, 7], [-5.7, 7, 3.3, .5]
 Object.assign(builders, arch); Object.assign(SOLIDS, archSolids);
 // What stands in the world from the first moment, the heaviest first
 export const buildable = () => ['tradehall', 'townhall', 'kinghall', 'hall', 'barn', 'longcot', 'house', 'boathouse', 'stonehut', 'mill', 'townhouse', 'workshop', 'stable', 'bentpine', 'store', 'garden', 'mine', 'citygate', 'cottage', 'shed', 'smithy', 'shipframe', 'watch', 'outcrop', 'walltower', 'shelter', 'byre', 'pen', 'ruin', 'tower', 'hallframe', 'gatehouse', 'beacon', 'netrack', 'foodstall', 'sawshed', 'wallbreak', 'field', 'woodpile', 'wreck'].flatMap(k => HOMES[k] ? [k, k + '_lod'] : [k]);
-export function buildModel(name) { const k = new Kit(), g = /^gable_(-?[\d.]+)_(-?[\d.]+)_(-?[\d.]+)$/.exec(name); g ? builders.gableTo(k, +g[1], +g[2], +g[3]) : (builders[name] || arch[name])(k); return k.build(); }
+export function buildModel(name) { const k = new Kit(), g = /^(s_)?gable_(-?[\d.]+)_(-?[\d.]+)_(-?[\d.]+)$/.exec(name); g ? builders[g[1] ? 's_gableTo' : 'gableTo'](k, +g[2], +g[3], +g[4]) : (builders[name] || arch[name])(k); return k.build(); }
 // Fire: billboarded flame sprites
 let flameMat; export const flames = [];
 export function makeFlame(shared, size = 1) {

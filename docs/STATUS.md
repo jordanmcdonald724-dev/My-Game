@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.49.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.50.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -375,3 +375,15 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - Only villagers who were on the simple bodies got new clothes (`NEW` in `src/folk.js`). Those already on the realistic ones keep theirs.
 - What you wear is sent in `hold` (`|body:lamellar.3|head:helmet.2`), so others see it.
 - The helmet's horns were left off.
+
+## Stone building and furniture, 0.50.0
+
+- **A piece carries its material.** `m: 1` is stone; the kind stays `wall`, `roof` and so on, so snapping, support, shelter and saves work as before. On the server it is the eleventh entry of a piece. `CANSTONE` in `server/proto.js` says which can be stone, `STONE` in `src/data.js` what each costs.
+- **Upgrade in place:** Turn wood to stone in the build menu, or lay a stone piece over the same wooden one. `harden` on the server; refused during a raid. Half the timber comes back.
+- **`src/masonry.js`** makes the stone: every stone is its own shape and shade, courses of neighbouring walls interlock (`lace`), corners are filled by `corners()` in `src/homely.js`. One draw call a wall.
+- **Stone takes 2.5 times the blows** (`tough`). Raiders who chase a player home do not hit stone; they go for a door.
+- **Mason's bench** cuts 3 stone into 2 blocks. Also new: stone arch, hearth (rain does not put it out), chimney (stacks, smokes), strong door.
+- **Furniture** from the owner's Medieval Big Pack: `tools/props_sort.py` gathers loose parts, `tools/props.py` lightens them, gives them the game's materials and writes `public/models/bought/home.glb`. `src/homely.js` loads it. Crate and barrel hold 12 stacks, strongbox 40.
+- Six different things near the bed double a night's rest. The grindstone gives 60 blows of 10% more against beasts and raiders. Cooked food eaten by a lit cauldron lasts half as long again.
+- Left for later: corner towers, shutters, balconies, the watchtowers and carts from the same pack.
+- Tests: `stone:`, `the mason`, `furniture:` in works; `PART=stone` together.
