@@ -9,7 +9,7 @@ export const Armoury = Base => class extends Base {
   grade() { for (const s of [...this.inv.slots, ...this.on.slots]) if (s && !s.g && isGear(s.id)) s.g = forgeGear(s.id, s.id === 'barrow_blade' ? 2 : 1, this.lv); }
   smithing() { return Object.keys(CRAFTS.Smithing).reduce((n, k) => n + this.skill(k), 0); }
   // something has just come off the anvil or the bench
-  crafted(r) { const s = isGear(r.out) && this.inv.slots.find(s => s?.id === r.out && !s.g); if (!s) return; s.g = forgeGear(s.id, Math.max(s.id === 'barrow_blade' ? 2 : 0, madeQuality(this.smithing())), this.lv); this.announce(s, 'You made'); this.changed(); return this.inv.slots.indexOf(s); }
+  crafted(r) { const s = isGear(r.out) && this.inv.slots.find(s => s?.id === r.out && !s.g); if (!s) return; s.g = forgeGear(s.id, Math.max(s.id === 'barrow_blade' ? 2 : 0, Math.min(3, madeQuality(this.smithing()) + (this.calling('Smithing') && Math.random() < 1 / 3 ? 1 : 0))), this.lv); this.announce(s, 'You made'); this.changed(); return this.inv.slots.indexOf(s); }
   announce(s, how) { const q = s.g[0]; this.ui.toast(`${how}: <b style="color:${INK[q]}">${title(ITEMS[s.id], s)}</b>, level ${s.g[1]}`, 'big'); if (q > 2) this.audio.play('bell', q > 3 ? .9 : .6, q > 3 ? .8 : 1.1); }
   // into the pack, or at your feet when it is full
   giveArm(id, g, how = 'Found') { const s = { id, n: 1, g }; if (!Inv.put(this.inv, s, ITEMS)) { this.dropAt(...(this.afloat || height(this.p.x, this.p.z) < .3 ? this.dry() : [this.p.x, this.p.z]), [s]); this.ui.toast('Pack full: it is in a sack at your feet', 'no'); } this.made[id] = 1; this.announce(s, how); this.changed(); if (g[0] > 2) this.tell('great_find', { quality: g[0], item: id }); }

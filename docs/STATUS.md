@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.51.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.52.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -398,3 +398,15 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - If a player's house already stands where something would go, that thing is left out (`yieldTo`).
 - Tests: `the coast is dressed`, `a watchtower to climb` in works; `PART=stone` checks that two players get the same coast.
 - **Villagers' ways:** `way` in `src/villagers.js` used to look only 9 m around and then walk straight through walls if it found nothing (13 evening ways at King's Seat). It now looks up to 50 m around, and they are all found again once the dressing is down.
+
+## Weapon training and callings, 0.52.0
+
+- **`src/training.js`**: seven kinds (sword, axe, spear, mace, dagger, bow, shield), ten ranks each, kept with the character (`rec.arms`) and earned only by hitting something. Dangerous foes teach more, far weaker ones less, and the same thing for an hour less again (`practise`). Each rank hits 1.5% harder.
+- **Ranks 3, 6 and 10 teach something** (`TRAIN`). The move of rank 6 is on **G**, or the second action button on a controller or phone. Shield: strike while blocking. Bow: hold the move while the string is drawn.
+- **A thrown spear** never leaves its slot; `held()` is empty while it is out, so it can't be lost or doubled by saving. It comes back by itself after 30 seconds.
+- **`stagger`** reaches foes another player's game is running through `mobhit` with `f: 3`.
+- **Between players** training rests entirely while a rival is within 40 metres (`rivals`), and the server goes by the kind of weapon only, as before.
+- **Callings** (`CALLINGS`): 15 points in a craft, two at most, free to lay down. Taking points back lays them down.
+- The developer tab can train every weapon a step, and forget it all.
+- Still to come from the plan: selling weapons, reusing parts of weapons, a weekly job, corner towers and shutters, siege engines.
+- Test: `training:` in the folk part; `PART=danger` checks a stagger across two players and that training rests near a rival.
