@@ -180,7 +180,7 @@ if not HERS:
     bpy.ops.object.select_all(action='DESELECT'); L = []
     for n in ('k_pants', 'k_base') if MAN else ('pants', 'boots'): o = D.objects[n]; c = o.copy(); c.data = o.data.copy(); c.modifiers.clear(); sc.collection.objects.link(c); c.parent = None; c.matrix_world = o.matrix_world; c.select_set(True); L.append(c)
     for c in L:
-        k = [('KP' if 'pants' in m.name else 'KB') if MAN else 'KT' for m in c.data.materials]; idx = [p.material_index for p in c.data.polygons]; c.data.materials.clear(); uq = list(dict.fromkeys(k)); [c.data.materials.append(mat(m)) for m in uq]; [setattr(p, 'material_index', uq.index(k[min(i, len(k) - 1)])) for p, i in zip(c.data.polygons, idx)]; c.data.uv_layers[0].name = 'UVMap'
+        k = [('KP' if 'pants' in m.name else 'KB') if MAN else 'KP' if c is L[0] else 'KT' for m in (list(c.data.materials) or [None])]; idx = [p.material_index for p in c.data.polygons]; c.data.materials.clear(); uq = list(dict.fromkeys(k)); [c.data.materials.append(mat(m)) for m in uq]; [setattr(p, 'material_index', uq.index(k[min(i, len(k) - 1)])) for p, i in zip(c.data.polygons, idx)]; c.data.uv_layers[0].name = 'UVMap'
     bpy.context.view_layer.objects.active = L[0]; bpy.ops.object.join(); o = L[0]; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); gn = [g.name for g in o.vertex_groups]; me = o.data
     if not MAN: flip(me)
     b = bmesh.new(); b.from_mesh(me); bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=(0, 0, hem + .05), plane_no=(0, 0, 1), clear_outer=True); b.to_mesh(me); b.free(); D.objects.remove(o); r = finish('legs', me, 4600); [r.vertex_groups.new(name=n) for n in gn]
