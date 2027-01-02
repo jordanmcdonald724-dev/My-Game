@@ -63,7 +63,7 @@ export class Fenrir extends Animal {
     if (HUNT.has(this.state)) { this.lost = !alive || high || this.stuck > 2 ? this.lost + dt : Math.max(0, this.lost - dt * 2); if ((home > T.leash || this.lost > 5) && !['pounce', 'howl'].includes(this.state)) this.leave(); else if (!this.rage && this.hp < T.hp * .5 && ['chase', 'recover'].includes(this.state)) { this.rage = 1; this.set('howl'); } }
     switch (this.state) {
       case 'dead': this.sp = 0; break;
-      case 'idle': case 'walk': { this.hp = Math.min(T.hp, this.hp + T.hp * .04 * dt); if (this.hp >= T.hp) { this.rage = 0; this.sized = 0; this.hp = T.hp = FENRIR.hp; } this.graze(dt, 9, 1.9); if (alive && !this.cool && !high && d < T.aware * (p.crouch ? .55 : 1) * (1 - g.skill('quiet') * .06)) this.rouse(); break; }
+      case 'idle': case 'walk': { this.hp = Math.min(T.hp, this.hp + T.hp * .04 * dt); if (this.hp >= T.hp) { this.rage = 0; this.sized = 0; this.hp = T.hp = FENRIR.hp; } this.graze(dt, 9, 1.9); if (alive && !this.cool && !high && d < T.aware * (p.crouch ? .55 : 1) * (1 - g.quiet() * .06)) this.rouse(); break; }
       case 'howl': still(); this.turn(at, .8, dt); if (this.t < 0) { this.set('chase', 9); this.cool2 = .5; } break;
       case 'chase': { if (this.cool2 <= 0 && alive && !high) { if (d < 4.4 && off < .65) { this.set('windup', TIME.windup * q); break; } if (d < 4.2 && off >= .65) { this.set('sweep', TIME.sweep * q); break; } if (d > 7.5 && d < 17 && off < .3 && Math.random() < dt * 1.3) { this.set('crouch', TIME.crouch * q); break; } }
         // between attacks he keeps his distance and walks round you
@@ -103,7 +103,7 @@ export const Fenrirs = Base => class extends Base {
   // now and then at night he can be heard from far off
   moorTick(dt) { const d = Math.hypot(LAIR.x - this.p.x, LAIR.z - this.p.z); if (d < 70 || d > 620 || !this.night() || this.isDead(LAIR.tag + '.0', FENRIR.days)) return; if ((this.howlT = (this.howlT ?? 20) - dt) < 0) { this.howlT = 50 + Math.random() * 70; this.howl(null, .5 * clamp(1.1 - d / 640)); } }
   // wolves will not hunt whoever carries his pelt
-  kin(p) { return p === this.p && this.carries('great_pelt'); }
+  kin(p) { return p === this.p && this.on.slots[2]?.id === 'great_pelt'; }
   wolfDown(a) { const was = this.flags.fenrir; this.flags.fenrir = 1; this.ui.banner('Fenrir is down', was ? 'The moor is quiet for a few days' : 'Nobody will believe you without the pelt'); this.audio.horn(); this.tell('fenrir', { level: this.lv }); this.save(); void a; }
   skin(a) { if (!a.meat) return; a.meat = 0; this.dip = 1; this.audio.play('cloth', .8); const r = n => Math.random() < n * (1 + this.attr('fortune') * .01); this.give('raw_meat', 10); this.give('hide', 8); this.give('great_tooth', 2); if (!this.flags.pelt && !this.carries('great_pelt') || r(.15)) { this.flags.pelt = 1; this.give('great_pelt', 1); } }
 };

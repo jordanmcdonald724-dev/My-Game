@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.48.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.49.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -364,3 +364,14 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - A raid used to strip a stolen stack down to name and number; `share` now keeps the rest.
 - Tests: `weapons:` in the folk part, `gear:` in core, `PART=gear` together.
 - Still to come from the same plan: armour qualities and places to wear things, taking a weapon apart for its own parts, selling weapons, weapon training.
+
+## Armour and clothes, 0.49.0
+
+- **Places to wear things:** `g.on`, four slots (head, body, cloak, charm), saved as `on`. Only what is there protects; something new goes on by itself when its place is empty. It is lost with the pack. Old saves dress from the pack the first time.
+- **`src/gear.js`** now covers armour: the same qualities, levels and marks (Padded, Fur-lined, Quiet, Waxed, Light). `lets()` is how much of a blow comes through. Between players only the kind of armour counts.
+- **New: lamellar**, 45% less, at a forge.
+- **`src/wardrobe.js`** dresses people in pieces; `tools/wardrobe.py` fits them, `tools/helmets.py` the two helmets, `tools/wardrobe_skin.py` the pictures. The ring mail picture is ours (`public/arms/mail.webp`).
+- **The realistic bodies are the base.** Man and woman keep their own trousers, boots and hands, and his mail is his own. The pieces are drawn in close to the body (`draw_in`) and the dyes muted, because straight from the pack they looked puffy and bright beside the rest. Her pictures lie upside down against her mesh in the source file: `flip`.
+- Only villagers who were on the simple bodies got new clothes (`NEW` in `src/folk.js`). Those already on the realistic ones keep theirs.
+- What you wear is sent in `hold` (`|body:lamellar.3|head:helmet.2`), so others see it.
+- The helmet's horns were left off.
