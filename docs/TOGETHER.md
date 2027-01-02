@@ -1,6 +1,6 @@
 # Playing together
 
-Early test, 0.53.0. **Title screen, Play together**: your worlds, every open world with who is inside, a button to start one, and a box for a code. **T** opens teams and invites. **X** points something out to your team.
+Early test, 0.54.0. **Title screen, Play together**: your worlds, every open world with who is inside, a button to start one, and a box for a code. **T** opens teams and invites. **X** points something out to your team.
 
 ## What is shared
 

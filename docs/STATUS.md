@@ -2,7 +2,7 @@
 
 **The version 2 brief is now the target. [BRIEF-V2.md](BRIEF-V2.md) tracks it section by section; the milestones below are version 1's.**
 
-Build: version 0.53.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
+Build: version 0.54.0. The exact revision is the git commit this file is in. Status words are the brief's: not started, in progress, implemented, tested, accepted. **Nothing is "accepted": that is the owner's call.**
 
 ## Milestones
 
@@ -421,3 +421,12 @@ Collisions from the inside, also 0.38.2: the player moves through `passage` in `
 - The scales show what weapons would fetch, and the smiths are on the map with the traders.
 - Still to come from the plan: a weekly job, corner towers and shutters, siege engines.
 - Test: `dealing:` in the folk part.
+
+## Shutters and corner towers, 0.54.0
+
+- **Windows are openings** now: arrows and sight go through them, nobody walks through. **`shutter`** hangs in one, wooden or stone, and opens like a door (`OPENS` on the server). Its two leaves are separate meshes (`mesh` in `src/homely.js`).
+- **`turret`**, the corner tower (`src/masonry.js`): round, 4.1 m across, 5.2 m to the deck. Always stone, so raiders can't break it; another team can, in a raid (`TOUGH` 3200).
+- It goes on an outer corner of a foundation, on the end of a fence, yard wall or stockade, or alone. Fences start from seven sides of it. `towerWhy` in `src/build.js` says why it can't stand somewhere.
+- `PIECES[k].floors` is a list of floors a piece brings, and a solid may have a seventh number, its own turn.
+- The dark gap above the beam of stone windows is closed.
+- Tests: `shutters:` and `corner tower:` in the works part, and `PART=stone` with two players.
